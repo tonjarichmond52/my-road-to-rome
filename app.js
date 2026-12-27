@@ -64,6 +64,7 @@ const JOURNEY_PATHS = {
       { title: "Confirmation", body: "The gift of the Holy Spirit that strengthens Baptism.", ccc: "confirmation" },
       { title: "The Eucharist", body: "The source and summit of Christian life.", ccc: "eucharist" },
       { title: "Penance and Reconciliation", body: "Many candidates celebrate Penance before Confirmation and Holy Communion.", ccc: "penance" },
+      { title: "Walk through Confession", body: "A gentle guide to preparing, confessing, and receiving God's mercy.", go: "confession" },
       { title: "Learn the Our Father", body: "The prayer Jesus taught, often handed on as the sacraments draw near.", prayer: "our-father" },
       { title: "Follow the Mass you will soon share more fully", body: "Practice the responses and the little gestures.", go: "mass" },
     ],
@@ -74,6 +75,7 @@ const JOURNEY_PATHS = {
     welcome: "Returning to the Church can be quiet and slow. Mercy comes first. You do not have to rebuild everything in a day.",
     note: "Begin with Reconciliation, Sunday Mass, and a simple daily prayer. A priest or parish can help with the next practical steps.",
     steps: [
+      { title: "Walk through Confession", body: "Mercy comes first. These pages show what happens, one step at a time.", go: "confession" },
       { title: "Penance and Reconciliation", body: "The sacrament that reconciles a person with God and the Church.", ccc: "penance" },
       { title: "Learn the Act of Contrition", body: "A prayer of sorrow and trust as you prepare to come home.", prayer: "contrition" },
       { title: "Prepare for Mass again", body: "What to expect when you return to a parish, even after a long time away.", go: "first-mass" },
@@ -90,6 +92,7 @@ const JOURNEY_PATHS = {
     note: "Choose one practice and keep it. Depth usually grows by returning, not by rushing.",
     steps: [
       { title: "Keep a simple daily rhythm", body: "Morning offering, a pause at the Hour of Mercy, and an evening examen.", go: "rhythm" },
+      { title: "Return to Confession", body: "A quiet way to keep receiving mercy and beginning again.", go: "confession" },
       { title: "Mystagogy", body: "The season of unfolding the mysteries, which remains a pattern for every Catholic.", go: "ocia", ociaPeriod: "mystagogy" },
       { title: "Open the Catechism companion", body: "Return to a topic you want to understand more clearly.", go: "catechism" },
       { title: "Pray the Divine Mercy Chaplet", body: "A prayer many Catholics keep close in ordinary weeks.", prayer: "divine-mercy-chaplet" },
@@ -273,6 +276,115 @@ const FIRST_MASS = [
   { title: "What if I cannot kneel?", body: "Stand, sit, or bow as you are able. The Church asks for reverence, not for physical strain." },
   { title: "Am I even allowed to be here?", body: "Yes. Visitors are welcome at Mass. You do not have to be Catholic to attend and pray." },
   { title: "What do I do during Communion?", body: "If you are not yet receiving, remain in prayer or follow local custom for a blessing. Your presence is still a gift." },
+];
+
+const CONFESSION_QUESTIONS = [
+  { title: "Who can go to Confession?", body: "Confession is for baptized Catholics. If you are preparing for Baptism, your sins are forgiven in Baptism. Confession comes later, after you have been baptized." },
+  { title: "What if it has been many years?", body: "You are welcome. Tell the priest how long it has been. He is there to help you, not to shame you. Many people return after a long time." },
+  { title: "What if I forget the words?", body: "The priest can lead you. A sincere heart matters more than perfect memory. If you forget a sin, tell him that too." },
+  { title: "Can I confess face to face?", body: "Many parishes offer a screen and a face-to-face option. Ask, or choose the way that helps you speak honestly." },
+  { title: "What if I am anxious?", body: "Begin with a short prayer. Bring what weighs on you. If you are unsure whether something is a sin, you can ask the priest." },
+];
+
+const CONFESSION_EXAM = [
+  { title: "Love of God", body: "Have I prayed, kept the Lord's Day as I was able, and treated holy things with reverence?" },
+  { title: "Love of neighbor", body: "Have I been patient, honest, and kind with family, friends, and people I find difficult?" },
+  { title: "Speech and truth", body: "Have I spoken falsely, gossiped, or used words that wounded someone?" },
+  { title: "Purity and dignity", body: "Have I honored my own body and the dignity of others in thoughts, words, and actions?" },
+  { title: "Honesty and justice", body: "Have I taken what is not mine, wasted what was entrusted to me, or refused to make things right?" },
+  { title: "Mercy and forgiveness", body: "Have I held on to anger, envy, or resentment when I could have asked for grace to forgive?" },
+];
+
+const CONFESSION_STEPS = [
+  {
+    part: "Before you go",
+    title: "Begin with prayer",
+    body: "Ask the Holy Spirit for light and a humble heart. Confession is a meeting with Christ's mercy, not a test you have to pass alone.",
+    you: "Come, Holy Spirit. Help me see clearly and trust God's mercy.",
+    why: "Preparation is part of the sacrament. Prayer helps sorrow become honest, not anxious.",
+    little: "A few quiet minutes at home or in church is enough.",
+    parish: "Some parishes print a simple examination of conscience. Your own prayer can be even shorter.",
+    prayer: "come-holy-spirit",
+  },
+  {
+    part: "Before you go",
+    title: "Examine your conscience",
+    body: "Look back over your thoughts, words, and actions since your last Confession, or over the time that weighs on you. Ask where you have failed to love God and neighbor.",
+    you: "Lord, show me what I need to bring to you.",
+    why: "An examination is a prayerful looking, not a hunt for forgotten details. The Church asks us to confess mortal sins in kind and number as well as we can, and also encourages confessing everyday sins.",
+    little: "If something is unclear, write a short note or simply ask the priest.",
+    parish: "The Ten Commandments and the Beatitudes are traditional helps. The questions below are a gentle beginning.",
+    exam: true,
+    ccc: "commandments",
+  },
+  {
+    part: "Arriving",
+    title: "Find the time and the place",
+    body: "Most parishes hear Confessions at a set time, often before weekend Masses. You may also call the parish office and ask.",
+    you: "I can wait, pray, and take my turn.",
+    why: "Arriving a little early gives you time to pray and settle.",
+    little: "If there is a line, wait quietly. No one needs to hear your Confession except the priest.",
+    parish: "You may find a confessional, a reconciliation room, a screen, or a chair facing the priest. Follow the parish custom, or ask.",
+  },
+  {
+    part: "The sacrament",
+    title: "Greeting and the Sign of the Cross",
+    body: "The priest welcomes you. Together you make the Sign of the Cross. Then you can begin in simple words.",
+    you: "Bless me, Father, for I have sinned. It has been [this long] since my last Confession.",
+    why: "The Sign of the Cross places this meeting under the Trinity. Naming the time since your last Confession helps the priest walk with you.",
+    little: "If this is your first Confession, or your first in many years, you can say that plainly.",
+    parish: "The priest may offer a short blessing or a Scripture verse. Follow his lead.",
+    prayer: "sign",
+  },
+  {
+    part: "The sacrament",
+    title: "Confess your sins simply",
+    body: "Tell the priest your sins in ordinary words. You do not need a speech. When you are finished, you can say that you are sorry.",
+    you: "I am sorry for these and all my sins.",
+    why: "Confession is honest and complete. If you are unsure what to say, ask the priest for help. The priest is bound to keep your Confession secret.",
+    little: "Speak clearly enough to be heard. You do not have to describe every detail unless the priest needs to understand.",
+    parish: "If emotion comes, pause. The priest can wait with you.",
+  },
+  {
+    part: "The sacrament",
+    title: "Listen, and receive a penance",
+    body: "The priest may offer a few words of counsel. Then he gives a penance, often a prayer, a work of mercy, or an act of charity.",
+    you: "Listen, and ask if anything is unclear.",
+    why: "The penance helps heal what sin has wounded and trains the heart to begin again.",
+    little: "If you cannot remember the penance later, choose a sincere prayer and, if needed, ask a priest another time.",
+    parish: "A common penance is a few prayers you already know, such as the Our Father.",
+    prayer: "our-father",
+  },
+  {
+    part: "The sacrament",
+    title: "Pray the Act of Contrition",
+    body: "After the penance, pray an Act of Contrition. This prayer tells God you are sorry and that you intend, with his help, to amend your life.",
+    you: "O my God, I am heartily sorry...",
+    why: "Contrition is sorrow for sin because it offends the God who loves us. The prayer gives that sorrow words.",
+    little: "If the words leave you, the priest can pray them with you.",
+    parish: "A priest may invite the traditional form or another approved form. A sincere Act of Contrition is enough.",
+    prayer: "contrition",
+    ccc: "penance",
+  },
+  {
+    part: "The sacrament",
+    title: "Receive absolution",
+    body: "The priest extends his hand, or both hands, and speaks the words of absolution. This is the moment Christ forgives through the ministry of the Church.",
+    you: "Amen.",
+    why: "Absolution reconciles you with God and the Church. The priest acts in the person of Christ.",
+    little: "Make the Sign of the Cross when the priest blesses you, if that is the custom there.",
+    parish: "The wording follows the Church's rite. Your Amen is the response that matters.",
+  },
+  {
+    part: "Afterward",
+    title: "Give thanks and do the penance",
+    body: "The priest may send you forth in peace. Then do the penance as soon as you can, and return to ordinary prayer and, when the Church asks it, to Holy Communion.",
+    you: "Thank you, Father. Go in peace.",
+    why: "Thanksgiving keeps the gift from becoming only a duty. The penance is part of your yes to mercy.",
+    little: "If you can, stay a moment in church and thank God quietly.",
+    parish: "Some people return to the pew. Others leave quietly. Either is fine.",
+    prayer: "divine-mercy-chaplet",
+  },
 ];
 
 const RHYTHM = [
@@ -542,6 +654,8 @@ const TERMS = [
   { id: "catechumen", word: "Catechumen", say: "kat-uh-KYOO-men", meaning: "A person preparing for Baptism in the Catholic Church.", where: "This word is often used during the OCIA journey.", ccc: "initiation-journey" },
   { id: "candidate", word: "Candidate", say: "KAN-di-dayt", meaning: "A baptized person preparing to be received into full communion with the Catholic Church.", where: "Many adult converts who were baptized elsewhere walk this path.", ccc: "initiation-journey" },
   { id: "mystagogy", word: "Mystagogy", say: "MIS-tuh-goh-jee", meaning: "The season after initiation when new Catholics continue to unfold the mysteries they have received.", where: "It follows the Easter sacraments.", ccc: "initiation-journey" },
+  { id: "confession", word: "Confession", say: "kun-FESH-un", meaning: "The sacrament in which a baptized Catholic confesses sins to a priest and receives absolution. It is also called Penance or Reconciliation.", where: "You will meet it in a confessional or reconciliation room, often before Mass.", ccc: "penance" },
+  { id: "absolution", word: "Absolution", say: "ab-suh-LOO-shun", meaning: "The words and blessing by which the priest, acting in the person of Christ, forgives sins in Confession.", where: "This comes near the end of the sacrament, and the person answers Amen.", ccc: "penance" },
 ];
 
 const OCIA_PERIODS = [
@@ -748,8 +862,8 @@ const CATECHISM_TOPICS = [
     cite: "CCC 1422–1424, 1440–1442",
     keywords: "confession penance reconciliation forgiveness sin",
     summary: "After Baptism, the sacrament of Penance reconciles the sinner with God and the Church through contrition, confession, and the priest's absolution.",
-    beginner: "If you have never been to Confession, you are not expected to invent the steps alone. A priest or catechist can walk you through it when you are ready.",
-    official: "https://www.vatican.va/content/catechism/en.html",
+    beginner: "If you have never been to Confession, you are not expected to invent the steps alone. These pages can walk with you, and a priest or catechist can help when you are ready.",
+    official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_4.html",
   },
   {
     id: "sacramentals",
@@ -875,6 +989,10 @@ const defaultState = () => ({
   skippedJourney: false,
   massStep: 0,
   massWhy: false,
+  confessionStep: 0,
+  confessionWhy: false,
+  confessionQuestion: 0,
+  confessionExam: 0,
   teachLittle: true,
   mobilityAsAble: true,
   rhythmOpen: null,
@@ -1199,6 +1317,11 @@ function renderHome() {
           <strong>Learn a simple daily prayer</strong>
           <span>Begin with the Sign of the Cross and a gentle evening examen.</span>
         </button>
+        <button class="home-tile" data-go="confession">
+          <span class="badge">Confession</span>
+          <strong>Walk through Reconciliation</strong>
+          <span>Prepare gently, know what happens, and receive God's mercy.</span>
+        </button>
         <button class="home-tile" data-go="ocia">
           <span class="badge">OCIA and the Catechism</span>
           <strong>Line up the CCC with your OCIA period</strong>
@@ -1286,6 +1409,74 @@ function renderMass() {
   `;
 }
 
+function renderConfession() {
+  return `
+    <section class="screen">
+      ${topbar("Confession")}
+      <p class="kicker">Mercy, not a performance</p>
+      <h2>You can come home.</h2>
+      <p class="lede">Confession is the sacrament of God's mercy for baptized Catholics. These pages are a gentle guide. A priest can walk with you through anything that still feels unclear.</p>
+      <div class="stack" style="margin-top:16px">
+        ${CONFESSION_QUESTIONS.map((entry, index) => `
+          <button class="choice ${state.confessionQuestion === index ? "selected" : ""}" data-confession-question="${index}">
+            <strong>${entry.title}</strong>
+            <span>${state.confessionQuestion === index ? entry.body : "Tap to read"}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="note">
+        If you are preparing for Baptism, wait for that sacrament. Baptism forgives sins. Confession is for sins after Baptism.
+      </div>
+      <div class="actions">
+        <button class="primary" data-go="confession-walk">Walk through Confession</button>
+        ${catechismLink("penance", "Open the Catechism on Penance")}
+        ${prayerLink("contrition", "Learn the Act of Contrition")}
+        <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/penance" target="_blank" rel="noreferrer">Read the USCCB guide to Penance</a>
+      </div>
+    </section>
+  `;
+}
+
+function renderConfessionWalk() {
+  const step = CONFESSION_STEPS[state.confessionStep] || CONFESSION_STEPS[0];
+  return `
+    <section class="screen">
+      ${topbar("Walk through Confession")}
+      <p class="kicker">${step.part}</p>
+      <div class="progress" aria-hidden="true"><span style="width:${((state.confessionStep + 1) / CONFESSION_STEPS.length) * 100}%"></span></div>
+      <h2>${step.title}</h2>
+      <p class="lede">${step.body}</p>
+      <div class="step-card" style="margin-top:14px; cursor:default">
+        <strong>You</strong>
+        <span>${step.you}</span>
+      </div>
+      ${step.exam ? `
+        <p class="kicker" style="margin-top:18px">A gentle examination</p>
+        <div class="stack">
+          ${CONFESSION_EXAM.map((entry, index) => `
+            <button class="choice ${state.confessionExam === index ? "selected" : ""}" data-confession-exam="${index}">
+              <strong>${entry.title}</strong>
+              <span>${state.confessionExam === index ? entry.body : "Tap to reflect"}</span>
+            </button>
+          `).join("")}
+        </div>
+      ` : ""}
+      ${state.teachLittle ? `<div class="why"><strong>Teach me the little things.</strong><p class="soft">${step.little}</p></div>` : ""}
+      <div class="why">
+        <button data-action="toggle-confession-why">${state.confessionWhy ? "Hide why" : "Why do we do this?"}</button>
+        ${state.confessionWhy ? `<p class="soft">${step.why}</p>` : ""}
+      </div>
+      <div class="parish"><strong>At Your Parish…</strong><br>${step.parish}</div>
+      <div class="actions">
+        ${prayerLink(step.prayer, "Open this prayer")}
+        ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        <button class="primary" data-action="confession-next">${state.confessionStep === CONFESSION_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
+        <button class="secondary" data-action="confession-prev" ${state.confessionStep === 0 ? "disabled" : ""}>Previous</button>
+      </div>
+    </section>
+  `;
+}
+
 function renderRhythm() {
   const open = RHYTHM.find((item) => item.id === state.rhythmOpen);
   return `
@@ -1309,6 +1500,7 @@ function renderRhythm() {
           <p class="soft">${open.how}</p>
           <div class="actions">
             ${prayerLink(open.prayer, `Open ${PRAYERS.find((item) => item.id === open.prayer)?.title || "this prayer"}`)}
+            ${open.id === "examen" ? `<button class="secondary" data-go="confession">Walk through Confession</button>` : ""}
             ${catechismLink("prayer")}
             <button class="primary" data-action="add-rhythm">${state.rhythmDone[open.id] ? "Kept in my rhythm" : "Add to my rhythm"}</button>
           </div>
@@ -1370,6 +1562,7 @@ function renderPrayer() {
       </div>
       ${prayer.parish ? `<div class="parish"><strong>At Your Parish…</strong><br>${prayer.parish}</div>` : ""}
       <div class="actions">
+        ${prayer.id === "contrition" ? `<button class="secondary" data-go="confession">Walk through Confession</button>` : ""}
         ${catechismLink(prayer.ccc, "Take me deeper in the Catechism")}
         <a class="secondary link-button" href="${prayer.official}" target="_blank" rel="noreferrer">${prayer.official.includes("catholic.com") ? "Read this prayer on Catholic Answers" : "Read this prayer on the official site"}</a>
         <button class="secondary" data-go="prayers">Back to the prayer list</button>
@@ -1496,6 +1689,7 @@ function renderCatechismTopic() {
       </div>
       <div class="actions">
         ${topic.id === "church" ? `<button class="secondary" data-go="fathers">Read the early Church Fathers</button>` : ""}
+        ${topic.id === "penance" ? `<button class="secondary" data-go="confession">Walk through Confession</button>` : ""}
         <a class="primary link-button" href="${topic.official}" target="_blank" rel="noreferrer">Read the official paragraphs</a>
         <button class="secondary" data-go="ocia">See this in the OCIA path</button>
         <button class="secondary" data-go="catechism">Back to the Catechism list</button>
@@ -1657,6 +1851,8 @@ function render() {
     home: renderHome,
     "first-mass": renderFirstMass,
     mass: renderMass,
+    confession: renderConfession,
+    "confession-walk": renderConfessionWalk,
     rhythm: renderRhythm,
     prayers: renderPrayers,
     prayer: renderPrayer,
@@ -1740,6 +1936,16 @@ document.getElementById("app").addEventListener("click", (event) => {
     saveState();
     return render();
   }
+  if (target.dataset.confessionQuestion) {
+    state.confessionQuestion = Number(target.dataset.confessionQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.confessionExam) {
+    state.confessionExam = Number(target.dataset.confessionExam);
+    saveState();
+    return render();
+  }
   if (target.dataset.action === "toggle-why") {
     state.massWhy = !state.massWhy;
     saveState();
@@ -1759,6 +1965,28 @@ document.getElementById("app").addEventListener("click", (event) => {
   if (target.dataset.action === "mass-prev") {
     state.massStep = Math.max(0, state.massStep - 1);
     state.massWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-confession-why") {
+    state.confessionWhy = !state.confessionWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "confession-next") {
+    if (state.confessionStep >= CONFESSION_STEPS.length - 1) {
+      state.confessionStep = 0;
+      state.confessionWhy = false;
+      return go("home");
+    }
+    state.confessionStep += 1;
+    state.confessionWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "confession-prev") {
+    state.confessionStep = Math.max(0, state.confessionStep - 1);
+    state.confessionWhy = false;
     saveState();
     return render();
   }
