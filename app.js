@@ -61,8 +61,11 @@ const JOURNEY_PATHS = {
     steps: [
       { title: "Purification and Enlightenment", body: "The Lenten season of prayer and preparation before the sacraments.", go: "ocia", ociaPeriod: "purification" },
       { title: "Baptism", body: "The gateway to Christian life, for those preparing to be baptized.", ccc: "baptism" },
+      { title: "Walk through Baptism", body: "A gentle guide to the font, the water, and becoming a child of God.", go: "baptism" },
       { title: "Confirmation", body: "The gift of the Holy Spirit that strengthens Baptism.", ccc: "confirmation" },
+      { title: "Walk through Confirmation", body: "A gentle guide to the sealing with the Holy Spirit.", go: "confirmation" },
       { title: "The Eucharist", body: "The source and summit of Christian life.", ccc: "eucharist" },
+      { title: "Walk through Holy Communion", body: "A gentle guide to preparing, approaching the altar, and receiving Christ.", go: "communion" },
       { title: "Penance and Reconciliation", body: "Many candidates celebrate Penance before Confirmation and Holy Communion.", ccc: "penance" },
       { title: "Walk through Confession", body: "A gentle guide to preparing, confessing, and receiving God's mercy.", go: "confession" },
       { title: "Learn the Our Father", body: "The prayer Jesus taught, often handed on as the sacraments draw near.", prayer: "our-father" },
@@ -80,6 +83,7 @@ const JOURNEY_PATHS = {
       { title: "Learn the Act of Contrition", body: "A prayer of sorrow and trust as you prepare to come home.", prayer: "contrition" },
       { title: "Prepare for Mass again", body: "What to expect when you return to a parish, even after a long time away.", go: "first-mass" },
       { title: "Follow the shape of the Mass", body: "The responses and gestures may feel familiar, or newly learned.", go: "mass" },
+      { title: "Receive Holy Communion again", body: "A quiet guide to approaching the altar after time away.", go: "communion" },
       { title: "Begin a simple daily rhythm", body: "The Sign of the Cross, a morning offering, and an evening examen.", go: "rhythm" },
       { title: "Pray the Divine Mercy Chaplet", body: "A prayer of trust in Christ's mercy, often prayed at 3 p.m.", prayer: "divine-mercy-chaplet" },
       { title: "The Church", body: "One, holy, catholic, and apostolic: the family you are returning to.", ccc: "church" },
@@ -276,6 +280,278 @@ const FIRST_MASS = [
   { title: "What if I cannot kneel?", body: "Stand, sit, or bow as you are able. The Church asks for reverence, not for physical strain." },
   { title: "Am I even allowed to be here?", body: "Yes. Visitors are welcome at Mass. You do not have to be Catholic to attend and pray." },
   { title: "What do I do during Communion?", body: "If you are not yet receiving, remain in prayer or follow local custom for a blessing. Your presence is still a gift." },
+];
+
+const COMMUNION_QUESTIONS = [
+  { title: "Who can receive Holy Communion?", body: "Catholics who have received the sacraments of initiation, or who have been received into full communion, may receive. The Church asks that a person not be conscious of grave sin, and that they have fasted for one hour." },
+  { title: "What if I am not yet Catholic?", body: "You are welcome at Mass. You may remain in the pew and pray, or come forward with arms crossed for a blessing if that is the custom there. Waiting is a respectful part of the journey." },
+  { title: "Do I receive on the tongue or in the hand?", body: "Both are permitted. You may choose. If you receive in the hand, place one hand under the other, receive the Host, and consume it at once." },
+  { title: "What if I cannot walk forward easily?", body: "Tell an usher or the priest. Holy Communion can be brought to you in the pew." },
+  { title: "What if I am anxious about doing it wrong?", body: "Watch the person ahead of you. Bow, answer Amen, and receive. Reverence matters more than perfect memory of every gesture." },
+];
+
+const COMMUNION_STEPS = [
+  {
+    part: "Before Mass",
+    title: "Prepare your heart",
+    body: "Come to Mass hoping to receive Christ. A short prayer is enough. If you are conscious of grave sin, go to Confession first.",
+    you: "Lord, I am not worthy, yet I trust your mercy. Help me receive you with faith.",
+    why: "Holy Communion is a meeting with Christ himself. Preparation helps the heart stay honest and attentive.",
+    little: "A few quiet minutes before Mass is enough. You do not need a long speech.",
+    parish: "Some parishes invite a brief prayer of preparation. Your own short prayer is enough.",
+    prayer: "come-holy-spirit",
+    ccc: "eucharist",
+  },
+  {
+    part: "Before Mass",
+    title: "Keep the Eucharistic fast",
+    body: "The Church asks Catholics to fast from food and drink for one hour before receiving Holy Communion. Water and medicine are allowed. Illness is taken into account.",
+    you: "I can keep this hour as a quiet preparation.",
+    why: "Fasting is a small bodily yes that helps the heart stay ready.",
+    little: "If you ate recently and are unsure, you may still come to Mass. Ask a priest if you need help deciding whether to receive.",
+    parish: "This fast is for receiving Communion. If you are not receiving, you may still attend Mass after eating.",
+  },
+  {
+    part: "At Mass",
+    title: "Join the Communion procession",
+    body: "After the Lamb of God and the priest's invitation, those receiving come forward in the parish's usual way.",
+    you: "I can wait my turn and walk with reverence.",
+    why: "The procession is a shared going-forth to receive the one Bread.",
+    little: "If there is an usher, follow their lead. Leave a little space between people.",
+    parish: "Some parishes come row by row. Others come from the sides. Follow the people near you.",
+  },
+  {
+    part: "At Mass",
+    title: "Make a bow of reverence",
+    body: "In the United States, Holy Communion is usually received standing, unless you wish to kneel. Make a simple bow before you receive.",
+    you: "A bow of the head is enough.",
+    why: "The bow honors Christ present in the Eucharist.",
+    little: "If kneeling is difficult, stand and bow as you are able. The Church asks for reverence, not for strain.",
+    parish: "Some churches have a Communion rail or kneeler. Follow the parish, or ask.",
+  },
+  {
+    part: "At Mass",
+    title: "Receive the Body of Christ",
+    body: "The minister shows the Host and says, The Body of Christ. You answer Amen, and receive on the tongue or in the hand. Consume the Host at once.",
+    you: "Amen.",
+    why: "Amen means yes, it is true. You are professing faith that this is Christ.",
+    little: "If you receive in the hand, let the Host be placed in your hand. Do not take it yourself. If a particle falls, tell the minister quietly.",
+    parish: "The choice of tongue or hand belongs to the person receiving. Hands should be clean.",
+    ccc: "eucharist",
+  },
+  {
+    part: "At Mass",
+    title: "The Precious Blood, if offered",
+    body: "Some parishes offer the chalice. The minister says, The Blood of Christ. You answer Amen, take the chalice carefully, drink a little, and return it. You may receive the Host alone.",
+    you: "Amen.",
+    why: "Christ is fully present under each form. Receiving the Host alone is a complete Communion.",
+    little: "Do not dip the Host into the chalice yourself. If you cannot drink from the cup, receive the Host only.",
+    parish: "Many Sunday Masses offer the Host alone. Follow what is offered that day.",
+  },
+  {
+    part: "At Mass",
+    title: "Return to your pew and pray",
+    body: "Walk back quietly. Kneel or sit as you are able, and thank Jesus for coming to you.",
+    you: "Stay a moment in silent thanks.",
+    why: "Thanksgiving keeps Communion from becoming only a procession.",
+    little: "If you need to sit, sit. God receives a quiet heart.",
+    parish: "Some people kneel after Communion. Others sit if kneeling is hard.",
+    prayer: "anima-christi",
+  },
+  {
+    part: "Afterward",
+    title: "Live what you have received",
+    body: "Communion does not end at the church door. Christ sends you to love God and neighbor in ordinary life. The Church asks Catholics to receive Holy Communion at least once a year, and encourages frequent reception, especially on Sundays.",
+    you: "Thank you, Lord. Help me live this gift.",
+    why: "The Eucharist is food for the journey, not only a moment inside the liturgy.",
+    little: "If you can, stay a minute after Mass before you leave.",
+    parish: "Some people return later in the week for Mass or for a visit to the Blessed Sacrament.",
+    prayer: "anima-christi",
+    ccc: "eucharist",
+  },
+];
+
+const BAPTISM_QUESTIONS = [
+  { title: "Who is baptized?", body: "Baptism is for those who have not yet been baptized. In OCIA, unbaptized adults are called catechumens. Infants are also baptized, with parents and godparents speaking the faith for them." },
+  { title: "What if I was already baptized?", body: "Baptism is given only once. If you were already baptized with water in the name of the Trinity, you keep that Baptism. Candidates profess the Catholic faith and usually receive Confirmation and the Eucharist." },
+  { title: "What is a godparent or sponsor?", body: "A godparent or sponsor is a practicing Catholic who walks with you, prays for you, and helps you live the faith. Your parish can help if you are still looking for one." },
+  { title: "Is it immersion or pouring?", body: "Both are used. The minister may immerse the person or pour water over the head. In either case, water and the words of Baptism belong together." },
+  { title: "What if I am nervous?", body: "That is common. The priest or deacon will lead you. Your sponsor stands with you. You do not have to remember every gesture alone." },
+];
+
+const BAPTISM_STEPS = [
+  {
+    part: "Before the day",
+    title: "Prepare with the parish",
+    body: "Baptism is not a private ceremony. The Church walks with you through prayer, teaching, and the parish rites. Stay close to your catechist, sponsor, and priest.",
+    you: "I can keep praying, asking questions, and showing up.",
+    why: "Preparation helps the heart say yes to the gift God is already offering.",
+    little: "Bring your questions to your sponsor or catechist. No question is too small.",
+    parish: "Adults often prepare through OCIA. Families prepare with the parish for an infant Baptism.",
+    prayer: "come-holy-spirit",
+    ccc: "baptism",
+  },
+  {
+    part: "Before the day",
+    title: "A sponsor walks with you",
+    body: "A godparent or sponsor stands with you at the font and promises to help you live as a Christian. Choose someone who can pray with you and keep walking after the day itself.",
+    you: "I do not have to walk this alone.",
+    why: "Faith is received in the Church. A sponsor is a living sign of that companionship.",
+    little: "If you do not yet have a sponsor, tell your parish. They can help.",
+    parish: "Some parishes ask for one godparent. Others welcome two. Follow your parish.",
+  },
+  {
+    part: "The sacrament",
+    title: "Come to the font",
+    body: "The celebration happens at the baptismal font, often during Mass. The priest or deacon welcomes you, and the Church gathers around the water.",
+    you: "I can come forward and stand with my sponsor.",
+    why: "The font is the place of new birth. Holy water at the church door recalls this same beginning.",
+    little: "Wear something modest and simple. If water will touch your hair or clothes, that is part of the sign.",
+    parish: "Some fonts are near the entrance. Others stand near the sanctuary. Follow the minister.",
+    ccc: "baptism",
+  },
+  {
+    part: "The sacrament",
+    title: "Renounce sin and profess the faith",
+    body: "Before the water, you renounce sin and profess the faith of the Church. Adults speak for themselves. For an infant, parents and godparents speak.",
+    you: "I believe.",
+    why: "Baptism is a free yes to Christ and a turning away from all that keeps a person from him.",
+    little: "If the words leave you, the minister can lead you. A sincere yes is enough.",
+    parish: "The profession often follows the Apostles' Creed, in questions and answers.",
+    prayer: "apostles-creed",
+  },
+  {
+    part: "The sacrament",
+    title: "Water and the words of Baptism",
+    body: "The minister baptizes with water in the name of the Father, and of the Son, and of the Holy Spirit. This is the heart of the sacrament.",
+    you: "Receive the water with trust.",
+    why: "Water and the word together bring about the new birth. Sin is washed away, and a person becomes a child of God and a member of the Church.",
+    little: "Stay still and let the minister pour or immerse. You do not have to do anything complicated.",
+    parish: "Some parishes immerse. Others pour water three times. Both are true Baptism.",
+    prayer: "sign",
+    ccc: "baptism",
+  },
+  {
+    part: "The sacrament",
+    title: "White garment and candle",
+    body: "The newly baptized may be clothed in white and receive a lighted candle from the Easter candle. These signs say: you have put on Christ, and you are to walk as a child of the light.",
+    you: "Receive these signs with gratitude.",
+    why: "The white garment and the candle help the eyes see what the water has done.",
+    little: "Hold the candle carefully. Someone nearby can help if needed.",
+    parish: "Some parishes use a full white garment. Others use a white cloth or shawl.",
+  },
+  {
+    part: "If you are already baptized",
+    title: "Keep the Baptism you received",
+    body: "If you were already baptized with water in the name of the Trinity, the Church does not baptize you again. You keep that Baptism. In OCIA, candidates profess the Catholic faith and usually receive Confirmation and the Eucharist.",
+    you: "I can give thanks for the Baptism I already carry.",
+    why: "There is one Lord, one faith, one Baptism. The Church honors a true Baptism wherever it was received.",
+    little: "If you are unsure whether your Baptism was with water in the name of the Trinity, tell your priest. He can help.",
+    parish: "Bring a baptismal certificate if your parish asks for one.",
+    ccc: "initiation-journey",
+  },
+  {
+    part: "Afterward",
+    title: "Live as a child of God",
+    body: "Baptism is a beginning. Confirmation and the Eucharist complete Christian initiation. Then the ordinary life of prayer, Sunday Mass, and love of neighbor begins to unfold.",
+    you: "Thank you, Father. Help me live as your child.",
+    why: "The grace of Baptism is meant to bear fruit in daily life, not only on the day at the font.",
+    little: "Keep the baptismal candle as a reminder, or light a small candle at home when you pray.",
+    parish: "Many parishes celebrate adult Baptism at the Easter Vigil, together with Confirmation and Holy Communion.",
+    ccc: "baptism",
+  },
+];
+
+const CONFIRMATION_QUESTIONS = [
+  { title: "Who can be confirmed?", body: "Confirmation is for the baptized. A person should profess the faith, be in a state of grace, and be ready to live as a witness of Christ. Many adults receive it with Baptism or when they are received into full communion." },
+  { title: "What if I was baptized Catholic but never confirmed?", body: "You can still be confirmed. Speak with your parish. They can help you prepare, even if many years have passed." },
+  { title: "Do I need a Confirmation name?", body: "Many people choose a saint's name as a patron. Some dioceses ask for this, and others do not. Follow your parish." },
+  { title: "Who is the sponsor?", body: "A sponsor is a confirmed Catholic who walks with you. Often it is a godparent. Your parish can explain who may serve." },
+  { title: "What if I have not been to Confession?", body: "If you are conscious of grave sin, go to Confession before Confirmation. The Church asks us to receive this sacrament in a state of grace." },
+];
+
+const CONFIRMATION_STEPS = [
+  {
+    part: "Before the day",
+    title: "Prepare with prayer",
+    body: "Ask the Holy Spirit to prepare your heart. Confirmation strengthens Baptism and sends you to live as a witness of Christ.",
+    you: "Come, Holy Spirit. Help me receive you with faith.",
+    why: "Preparation is part of saying yes to the Spirit's gift.",
+    little: "A short prayer each day is enough. You do not need a long speech.",
+    parish: "Your parish or OCIA group will tell you the dates for rehearsal and the celebration.",
+    prayer: "come-holy-spirit",
+    ccc: "confirmation",
+  },
+  {
+    part: "Before the day",
+    title: "Come in a state of grace",
+    body: "If you are conscious of grave sin, celebrate Confession before Confirmation. Frequent Confession is a help for every Catholic, not only on this day.",
+    you: "I can bring my sins to Christ's mercy first.",
+    why: "Confirmation is a gift of the Spirit. The Church asks us to receive it with a reconciled heart.",
+    little: "If you are unsure whether you need to go, ask the priest. He is there to help.",
+    parish: "Many parishes offer Confession in the days before Confirmation.",
+    ccc: "penance",
+  },
+  {
+    part: "The sacrament",
+    title: "Renew your baptismal promises",
+    body: "When Confirmation is celebrated apart from Baptism, the rite begins with a renewal of baptismal promises. This shows that Confirmation follows Baptism and completes it.",
+    you: "I believe.",
+    why: "The Spirit's seal strengthens the yes you, or your godparents, already gave at the font.",
+    little: "Answer clearly if you can. If you forget a line, the bishop or priest will lead.",
+    parish: "Adults baptized at the Vigil are usually confirmed at once, without a separate renewal.",
+    prayer: "apostles-creed",
+    ccc: "baptism",
+  },
+  {
+    part: "The sacrament",
+    title: "The laying on of hands",
+    body: "The bishop, or a priest with the faculty to confirm, extends his hands over those to be confirmed and prays for the outpouring of the Holy Spirit.",
+    you: "Stand or kneel as the parish asks, and receive the prayer.",
+    why: "Since the time of the apostles, the laying on of hands has been a sign of the gift of the Spirit.",
+    little: "Stay still and pray. You do not have to say anything during this prayer.",
+    parish: "The bishop is the ordinary minister. In adult initiation, a priest often confirms as well.",
+  },
+  {
+    part: "The sacrament",
+    title: "Be sealed with the Holy Spirit",
+    body: "The minister anoints your forehead with sacred chrism and says that you are sealed with the gift of the Holy Spirit. You answer Amen. Your sponsor may place a hand on your shoulder.",
+    you: "Amen.",
+    why: "The anointing marks you as belonging to Christ. Chrism is a sign of consecration, strength, and joy.",
+    little: "The oil has a gentle fragrance. It will remain for a little while. That is part of the sign.",
+    parish: "The bishop or priest anoints with his thumb. Follow the line, then return to your place.",
+    ccc: "confirmation",
+  },
+  {
+    part: "The sacrament",
+    title: "Share the sign of peace",
+    body: "The rite often ends with a sign of peace. This shows communion with the bishop and with the whole Church.",
+    you: "Peace be with you.",
+    why: "Confirmation binds a person more closely to the Church and her mission.",
+    little: "A simple greeting is enough.",
+    parish: "Some celebrations continue at once into the Liturgy of the Eucharist.",
+  },
+  {
+    part: "Often the same day",
+    title: "Receive Holy Communion",
+    body: "When adults are initiated, Confirmation and the Eucharist belong together with Baptism. Many Confirmation Masses also include Holy Communion.",
+    you: "If you receive: Amen.",
+    why: "The three sacraments of initiation are one journey: born of water and the Spirit, sealed by the Spirit, and fed with Christ.",
+    little: "If you have not yet received Communion, your parish will tell you when that day comes.",
+    parish: "Follow the Communion customs of the parish, just as at Sunday Mass.",
+    ccc: "eucharist",
+  },
+  {
+    part: "Afterward",
+    title: "Live as a witness",
+    body: "Confirmation sends you to bear witness to Christ in ordinary life: at home, at work, and in the parish. The Spirit's gift is meant to be lived, not only remembered.",
+    you: "Holy Spirit, help me live what I have received.",
+    why: "The seal of the Spirit strengthens a person to spread and defend the faith by word and deed.",
+    little: "Choose one simple way to pray this week, and keep it.",
+    parish: "Mystagogy is the season of unfolding these mysteries after the sacraments. Your parish can keep walking with you.",
+    prayer: "come-holy-spirit",
+    ccc: "confirmation",
+  },
 ];
 
 const CONFESSION_QUESTIONS = [
@@ -656,6 +932,10 @@ const TERMS = [
   { id: "mystagogy", word: "Mystagogy", say: "MIS-tuh-goh-jee", meaning: "The season after initiation when new Catholics continue to unfold the mysteries they have received.", where: "It follows the Easter sacraments.", ccc: "initiation-journey" },
   { id: "confession", word: "Confession", say: "kun-FESH-un", meaning: "The sacrament in which a baptized Catholic confesses sins to a priest and receives absolution. It is also called Penance or Reconciliation.", where: "You will meet it in a confessional or reconciliation room, often before Mass.", ccc: "penance" },
   { id: "absolution", word: "Absolution", say: "ab-suh-LOO-shun", meaning: "The words and blessing by which the priest, acting in the person of Christ, forgives sins in Confession.", where: "This comes near the end of the sacrament, and the person answers Amen.", ccc: "penance" },
+  { id: "host", word: "Host", say: "HOHST", meaning: "The consecrated bread that is the Body of Christ.", where: "You will see the Host at the altar and receive it at Holy Communion.", ccc: "eucharist" },
+  { id: "holy-communion", word: "Holy Communion", say: "HOH-lee kuh-MYOON-yun", meaning: "The reception of the Body and Blood of Christ at Mass. The word Communion also names the unity of the Church.", where: "This happens after the Our Father and the Lamb of God.", ccc: "eucharist" },
+  { id: "chrism", word: "Chrism", say: "KRIZ-uhm", meaning: "Sacred oil consecrated by the bishop. It is used at Baptism, Confirmation, and Holy Orders.", where: "You may smell its fragrance at Confirmation, when the forehead is anointed.", ccc: "confirmation" },
+  { id: "sponsor", word: "Sponsor", say: "SPON-ser", meaning: "A practicing Catholic who walks with a person preparing for Baptism, Confirmation, or reception into the Church. A godparent is a kind of sponsor at Baptism.", where: "The sponsor stands with you at the font or at Confirmation.", ccc: "initiation-journey" },
 ];
 
 const OCIA_PERIODS = [
@@ -832,7 +1112,7 @@ const CATECHISM_TOPICS = [
     cite: "CCC 1213–1216",
     keywords: "baptism font water ocia catechumen initiation",
     summary: "Baptism is the gateway to Christian life. Through water and the word, a person is freed from sin, reborn as a child of God, and joined to the Church.",
-    beginner: "Holy water at the church door recalls this beginning. If you are preparing for Baptism, the Church is already walking with you. If you were already baptized, you keep that Baptism and are received into full communion.",
+    beginner: "Holy water at the church door recalls this beginning. If you are preparing for Baptism, these pages can walk with you, and a priest or catechist can help when you are ready. If you were already baptized, you keep that Baptism and are received into full communion.",
     official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_1.index.html",
   },
   {
@@ -842,8 +1122,8 @@ const CATECHISM_TOPICS = [
     cite: "CCC 1285–1289",
     keywords: "confirmation holy spirit chrism seal",
     summary: "Confirmation strengthens Baptism with the gift of the Holy Spirit and binds a person more closely to the Church and her mission.",
-    beginner: "Many adults in OCIA receive Confirmation together with Baptism or after being received into full communion.",
-    official: "https://www.vatican.va/content/catechism/en.html",
+    beginner: "Many adults in OCIA receive Confirmation together with Baptism or after being received into full communion. These pages can walk with you through the laying on of hands and the anointing, and a priest or catechist can help when you are ready.",
+    official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_2.html",
   },
   {
     id: "eucharist",
@@ -852,7 +1132,7 @@ const CATECHISM_TOPICS = [
     cite: "CCC 1324–1327, 1373–1378",
     keywords: "eucharist mass communion real presence transubstantiation tabernacle altar",
     summary: "The Eucharist is the source and summit of Christian life. In it Christ is truly, really, and substantially present under the appearances of bread and wine.",
-    beginner: "This is why Catholics genuflect toward the tabernacle, and why those not yet able to receive still come to Mass with reverence.",
+    beginner: "This is why Catholics genuflect toward the tabernacle, and why those not yet able to receive still come to Mass with reverence. If you are preparing to receive for the first time, these pages can walk with you, and a priest or catechist can help when you are ready.",
     official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_3/i_the_eucharist_source_and_summit_of_ecclesial_life.html",
   },
   {
@@ -993,6 +1273,15 @@ const defaultState = () => ({
   confessionWhy: false,
   confessionQuestion: 0,
   confessionExam: 0,
+  communionStep: 0,
+  communionWhy: false,
+  communionQuestion: 0,
+  baptismStep: 0,
+  baptismWhy: false,
+  baptismQuestion: 0,
+  confirmationStep: 0,
+  confirmationWhy: false,
+  confirmationQuestion: 0,
   teachLittle: true,
   mobilityAsAble: true,
   rhythmOpen: null,
@@ -1322,6 +1611,21 @@ function renderHome() {
           <strong>Walk through Reconciliation</strong>
           <span>Prepare gently, know what happens, and receive God's mercy.</span>
         </button>
+        <button class="home-tile" data-go="communion">
+          <span class="badge">Holy Communion</span>
+          <strong>Walk through receiving Communion</strong>
+          <span>Prepare gently, know what to do, and receive Christ with reverence.</span>
+        </button>
+        <button class="home-tile" data-go="baptism">
+          <span class="badge">Baptism</span>
+          <strong>Walk through Baptism</strong>
+          <span>Prepare gently, come to the font, and begin life as a child of God.</span>
+        </button>
+        <button class="home-tile" data-go="confirmation">
+          <span class="badge">Confirmation</span>
+          <strong>Walk through Confirmation</strong>
+          <span>Prepare gently, receive the seal of the Spirit, and live as a witness.</span>
+        </button>
         <button class="home-tile" data-go="ocia">
           <span class="badge">OCIA and the Catechism</span>
           <strong>Line up the CCC with your OCIA period</strong>
@@ -1372,6 +1676,7 @@ function renderFirstMass() {
       </div>
       <div class="actions">
         <button class="primary" data-go="mass">Practice following Mass</button>
+        <button class="secondary" data-go="communion">Walk through Holy Communion</button>
         <button class="secondary" data-go="church">Look around a parish first</button>
       </div>
     </section>
@@ -1402,6 +1707,8 @@ function renderMass() {
       <div class="actions">
         ${prayerLink(step.prayer, "Open this prayer")}
         ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        ${step.title === "Holy water and the Sign of the Cross" ? `<button class="secondary" data-go="baptism">Walk through Baptism</button>` : ""}
+        ${step.title === "Holy Communion" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
         <button class="primary" data-action="mass-next">${state.massStep === MASS_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
         <button class="secondary" data-action="mass-prev" ${state.massStep === 0 ? "disabled" : ""}>Previous</button>
       </div>
@@ -1470,8 +1777,184 @@ function renderConfessionWalk() {
       <div class="actions">
         ${prayerLink(step.prayer, "Open this prayer")}
         ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        ${step.title === "Give thanks and do the penance" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
         <button class="primary" data-action="confession-next">${state.confessionStep === CONFESSION_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
         <button class="secondary" data-action="confession-prev" ${state.confessionStep === 0 ? "disabled" : ""}>Previous</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderCommunion() {
+  return `
+    <section class="screen">
+      ${topbar("Holy Communion")}
+      <p class="kicker">Christ gives himself as food</p>
+      <h2>You can come to the altar with reverence.</h2>
+      <p class="lede">Holy Communion is the moment at Mass when Catholics receive the Body and Blood of Christ. These pages show the little steps. If you are not yet able to receive, you are still welcome at Mass, and your prayer is a real gift.</p>
+      <div class="stack" style="margin-top:16px">
+        ${COMMUNION_QUESTIONS.map((entry, index) => `
+          <button class="choice ${state.communionQuestion === index ? "selected" : ""}" data-communion-question="${index}">
+            <strong>${entry.title}</strong>
+            <span>${state.communionQuestion === index ? entry.body : "Tap to read"}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="note">
+        If you are conscious of grave sin, the Church asks you to go to Confession before receiving Holy Communion.
+      </div>
+      <div class="actions">
+        <button class="primary" data-go="communion-walk">Walk through Holy Communion</button>
+        ${catechismLink("eucharist", "Open the Catechism on the Eucharist")}
+        ${prayerLink("anima-christi", "Learn the Anima Christi")}
+        <button class="secondary" data-go="confession">Walk through Confession</button>
+        <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/the-mass/order-of-mass/liturgy-of-the-eucharist/guidelines-for-the-reception-of-communion" target="_blank" rel="noreferrer">Read the USCCB guidelines for receiving Communion</a>
+      </div>
+    </section>
+  `;
+}
+
+function renderCommunionWalk() {
+  const step = COMMUNION_STEPS[state.communionStep] || COMMUNION_STEPS[0];
+  return `
+    <section class="screen">
+      ${topbar("Walk through Holy Communion")}
+      <p class="kicker">${step.part}</p>
+      <div class="progress" aria-hidden="true"><span style="width:${((state.communionStep + 1) / COMMUNION_STEPS.length) * 100}%"></span></div>
+      <h2>${step.title}</h2>
+      <p class="lede">${step.body}</p>
+      <div class="step-card" style="margin-top:14px; cursor:default">
+        <strong>You</strong>
+        <span>${step.you}</span>
+      </div>
+      ${state.teachLittle ? `<div class="why"><strong>Teach me the little things.</strong><p class="soft">${step.little}</p></div>` : ""}
+      <div class="why">
+        <button data-action="toggle-communion-why">${state.communionWhy ? "Hide why" : "Why do we do this?"}</button>
+        ${state.communionWhy ? `<p class="soft">${step.why}</p>` : ""}
+      </div>
+      <div class="parish"><strong>At Your Parish…</strong><br>${step.parish}</div>
+      <div class="actions">
+        ${prayerLink(step.prayer, "Open this prayer")}
+        ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        <button class="primary" data-action="communion-next">${state.communionStep === COMMUNION_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
+        <button class="secondary" data-action="communion-prev" ${state.communionStep === 0 ? "disabled" : ""}>Previous</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderBaptism() {
+  return `
+    <section class="screen">
+      ${topbar("Baptism")}
+      <p class="kicker">The gateway to Christian life</p>
+      <h2>You can come to the font with trust.</h2>
+      <p class="lede">Baptism is the first sacrament. Through water and the word, a person is freed from sin, reborn as a child of God, and joined to the Church. These pages are a gentle guide. If you were already baptized, you keep that Baptism.</p>
+      <div class="stack" style="margin-top:16px">
+        ${BAPTISM_QUESTIONS.map((entry, index) => `
+          <button class="choice ${state.baptismQuestion === index ? "selected" : ""}" data-baptism-question="${index}">
+            <strong>${entry.title}</strong>
+            <span>${state.baptismQuestion === index ? entry.body : "Tap to read"}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="note">
+        Baptism is given only once. A true Baptism with water in the name of the Trinity is not repeated.
+      </div>
+      <div class="actions">
+        <button class="primary" data-go="baptism-walk">Walk through Baptism</button>
+        ${catechismLink("baptism", "Open the Catechism on Baptism")}
+        <button class="secondary" data-go="confirmation">Walk through Confirmation</button>
+        <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/baptism" target="_blank" rel="noreferrer">Read the USCCB guide to Baptism</a>
+      </div>
+    </section>
+  `;
+}
+
+function renderBaptismWalk() {
+  const step = BAPTISM_STEPS[state.baptismStep] || BAPTISM_STEPS[0];
+  return `
+    <section class="screen">
+      ${topbar("Walk through Baptism")}
+      <p class="kicker">${step.part}</p>
+      <div class="progress" aria-hidden="true"><span style="width:${((state.baptismStep + 1) / BAPTISM_STEPS.length) * 100}%"></span></div>
+      <h2>${step.title}</h2>
+      <p class="lede">${step.body}</p>
+      <div class="step-card" style="margin-top:14px; cursor:default">
+        <strong>You</strong>
+        <span>${step.you}</span>
+      </div>
+      ${state.teachLittle ? `<div class="why"><strong>Teach me the little things.</strong><p class="soft">${step.little}</p></div>` : ""}
+      <div class="why">
+        <button data-action="toggle-baptism-why">${state.baptismWhy ? "Hide why" : "Why do we do this?"}</button>
+        ${state.baptismWhy ? `<p class="soft">${step.why}</p>` : ""}
+      </div>
+      <div class="parish"><strong>At Your Parish…</strong><br>${step.parish}</div>
+      <div class="actions">
+        ${prayerLink(step.prayer, "Open this prayer")}
+        ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        ${step.title === "Live as a child of God" ? `<button class="secondary" data-go="confirmation">Walk through Confirmation</button>` : ""}
+        <button class="primary" data-action="baptism-next">${state.baptismStep === BAPTISM_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
+        <button class="secondary" data-action="baptism-prev" ${state.baptismStep === 0 ? "disabled" : ""}>Previous</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderConfirmation() {
+  return `
+    <section class="screen">
+      ${topbar("Confirmation")}
+      <p class="kicker">Sealed with the gift of the Spirit</p>
+      <h2>You can receive this strengthening with trust.</h2>
+      <p class="lede">Confirmation completes baptismal grace. The baptized person is sealed with the Holy Spirit and strengthened to live as a witness of Christ. These pages are a gentle guide. A priest or catechist can walk with you through anything that still feels unclear.</p>
+      <div class="stack" style="margin-top:16px">
+        ${CONFIRMATION_QUESTIONS.map((entry, index) => `
+          <button class="choice ${state.confirmationQuestion === index ? "selected" : ""}" data-confirmation-question="${index}">
+            <strong>${entry.title}</strong>
+            <span>${state.confirmationQuestion === index ? entry.body : "Tap to read"}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="note">
+        Confirmation is for the baptized. If you are conscious of grave sin, the Church asks you to go to Confession first.
+      </div>
+      <div class="actions">
+        <button class="primary" data-go="confirmation-walk">Walk through Confirmation</button>
+        ${catechismLink("confirmation", "Open the Catechism on Confirmation")}
+        ${prayerLink("come-holy-spirit", "Learn Come, Holy Spirit")}
+        <button class="secondary" data-go="confession">Walk through Confession</button>
+        <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/confirmation" target="_blank" rel="noreferrer">Read the USCCB guide to Confirmation</a>
+      </div>
+    </section>
+  `;
+}
+
+function renderConfirmationWalk() {
+  const step = CONFIRMATION_STEPS[state.confirmationStep] || CONFIRMATION_STEPS[0];
+  return `
+    <section class="screen">
+      ${topbar("Walk through Confirmation")}
+      <p class="kicker">${step.part}</p>
+      <div class="progress" aria-hidden="true"><span style="width:${((state.confirmationStep + 1) / CONFIRMATION_STEPS.length) * 100}%"></span></div>
+      <h2>${step.title}</h2>
+      <p class="lede">${step.body}</p>
+      <div class="step-card" style="margin-top:14px; cursor:default">
+        <strong>You</strong>
+        <span>${step.you}</span>
+      </div>
+      ${state.teachLittle ? `<div class="why"><strong>Teach me the little things.</strong><p class="soft">${step.little}</p></div>` : ""}
+      <div class="why">
+        <button data-action="toggle-confirmation-why">${state.confirmationWhy ? "Hide why" : "Why do we do this?"}</button>
+        ${state.confirmationWhy ? `<p class="soft">${step.why}</p>` : ""}
+      </div>
+      <div class="parish"><strong>At Your Parish…</strong><br>${step.parish}</div>
+      <div class="actions">
+        ${prayerLink(step.prayer, "Open this prayer")}
+        ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        ${step.title === "Receive Holy Communion" || step.title === "Live as a witness" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
+        <button class="primary" data-action="confirmation-next">${state.confirmationStep === CONFIRMATION_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
+        <button class="secondary" data-action="confirmation-prev" ${state.confirmationStep === 0 ? "disabled" : ""}>Previous</button>
       </div>
     </section>
   `;
@@ -1563,6 +2046,7 @@ function renderPrayer() {
       ${prayer.parish ? `<div class="parish"><strong>At Your Parish…</strong><br>${prayer.parish}</div>` : ""}
       <div class="actions">
         ${prayer.id === "contrition" ? `<button class="secondary" data-go="confession">Walk through Confession</button>` : ""}
+        ${prayer.id === "anima-christi" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
         ${catechismLink(prayer.ccc, "Take me deeper in the Catechism")}
         <a class="secondary link-button" href="${prayer.official}" target="_blank" rel="noreferrer">${prayer.official.includes("catholic.com") ? "Read this prayer on Catholic Answers" : "Read this prayer on the official site"}</a>
         <button class="secondary" data-go="prayers">Back to the prayer list</button>
@@ -1602,6 +2086,13 @@ function renderOcia() {
       ${period.id === "catechumenate" ? `
         <div class="actions">
           <button class="secondary" data-go="fathers">Read how the early Christians recognized the Church</button>
+        </div>
+      ` : ""}
+      ${period.id === "purification" || period.id === "initiation" || period.id === "mystagogy" ? `
+        <div class="actions">
+          <button class="secondary" data-go="baptism">Walk through Baptism</button>
+          <button class="secondary" data-go="confirmation">Walk through Confirmation</button>
+          <button class="secondary" data-go="communion">Walk through Holy Communion</button>
         </div>
       ` : ""}
       <p class="kicker" style="margin-top:18px">Catechism for this period</p>
@@ -1690,6 +2181,9 @@ function renderCatechismTopic() {
       <div class="actions">
         ${topic.id === "church" ? `<button class="secondary" data-go="fathers">Read the early Church Fathers</button>` : ""}
         ${topic.id === "penance" ? `<button class="secondary" data-go="confession">Walk through Confession</button>` : ""}
+        ${topic.id === "eucharist" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
+        ${topic.id === "baptism" ? `<button class="secondary" data-go="baptism">Walk through Baptism</button>` : ""}
+        ${topic.id === "confirmation" ? `<button class="secondary" data-go="confirmation">Walk through Confirmation</button>` : ""}
         <a class="primary link-button" href="${topic.official}" target="_blank" rel="noreferrer">Read the official paragraphs</a>
         <button class="secondary" data-go="ocia">See this in the OCIA path</button>
         <button class="secondary" data-go="catechism">Back to the Catechism list</button>
@@ -1792,6 +2286,7 @@ function renderChurch() {
       </article>
       <div class="actions">
         ${catechismLink(spot.ccc)}
+        ${spot.id === "font" ? `<button class="secondary" data-go="baptism">Walk through Baptism</button>` : ""}
         <button class="primary" data-go="first-mass">Prepare for Mass</button>
       </div>
     </section>
@@ -1853,6 +2348,12 @@ function render() {
     mass: renderMass,
     confession: renderConfession,
     "confession-walk": renderConfessionWalk,
+    communion: renderCommunion,
+    "communion-walk": renderCommunionWalk,
+    baptism: renderBaptism,
+    "baptism-walk": renderBaptismWalk,
+    confirmation: renderConfirmation,
+    "confirmation-walk": renderConfirmationWalk,
     rhythm: renderRhythm,
     prayers: renderPrayers,
     prayer: renderPrayer,
@@ -1946,6 +2447,21 @@ document.getElementById("app").addEventListener("click", (event) => {
     saveState();
     return render();
   }
+  if (target.dataset.communionQuestion) {
+    state.communionQuestion = Number(target.dataset.communionQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.baptismQuestion) {
+    state.baptismQuestion = Number(target.dataset.baptismQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.confirmationQuestion) {
+    state.confirmationQuestion = Number(target.dataset.confirmationQuestion);
+    saveState();
+    return render();
+  }
   if (target.dataset.action === "toggle-why") {
     state.massWhy = !state.massWhy;
     saveState();
@@ -1987,6 +2503,72 @@ document.getElementById("app").addEventListener("click", (event) => {
   if (target.dataset.action === "confession-prev") {
     state.confessionStep = Math.max(0, state.confessionStep - 1);
     state.confessionWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-communion-why") {
+    state.communionWhy = !state.communionWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "communion-next") {
+    if (state.communionStep >= COMMUNION_STEPS.length - 1) {
+      state.communionStep = 0;
+      state.communionWhy = false;
+      return go("home");
+    }
+    state.communionStep += 1;
+    state.communionWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "communion-prev") {
+    state.communionStep = Math.max(0, state.communionStep - 1);
+    state.communionWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-baptism-why") {
+    state.baptismWhy = !state.baptismWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "baptism-next") {
+    if (state.baptismStep >= BAPTISM_STEPS.length - 1) {
+      state.baptismStep = 0;
+      state.baptismWhy = false;
+      return go("home");
+    }
+    state.baptismStep += 1;
+    state.baptismWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "baptism-prev") {
+    state.baptismStep = Math.max(0, state.baptismStep - 1);
+    state.baptismWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-confirmation-why") {
+    state.confirmationWhy = !state.confirmationWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "confirmation-next") {
+    if (state.confirmationStep >= CONFIRMATION_STEPS.length - 1) {
+      state.confirmationStep = 0;
+      state.confirmationWhy = false;
+      return go("home");
+    }
+    state.confirmationStep += 1;
+    state.confirmationWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "confirmation-prev") {
+    state.confirmationStep = Math.max(0, state.confirmationStep - 1);
+    state.confirmationWhy = false;
     saveState();
     return render();
   }
