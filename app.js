@@ -22,6 +22,7 @@ const JOURNEY_PATHS = {
       { title: "Learn the Sign of the Cross", body: "A short prayer that begins almost every Catholic prayer.", prayer: "sign" },
       { title: "God and the desire for faith", body: "The Catechism begins with the heart that is already looking for God.", ccc: "god-faith" },
       { title: "See the inquiry period", body: "A time of first encounter, where questions are welcome.", go: "ocia", ociaPeriod: "inquiry" },
+      { title: "Learn how to begin with a parish", body: "Finding a church, the first conversation, and the quiet first yes.", go: "begin-ocia" },
       { title: "Write what drew you here", body: "A private note can keep the first questions without rushing them.", go: "journal" },
     ],
   },
@@ -36,6 +37,7 @@ const JOURNEY_PATHS = {
       { title: "Follow the shape of the Mass", body: "Stand, sit, kneel as able, and learn the little gestures.", go: "mass" },
       { title: "Learn the Apostles' Creed", body: "A short profession of the faith you will hear the Church confess.", prayer: "apostles-creed" },
       { title: "Walk the OCIA path", body: "See how inquiry, formation, and the sacraments fit together.", go: "ocia", ociaPeriod: "inquiry" },
+      { title: "Learn how to begin OCIA", body: "Finding a parish, asking for the first conversation, and bringing your questions.", go: "begin-ocia" },
       { title: "Write the questions that remain", body: "Keep the honest questions. A catechist can walk through them with you.", go: "journal" },
     ],
   },
@@ -50,6 +52,7 @@ const JOURNEY_PATHS = {
       { title: "How the early Christians recognized the Church", body: "A short Fathers path for when the question of the Church arises.", go: "fathers" },
       { title: "Learn the prayers of the Church", body: "Fundamental prayers, the Creed, and the prayers you will hear at Mass.", go: "prayers" },
       { title: "Follow along at Mass", body: "Practice the shape of Sunday worship before you sit in the pew.", go: "mass" },
+      { title: "Walk through the Easter Vigil", body: "See how the Church keeps watch, and how initiation often unfolds on that night.", go: "vigil" },
       { title: "Write what stayed with you after a session", body: "A private journal can hold what you want to ask next time.", go: "journal" },
     ],
   },
@@ -66,6 +69,8 @@ const JOURNEY_PATHS = {
       { title: "Walk through Confirmation", body: "A gentle guide to the sealing with the Holy Spirit.", go: "confirmation" },
       { title: "The Eucharist", body: "The source and summit of Christian life.", ccc: "eucharist" },
       { title: "Walk through Holy Communion", body: "A gentle guide to preparing, approaching the altar, and receiving Christ.", go: "communion" },
+      { title: "Walk through the Easter Vigil", body: "The night when Baptism, Confirmation, and first Holy Communion often happen together.", go: "vigil" },
+      { title: "Walk through reception into full communion", body: "For those already baptized, who keep that Baptism and profess the Catholic faith.", go: "reception" },
       { title: "Penance and Reconciliation", body: "Many candidates celebrate Penance before Confirmation and Holy Communion.", ccc: "penance" },
       { title: "Walk through Confession", body: "A gentle guide to preparing, confessing, and receiving God's mercy.", go: "confession" },
       { title: "Learn the Our Father", body: "The prayer Jesus taught, often handed on as the sacraments draw near.", prayer: "our-father" },
@@ -100,6 +105,7 @@ const JOURNEY_PATHS = {
       { title: "Mystagogy", body: "The season of unfolding the mysteries, which remains a pattern for every Catholic.", go: "ocia", ociaPeriod: "mystagogy" },
       { title: "Open the Catechism companion", body: "Return to a topic you want to understand more clearly.", go: "catechism" },
       { title: "Pray the Divine Mercy Chaplet", body: "A prayer many Catholics keep close in ordinary weeks.", prayer: "divine-mercy-chaplet" },
+      { title: "Walk through the Rosary", body: "A simple way to pray the mysteries of Christ's life with Mary.", go: "rosary" },
       { title: "Read the early Church Fathers", body: "Short witnesses to how the first Christians recognized the Church.", go: "fathers" },
       { title: "Write what God is showing you", body: "A private journal can keep the fruit of prayer and Mass.", go: "journal" },
     ],
@@ -114,6 +120,7 @@ const JOURNEY_PATHS = {
       { title: "Look up a Church word", body: "Narthex, ambo, tabernacle, and other words you may hear.", go: "language" },
       { title: "Learn the Sign of the Cross", body: "A short prayer you can try without committing to anything else.", prayer: "sign" },
       { title: "Prepare for a first Mass", body: "If you visit, these pages can make the first Sunday less unfamiliar.", go: "first-mass" },
+      { title: "Learn how to begin with a parish", body: "A gentle first step if you want to ask a Catholic church about the faith.", go: "begin-ocia" },
       { title: "What prayer is", body: "Prayer is a relationship with God, not a test you have to pass.", ccc: "prayer" },
       { title: "Write what you are noticing", body: "A private note can hold the questions while they are still forming.", go: "journal" },
     ],
@@ -554,6 +561,489 @@ const CONFIRMATION_STEPS = [
   },
 ];
 
+const VIGIL_QUESTIONS = [
+  { title: "When does the Easter Vigil begin?", body: "The Easter Vigil is the night liturgy of Holy Saturday, the evening before Easter Sunday. It begins after nightfall. This is the high point of the Church's year, and the usual night for adult initiation." },
+  { title: "How long is the Vigil?", body: "It is a long liturgy, often two hours or more. There are many readings, the baptismal liturgy, Confirmation when people are being initiated, and Holy Communion. Arrive a little early, and plan to stay." },
+  { title: "What if I am being baptized that night?", body: "Your parish will tell you where to stand, what to wear, and when to come forward with your godparent. The priest or bishop leads. You renounce sin, profess the faith, and receive Baptism, Confirmation, and Holy Communion." },
+  { title: "What if I was already baptized?", body: "The Church does not baptize you again. Candidates profess the Catholic faith and usually receive Confirmation and the Eucharist. Your parish will tell you whether that happens at the Vigil or on another suitable day." },
+  { title: "May I attend if I am not yet Catholic?", body: "Yes. You may gather with the Church, hold a candle, listen to the readings, and pray. If you are not yet able to receive Holy Communion, remain in the pew or follow the local custom for a blessing." },
+  { title: "What should I wear or bring?", body: "Modest, comfortable clothing is enough. If you will stand outside for the fire, dress for the weather. If you are being baptized, your parish may provide a white garment. Hold any candle carefully." },
+];
+
+const VIGIL_STEPS = [
+  {
+    part: "Before the night",
+    title: "Prepare with the parish",
+    body: "The Easter Vigil is the night the Church celebrates the Resurrection and, in many parishes, the sacraments of initiation. Stay close to your catechist, sponsor, and priest. They will tell you the time, the rehearsal, and where you will stand.",
+    you: "I can arrive ready to pray and to follow.",
+    why: "This night gathers the whole journey: light, Scripture, water, the Spirit, and the Eucharist.",
+    little: "Ask any remaining questions at the rehearsal. No question is too small.",
+    parish: "Some parishes hold a short practice for those being baptized or received.",
+    prayer: "come-holy-spirit",
+    ccc: "initiation-journey",
+  },
+  {
+    part: "Holy Saturday night",
+    title: "Gather after nightfall",
+    body: "The Vigil begins in darkness, after nightfall on Holy Saturday. The Church keeps watch for the Resurrection. A new fire is blessed, and the Easter candle is lit from that fire.",
+    you: "I can wait with the Church for the light of Christ.",
+    why: "Night is the setting of this feast. The darkness makes the Easter light visible.",
+    little: "Dress simply and warmly if you will stand outside. Stay with the people near you.",
+    parish: "Some parishes gather outside around the fire. Others begin just inside the church if weather or the building requires it.",
+    ccc: "liturgy",
+  },
+  {
+    part: "The Service of Light",
+    title: "Follow the Easter candle",
+    body: "The Easter candle is carried into the church. The light is shared until the people's candles are lit. Then the Easter Proclamation is sung, a great hymn of praise for this holy night.",
+    you: "Hold your candle carefully, and give thanks for the light.",
+    why: "Each small flame comes from the one Easter candle. Christ, the light of the world, shares his light with the whole Church.",
+    little: "Tip the unlit candle toward the lit one, then hold yours upright. Keep the flame away from hair and clothing, because wax can drip.",
+    parish: "Some people sit after the proclamation and set their candles aside. Follow the parish.",
+    ccc: "liturgy",
+  },
+  {
+    part: "The Liturgy of the Word",
+    title: "Hear the story of salvation",
+    body: "The Church reads from the Old Testament, often at length. These readings tell of creation, Abraham, the Exodus, and the prophets. Psalms and prayers follow. The night asks for time.",
+    you: "Sit, listen, and let the readings prepare your heart.",
+    why: "The Lord opens the Scriptures so the Church can recognize his Passover from death to life.",
+    little: "You do not have to remember every reading. Stay with the story.",
+    parish: "The full Vigil has seven Old Testament readings. A parish may use fewer when pastoral need requires it, while keeping the reading of the Exodus.",
+    ccc: "scripture",
+  },
+  {
+    part: "The Liturgy of the Word",
+    title: "Gloria, Gospel, and homily",
+    body: "After the Old Testament readings, the Gloria returns with joy. The church lights may come on. Then the Church hears the New Testament reading and the Gospel of the Resurrection, and a homily is preached.",
+    you: "Stand for the Gospel, and listen.",
+    why: "The long waiting of the readings opens into the announcement that Christ is risen.",
+    little: "If you have been holding a candle, follow the parish when it is time to set it down.",
+    parish: "Bells are often rung at the Gloria on this night.",
+    ccc: "jesus",
+  },
+  {
+    part: "The font",
+    title: "Come to the water",
+    body: "After the homily, the Church prays the Litany of the Saints and blesses the baptismal water. Those to be baptized renounce sin, profess the faith, and are baptized. The newly baptized receive a white garment and a lighted candle. If you were already baptized, you keep that Baptism. The whole Church renews baptismal promises and may be sprinkled with the blessed water.",
+    you: "If you are baptized tonight: I believe. If you already carry Baptism: I renew that yes.",
+    why: "Easter and Baptism belong together. In the water, a person is joined to Christ's death and Resurrection.",
+    little: "If you are coming forward, your godparent stands with you. If water will touch your hair or clothes, that is part of the sign.",
+    parish: "Some fonts stand near the entrance. Others are near the sanctuary. Candidates already baptized profess the Catholic faith according to the parish's rite.",
+    prayer: "apostles-creed",
+    ccc: "baptism",
+  },
+  {
+    part: "The sanctuary",
+    title: "Be sealed with the Holy Spirit",
+    body: "Those newly baptized, and baptized candidates who are ready, are confirmed. The bishop or priest lays on hands, prays for the Holy Spirit, and anoints the forehead with chrism. You answer Amen.",
+    you: "Amen.",
+    why: "Confirmation completes baptismal grace and strengthens a person to live as a witness.",
+    little: "Your sponsor may place a hand on your shoulder. The fragrance of chrism may remain for a little while.",
+    parish: "In adult initiation, a priest often confirms with the faculty of the bishop.",
+    prayer: "come-holy-spirit",
+    ccc: "confirmation",
+  },
+  {
+    part: "The altar",
+    title: "Receive Holy Communion",
+    body: "The Mass continues with the Liturgy of the Eucharist. For the newly baptized and those received into full communion, this is the first Holy Communion. The newly initiated may also take part in the prayer of the faithful and in bringing the gifts to the altar.",
+    you: "If you receive: Amen.",
+    why: "The Eucharist is the climax of initiation and the center of Christian life.",
+    little: "Follow the Communion customs of the parish. If you are not yet receiving, remain in prayer.",
+    parish: "On this night the Church desires that the faithful receive under both kinds when the bishop permits it. Follow what is offered.",
+    ccc: "eucharist",
+  },
+  {
+    part: "Afterward",
+    title: "Go in the joy of Easter",
+    body: "The Vigil ends, and Easter begins. The newly initiated continue in mystagogy, at least until Pentecost: a season of unfolding the mysteries, returning to Sunday Mass, and learning to live as Catholics.",
+    you: "Christ is risen. Help me live what I have received.",
+    why: "The sacraments of this night are meant to bear fruit in ordinary life.",
+    little: "Stay a moment if you can. Greet your sponsor. Rest, and return for Easter.",
+    parish: "The Easter candle remains near the ambo or the altar throughout Easter Time.",
+    prayer: "come-holy-spirit",
+    ccc: "initiation-journey",
+  },
+];
+
+const RECEPTION_QUESTIONS = [
+  { title: "Who is received into full communion?", body: "Reception into full communion is for a person who was already baptized with water in the name of the Trinity. Candidates profess the Catholic faith. They keep the Baptism they already received." },
+  { title: "Will I be baptized again?", body: "A true Baptism is given only once. If you are unsure whether your Baptism was with water in the name of the Trinity, tell your priest. He can help." },
+  { title: "When does reception happen?", body: "Candidates may be received on a Sunday or another suitable day, and sometimes at the Easter Vigil. Your parish will tell you the day that fits your readiness." },
+  { title: "Do I need Confession first?", body: "Baptized candidates usually celebrate Penance before reception, Confirmation, and Holy Communion. A priest can walk with you through that first Confession." },
+  { title: "What if I was baptized Catholic but never confirmed?", body: "You are already Catholic by Baptism. Speak with your parish. They can help you prepare for Confirmation and, if needed, a fuller sharing in the Eucharist." },
+];
+
+const RECEPTION_STEPS = [
+  {
+    part: "Before the day",
+    title: "Keep the Baptism you received",
+    body: "If you were already baptized with water in the name of the Trinity, the Church honors that Baptism. Reception into full communion is the way a baptized Christian comes fully into the Catholic Church.",
+    you: "I can give thanks for the Baptism I already carry.",
+    why: "There is one Lord, one faith, one Baptism. The Church does not repeat a true Baptism.",
+    little: "Bring a baptismal certificate if your parish asks for one.",
+    parish: "If you cannot find a certificate, tell your parish. They can help you look, or guide the next step.",
+    ccc: "initiation-journey",
+  },
+  {
+    part: "Before the day",
+    title: "Prepare with the parish",
+    body: "Candidates usually walk with OCIA, though the path is fitted to a person who is already baptized. Stay close to your catechist, sponsor, and priest.",
+    you: "I can keep praying, asking questions, and showing up.",
+    why: "Preparation helps the heart say yes to the faith the Church confesses.",
+    little: "Your questions belong here. No question is too small.",
+    parish: "Some candidates prepare with catechumens. Others meet in a group of their own. Follow your parish.",
+    prayer: "come-holy-spirit",
+    ccc: "initiation-journey",
+  },
+  {
+    part: "Before the day",
+    title: "A sponsor walks with you",
+    body: "A sponsor is a confirmed Catholic who prays with you and helps you live the faith after reception. Often this is a godparent or a trusted parishioner.",
+    you: "I do not have to walk this alone.",
+    why: "Faith is received in the Church. A sponsor is a living sign of that companionship.",
+    little: "If you do not yet have a sponsor, tell your parish. They can help.",
+    parish: "Your parish can explain who may serve as a sponsor.",
+  },
+  {
+    part: "Before the day",
+    title: "Celebrate Confession",
+    body: "Many candidates celebrate the sacrament of Penance before reception. Confession is for baptized Christians. The priest is there to help, even if this is your first time.",
+    you: "I can bring my sins to Christ's mercy.",
+    why: "Reception, Confirmation, and Holy Communion are received with a reconciled heart.",
+    little: "If you are nervous, say so. The priest can lead you.",
+    parish: "Your parish will tell you when Confession is offered.",
+    ccc: "penance",
+  },
+  {
+    part: "The rite",
+    title: "Profess the Catholic faith",
+    body: "At the rite of reception, you profess the faith of the Catholic Church. The minister receives you into full communion. This is a public yes to the Creed you have been preparing to confess.",
+    you: "I believe and profess the Catholic faith.",
+    why: "Profession of faith is the candidate's free yes. It joins a baptized Christian fully to the Church's communion of faith, sacraments, and pastoral life.",
+    little: "If the longer formula is used, the minister can lead you line by line. A sincere yes is enough.",
+    parish: "Some rites use a shorter profession. Follow the priest or deacon.",
+    prayer: "apostles-creed",
+    ccc: "church",
+  },
+  {
+    part: "The rite",
+    title: "Be sealed with the Holy Spirit",
+    body: "After reception, candidates are usually confirmed. The bishop or priest lays on hands and anoints the forehead with chrism. You answer Amen. Your sponsor may place a hand on your shoulder.",
+    you: "Amen.",
+    why: "Confirmation strengthens Baptism and binds a person more closely to the Church and her mission.",
+    little: "The fragrance of chrism may remain for a little while. That is part of the sign.",
+    parish: "In adult initiation, a priest often confirms with the faculty of the bishop.",
+    prayer: "come-holy-spirit",
+    ccc: "confirmation",
+  },
+  {
+    part: "The rite",
+    title: "Receive Holy Communion",
+    body: "The newly received usually share fully in the Eucharist for the first time as Catholics. Follow the Communion customs of the parish, just as at Sunday Mass.",
+    you: "Amen.",
+    why: "Full communion includes sharing the one table of the Lord with the Catholic Church.",
+    little: "If you receive in the hand, let the Host be placed in your hand. Consume it at once.",
+    parish: "Some celebrations offer the Host alone. Others offer the chalice as well. Follow what is offered.",
+    ccc: "eucharist",
+  },
+  {
+    part: "Afterward",
+    title: "Live in full communion",
+    body: "Reception is a beginning. Sunday Mass, prayer, Confession, and love of neighbor become the ordinary life of a Catholic. Mystagogy, the season of unfolding the mysteries, can keep walking with you.",
+    you: "Thank you, Lord. Help me live the faith I have professed.",
+    why: "Full communion is meant to bear fruit in daily life, not only on the day of the rite.",
+    little: "Choose one simple prayer this week, and keep it.",
+    parish: "Your parish can keep walking with you after reception, even if the rite was quiet.",
+    prayer: "come-holy-spirit",
+    ccc: "initiation-journey",
+  },
+];
+
+const BEGIN_QUESTIONS = [
+  { title: "Where do I start?", body: "Start with a local Catholic parish. Call or visit, and ask to speak with a priest or the person who helps with OCIA. You do not need to have everything decided before that first conversation." },
+  { title: "What if I was already baptized?", body: "Tell the parish. If you were baptized with water in the name of the Trinity, you keep that Baptism. The parish can explain the path for candidates." },
+  { title: "Do I need a sponsor right away?", body: "A sponsor usually comes later, as the journey unfolds. If you already know a practicing Catholic who could walk with you, you may mention that. The parish can also help you find someone." },
+  { title: "What should I bring to the first conversation?", body: "Bring yourself and your questions. If you have a baptismal certificate, bring it. If you do not, say so. Honesty is enough." },
+  { title: "Will I be rushed?", body: "Inquiry is a time of listening and asking. No one should rush your conscience. The parish walks with you at a pace that fits conversion." },
+];
+
+const BEGIN_STEPS = [
+  {
+    part: "Finding a parish",
+    title: "Look for a nearby Catholic church",
+    body: "OCIA happens in a parish. Find a Catholic church near you, look at the Mass times, and notice whether the parish lists a way to ask about becoming Catholic.",
+    you: "I can take one practical step toward a living parish.",
+    why: "Faith is learned and lived in a community, with a priest, catechists, and people who pray.",
+    little: "A parish website, bulletin, or phone call is enough to begin. You do not need a perfect first visit.",
+    parish: "If one parish is hard to reach, another nearby parish or the diocese can help.",
+    ccc: "church",
+  },
+  {
+    part: "The first contact",
+    title: "Ask for the priest or OCIA director",
+    body: "Call the parish office or speak with someone after Mass. Say that you are interested in the Catholic faith, or in OCIA, and ask who can talk with you.",
+    you: "I am interested in the Catholic faith. Who can I speak with?",
+    why: "A real conversation is the Church's ordinary door. The priest or parish director of initiation can welcome your questions.",
+    little: "If you feel shy, write the sentence down and read it. That is allowed.",
+    parish: "Some parishes have a set inquiry evening. Others begin with a personal meeting.",
+  },
+  {
+    part: "The first conversation",
+    title: "Tell your story simply",
+    body: "You can say what drew you, what you hope for, and whether you have been baptized. The parish will listen. This is a beginning, not an examination.",
+    you: "I can speak honestly about where I am.",
+    why: "The Church walks with a person. Knowing your story helps the parish walk with you well.",
+    little: "You may say, I am still finding my way. That is a true and welcome answer.",
+    parish: "Bring a baptismal certificate if you have one. If you were never baptized, say that too.",
+    ccc: "god-faith",
+  },
+  {
+    part: "Inquiry",
+    title: "Listen, ask, and pray",
+    body: "Inquiry is the first period of the journey. Questions are welcome. You may attend Mass, meet with others who are exploring, and begin a simple prayer.",
+    you: "I can come, listen, and ask what I need to ask.",
+    why: "Conversion is the work of God and a free human yes. Inquiry gives that yes time to grow.",
+    little: "Keep a short list of questions in your journal or on paper.",
+    parish: "Some parishes invite inquirers to a weekly gathering. Others meet one to one at first.",
+    prayer: "sign",
+    ccc: "initiation-journey",
+  },
+  {
+    part: "Your path",
+    title: "Name whether you are baptized",
+    body: "If you have never been baptized, you may later become a catechumen and prepare for Baptism. If you were already baptized, you are a candidate and keep that Baptism. The parish will help you see which path is yours.",
+    you: "I can tell the truth about my Baptism.",
+    why: "The Church honors a true Baptism and does not repeat it. The path is fitted to the person.",
+    little: "If you are unsure, tell the priest. He can help.",
+    parish: "Bring whatever record you have. The parish can help if the record is missing.",
+    ccc: "baptism",
+  },
+  {
+    part: "Companionship",
+    title: "A sponsor can come later",
+    body: "A sponsor is a practicing Catholic who walks with you. You do not need one before the first conversation. When the time comes, the parish can help.",
+    you: "I can begin, and companionship can grow.",
+    why: "Faith is received with others. A sponsor is a sign that the Church walks beside you.",
+    little: "If a Catholic friend already prays with you, that friendship is a gift. The parish can still guide who serves as sponsor.",
+    parish: "Godparents and sponsors have particular roles. Your parish will explain them when you are ready.",
+  },
+  {
+    part: "The next step",
+    title: "Stay close, one step at a time",
+    body: "After the first conversation, the parish may invite you to inquiry sessions, Sunday Mass, and later rites. You can keep using this companion between meetings. The parish remains the living path.",
+    you: "I can take the next step the parish offers, when I am ready.",
+    why: "OCIA is a journey of conversion, worship, and parish life. It unfolds over time.",
+    little: "Write down the name and phone number of the person who welcomed you.",
+    parish: "If you move or travel, tell the parish. They can help you find a community in the next place.",
+    ccc: "initiation-journey",
+  },
+  {
+    part: "Afterward",
+    title: "Keep the questions, and keep coming",
+    body: "Beginning OCIA is often quieter than people expect. You come, you listen, you pray, and you let the Church walk with you. The first yes can be small.",
+    you: "Lord, guide my next step.",
+    why: "God draws the heart. The parish helps that drawing become a path.",
+    little: "If fear comes, bring it to the priest or catechist. You do not have to carry it alone.",
+    parish: "Some people wait a little before the next meeting. Stay in touch, and return when you can.",
+    prayer: "come-holy-spirit",
+  },
+];
+
+const ANOINTING_QUESTIONS = [
+  { title: "Who can receive Anointing of the Sick?", body: "This sacrament is for a baptized person who is seriously ill, facing a serious operation, or growing frail with age. There is no need to wait until someone is at the point of death." },
+  { title: "Who can anoint?", body: "Only a priest or bishop administers Anointing of the Sick. Family and friends pray with the sick person and call for the priest." },
+  { title: "Can it be received more than once?", body: "Yes. A person may receive it again if illness returns, or if the same illness becomes more serious." },
+  { title: "Is this only for the dying?", body: "The sacrament is for serious illness and the frailty of old age. When death is near, the Church also offers Viaticum, Holy Communion for the last journey." },
+  { title: "What if the person cannot go to Confession?", body: "If the sick person can confess, that is a help. If they cannot, the sacrament itself can forgive sins. Tell the priest the person's condition." },
+];
+
+const ANOINTING_STEPS = [
+  {
+    part: "Calling the priest",
+    title: "Ask for the sacrament in good time",
+    body: "When illness is serious, or frailty is growing, call the parish and ask for a priest. The Church wants to come while the person can still receive the prayer with peace.",
+    you: "I can call, or ask someone to call, without waiting for the last hour.",
+    why: "Anointing of the Sick is a sacrament of healing and strength. The fitting time comes when serious illness or old age begins to weigh heavily.",
+    little: "Tell the parish the person's name, place, and condition. A hospital chaplain can also help.",
+    parish: "Some parishes have a priest on call for the sick. Others ask you to leave a message and will return it.",
+    ccc: "anointing",
+  },
+  {
+    part: "Preparation",
+    title: "Pray, and confess if able",
+    body: "The sick person, and those who love them, can pray simply. If the person is able and wishes to confess, the priest can hear Confession before the anointing.",
+    you: "Lord Jesus, come with your healing and peace.",
+    why: "The sacrament is received with faith. Prayer prepares the heart to be commended to Christ.",
+    little: "A short prayer is enough. If the person is weak, others can pray aloud.",
+    parish: "If Confession is not possible, the priest can still anoint.",
+    prayer: "come-holy-spirit",
+    ccc: "penance",
+  },
+  {
+    part: "The celebration",
+    title: "The Church gathers around the sick",
+    body: "Anointing may take place at home, in a hospital, or in church. The priest greets the person, and a short liturgy of the word and prayer begins. Family and friends may be present.",
+    you: "I can welcome the priest and pray with the Church.",
+    why: "This is a liturgical celebration of the whole Church, even when it happens beside a bed.",
+    little: "Make a quiet space if you can. A small table, a cloth, and room for the priest are a help.",
+    parish: "Some parishes also celebrate a communal anointing for many who are sick or elderly.",
+    ccc: "anointing",
+  },
+  {
+    part: "The sacrament",
+    title: "The laying on of hands",
+    body: "The priest lays his hands on the sick person in silence and prays in the faith of the Church. This ancient gesture asks the Holy Spirit to strengthen the one who is ill.",
+    you: "Receive the prayer in stillness.",
+    why: "The laying on of hands is a sign of blessing, healing, and the Church's care.",
+    little: "The person may sit or lie down. Stay nearby and pray.",
+    parish: "If several priests are present, the custom can vary. Follow the priest who is leading.",
+  },
+  {
+    part: "The sacrament",
+    title: "Anointing with holy oil",
+    body: "The priest anoints the forehead and hands with the Oil of the Sick and prays that the Lord will save the person, raise them up, and forgive their sins.",
+    you: "Amen.",
+    why: "Oil is a sign of the Holy Spirit's strengthening. Christ himself touches the sick through the ministry of the priest.",
+    little: "The oil is gentle. It may be wiped afterward if the person wishes.",
+    parish: "In some rites other parts of the body may be anointed. Follow the priest.",
+    ccc: "anointing",
+  },
+  {
+    part: "Often with the sacrament",
+    title: "Holy Communion, or Viaticum",
+    body: "If the person can receive, Holy Communion may follow. When death is near, the Eucharist is given as Viaticum, food for the passage from this life to the next.",
+    you: "If Communion is received: Amen.",
+    why: "The Eucharist is the sacrament of Christ's Passover. It is fitting that it accompany the sick, and that it be the last sacrament of the earthly journey.",
+    little: "If the person cannot swallow easily, tell the priest. He will know how to proceed.",
+    parish: "A priest or an extraordinary minister may bring Communion to the sick. Anointing itself is given by a priest.",
+    ccc: "eucharist",
+  },
+  {
+    part: "The gift",
+    title: "Receive peace and courage",
+    body: "The hoped-for gift is strength, peace, and courage. If it is God's will, physical healing may also come. Even when the body remains weak, Christ does not leave the person alone.",
+    you: "Lord, I trust your mercy.",
+    why: "The first grace of this sacrament is the Holy Spirit's help to endure illness or old age in a Christian way, united to Christ's Passion.",
+    little: "Tears, silence, or a simple thank-you are all fitting.",
+    parish: "Healing of the body is asked for. Spiritual healing is the primary gift.",
+    ccc: "anointing",
+  },
+  {
+    part: "Afterward",
+    title: "Keep visiting and praying",
+    body: "The Church continues to care for the sick after the anointing. Visits, prayer, and ordinary kindness remain. If the illness worsens, the priest may be called again.",
+    you: "I can stay near, and ask the parish to keep praying.",
+    why: "Christ identifies himself with the sick: I was sick and you visited me. Care for the ill belongs to Christian life.",
+    little: "A short visit, a psalm, or quiet company can be a real ministry.",
+    parish: "Tell the parish if the person's condition changes, or if Viaticum is needed.",
+    prayer: "hail-mary",
+    ccc: "anointing",
+  },
+];
+
+const ROSARY_QUESTIONS = [
+  { title: "What is the Rosary?", body: "The Rosary is a Scripture-based prayer. The prayers are simple and repeated, while the heart meditates on mysteries in the life of Jesus and Mary." },
+  { title: "Do I need beads?", body: "Beads help you keep count. You can also use your fingers. If you lose your place, begin the decade again quietly. Peace matters more than perfect counting." },
+  { title: "Which mysteries do I pray?", body: "Joyful mysteries are traditional on Monday and Saturday. Sorrowful on Tuesday and Friday. Glorious on Wednesday and Sunday. Luminous on Thursday. Advent and Lent have their own Sunday customs. You may also choose the set that fits your prayer today." },
+  { title: "Can I pray only one decade?", body: "Yes. A full Rosary is five decades. One decade, prayed slowly, is already a real prayer. Begin where you can." },
+  { title: "What if I get distracted?", body: "Return gently to the mystery and the next Hail Mary. Distraction is common. The Rosary teaches the heart to come back." },
+];
+
+const ROSARY_SETS = [
+  { id: "joyful", title: "Joyful", days: "Monday and Saturday", mysteries: ["The Annunciation", "The Visitation", "The Nativity", "The Presentation in the Temple", "The Finding in the Temple"] },
+  { id: "sorrowful", title: "Sorrowful", days: "Tuesday and Friday", mysteries: ["The Agony in the Garden", "The Scourging at the Pillar", "The Crowning with Thorns", "The Carrying of the Cross", "The Crucifixion"] },
+  { id: "glorious", title: "Glorious", days: "Wednesday and Sunday", mysteries: ["The Resurrection", "The Ascension", "The Descent of the Holy Spirit", "The Assumption", "The Coronation of Mary"] },
+  { id: "luminous", title: "Luminous", days: "Thursday", mysteries: ["The Baptism of the Lord", "The Wedding at Cana", "The Proclamation of the Kingdom", "The Transfiguration", "The Institution of the Eucharist"] },
+];
+
+const ROSARY_STEPS = [
+  {
+    part: "Opening",
+    title: "Begin with the Sign of the Cross",
+    body: "Hold the crucifix, if you have beads, and begin in the name of the Trinity. The Rosary is prayer with Mary that leads to Christ.",
+    you: "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.",
+    why: "The Sign of the Cross places the whole prayer inside the life of the Trinity and remembers Baptism.",
+    little: "Sit or kneel as you are able. A quiet place helps, and a short walk can also become a Rosary.",
+    parish: "Some people pray the Rosary alone. Others pray it with a parish group before Mass.",
+    prayer: "sign",
+    ccc: "mary",
+  },
+  {
+    part: "Opening",
+    title: "Creed, Our Father, and three Hail Marys",
+    body: "Pray the Apostles' Creed. On the first large bead, pray the Our Father. On the next three beads, pray three Hail Marys, often for faith, hope, and charity. Then pray the Glory Be.",
+    you: "I believe. Our Father. Hail Mary.",
+    why: "The opening prayers gather the faith of the Church before the mysteries begin.",
+    little: "If you are still learning the words, keep the prayer page open beside you.",
+    parish: "Some people add a short intention before they begin.",
+    prayer: "apostles-creed",
+  },
+  {
+    part: "The mysteries",
+    title: "Choose the mysteries for today",
+    body: "A Rosary meditates on five mysteries. The Church has a traditional day for each set. Choose the set, then name the first mystery before the decade.",
+    you: "I can look at one mystery of Christ's life and stay with it.",
+    why: "The Hail Marys are the quiet background. The mystery is what the mind and heart dwell on.",
+    little: "A short Scripture verse, or simply the name of the mystery, is enough to begin.",
+    parish: "Many parishes also pray the Luminous Mysteries on Thursdays.",
+    ccc: "jesus",
+  },
+  {
+    part: "A decade",
+    title: "Announce the mystery and pray the Our Father",
+    body: "Name the mystery. Then pray one Our Father on the large bead. This begins the decade.",
+    you: "Our Father, who art in heaven...",
+    why: "The Our Father is the prayer Jesus taught. It opens each meditation.",
+    little: "Pause for a breath after naming the mystery. Let the scene come before you.",
+    parish: "In a group, one person often announces the mystery and begins the Our Father.",
+    prayer: "our-father",
+  },
+  {
+    part: "A decade",
+    title: "Ten Hail Marys while meditating",
+    body: "On each of the ten beads, pray a Hail Mary. While the words are repeated, keep the mystery in view: Christ's birth, his Passion, his Resurrection, or another scene of his life.",
+    you: "Hail Mary, full of grace...",
+    why: "The gentle repetition helps the heart grow quiet so the mystery can be contemplated.",
+    little: "If your mind wanders, return to the mystery without scolding yourself.",
+    parish: "The wording of the Hail Mary may sound slightly different from one prayer book to another. The prayer is the same.",
+    prayer: "hail-mary",
+    ccc: "mary",
+  },
+  {
+    part: "A decade",
+    title: "Glory Be, then the next decade",
+    body: "After the ten Hail Marys, pray the Glory Be. Some people also add the Fatima prayer. Then announce the next mystery and continue until five decades are complete.",
+    you: "Glory be to the Father, and to the Son, and to the Holy Spirit.",
+    why: "Each decade ends in praise of the Trinity, then turns to the next mystery.",
+    little: "If you are praying only one decade today, you may go on to the closing prayers.",
+    parish: "The Fatima prayer is customary in many places and optional in others.",
+    prayer: "glory-be",
+  },
+  {
+    part: "Closing",
+    title: "Pray the Hail Holy Queen",
+    body: "After five decades, pray the Hail Holy Queen. Many people then add the short verse and prayer that ask Mary to pray for us and ask God that we may imitate the mysteries and receive what they promise.",
+    you: "Hail, Holy Queen, Mother of mercy...",
+    why: "The closing prayer turns to Mary as mother of mercy and asks her to lead us to Jesus.",
+    little: "A prayer to St. Joseph may also follow. Then rest a moment in silence.",
+    parish: "Some groups sing the Hail Holy Queen. Others pray it quietly.",
+    prayer: "hail-holy-queen",
+  },
+  {
+    part: "Afterward",
+    title: "Close with the Sign of the Cross",
+    body: "End as you began. The Rosary is meant to bear fruit in ordinary life: humility, courage, hope, and love of neighbor, according to the mysteries you prayed.",
+    you: "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.",
+    why: "Contemplating Christ's life with Mary is meant to shape the way a person lives.",
+    little: "If you prayed only part of the Rosary, give thanks for that prayer and return another day.",
+    parish: "Some people keep the beads in a pocket as a quiet reminder to pray.",
+    prayer: "sign",
+    ccc: "prayer",
+  },
+];
+
 const CONFESSION_QUESTIONS = [
   { title: "Who can go to Confession?", body: "Confession is for baptized Catholics. If you are preparing for Baptism, your sins are forgiven in Baptism. Confession comes later, after you have been baptized." },
   { title: "What if it has been many years?", body: "You are welcome. Tell the priest how long it has been. He is there to help you, not to shame you. Many people return after a long time." },
@@ -936,6 +1426,13 @@ const TERMS = [
   { id: "holy-communion", word: "Holy Communion", say: "HOH-lee kuh-MYOON-yun", meaning: "The reception of the Body and Blood of Christ at Mass. The word Communion also names the unity of the Church.", where: "This happens after the Our Father and the Lamb of God.", ccc: "eucharist" },
   { id: "chrism", word: "Chrism", say: "KRIZ-uhm", meaning: "Sacred oil consecrated by the bishop. It is used at Baptism, Confirmation, and Holy Orders.", where: "You may smell its fragrance at Confirmation, when the forehead is anointed.", ccc: "confirmation" },
   { id: "sponsor", word: "Sponsor", say: "SPON-ser", meaning: "A practicing Catholic who walks with a person preparing for Baptism, Confirmation, or reception into the Church. A godparent is a kind of sponsor at Baptism.", where: "The sponsor stands with you at the font or at Confirmation.", ccc: "initiation-journey" },
+  { id: "easter-vigil", word: "Easter Vigil", say: "EE-ster VIJ-il", meaning: "The night liturgy of Holy Saturday, when the Church celebrates the Resurrection. It is the usual night for adult Baptism, Confirmation, and first Holy Communion.", where: "It begins after nightfall on Holy Saturday.", ccc: "initiation-journey" },
+  { id: "paschal-candle", word: "Paschal candle", say: "PASS-kul KAN-dul", meaning: "The large Easter candle, a sign of Christ risen, the light of the world. It is also called the Easter candle.", where: "It is lit at the Easter Vigil and stands near the ambo or the altar through Easter Time.", ccc: "liturgy" },
+  { id: "elect", word: "Elect", say: "ih-LEKT", meaning: "Catechumens chosen for the sacraments of initiation at the coming Easter Vigil, usually after the Rite of Election.", where: "You may hear this word during Lent in OCIA.", ccc: "initiation-journey" },
+  { id: "full-communion", word: "Full communion", say: "FUL kuh-MYOON-yun", meaning: "The full belonging of a baptized Christian to the Catholic Church, in faith, sacraments, and pastoral life.", where: "Candidates profess the faith and are received into full communion.", ccc: "initiation-journey" },
+  { id: "anointing", word: "Anointing of the Sick", say: "uh-NOYN-ting", meaning: "The sacrament in which a priest anoints a seriously ill or frail person with holy oil and prays for healing, strength, and peace.", where: "It may be celebrated at home, in a hospital, or in church.", ccc: "anointing" },
+  { id: "viaticum", word: "Viaticum", say: "vy-AT-ih-kum", meaning: "Holy Communion given to a person near death, as food for the passage from this life to eternal life.", where: "It is the last sacrament of the earthly journey.", ccc: "anointing" },
+  { id: "decade", word: "Decade", say: "DEK-ayd", meaning: "One set of Rosary prayers: an Our Father, ten Hail Marys, and a Glory Be, while meditating on a mystery.", where: "A full Rosary is five decades.", ccc: "mary" },
 ];
 
 const OCIA_PERIODS = [
@@ -1000,6 +1497,7 @@ const TOPIC_OCIA = {
   confirmation: ["purification", "initiation"],
   eucharist: ["purification", "initiation", "mystagogy"],
   penance: ["purification", "initiation", "mystagogy"],
+  anointing: ["mystagogy"],
   sacramentals: ["inquiry", "catechumenate"],
   sunday: ["catechumenate", "mystagogy"],
   commandments: ["catechumenate", "purification", "mystagogy"],
@@ -1032,7 +1530,7 @@ const CATECHISM_TOPICS = [
     cite: "CCC 1229–1233",
     keywords: "ocia rcia catechumenate initiation journey baptism confirmation eucharist",
     summary: "The Catechism teaches that becoming a Christian is a journey: proclamation of the Word, conversion, profession of faith, Baptism, the gift of the Holy Spirit, and admission to the Eucharist.",
-    beginner: "OCIA restores this staged path for adults. The Catechism still names the older English title, RCIA. In the United States the current title is OCIA. The parish rites mark the steps; they accompany the slow work of conversion.",
+    beginner: "OCIA restores this staged path for adults. The Catechism still names the older English title, RCIA. In the United States the current title is OCIA. The parish rites mark the steps; they accompany the slow work of conversion. Adult initiation often culminates at the Easter Vigil.",
     official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_1/iii_how_is_the_sacrament_of_baptism_celebrated.html",
   },
   {
@@ -1082,7 +1580,7 @@ const CATECHISM_TOPICS = [
     cite: "CCC 963–970",
     keywords: "mary mother virgin hail mary",
     summary: "The Catechism teaches that Mary is the Mother of God because her son is God made man, and that she is also mother of the Church.",
-    beginner: "Honoring Mary does not replace worship of God. Catholics ask her to pray with them and for them.",
+    beginner: "Honoring Mary keeps the eyes on her Son. Catholics ask her to pray with them and for them. The Rosary is one simple way to do that while meditating on Christ's life.",
     official: "https://www.vatican.va/content/catechism/en.html",
   },
   {
@@ -1102,7 +1600,7 @@ const CATECHISM_TOPICS = [
     cite: "CCC 1066–1070",
     keywords: "liturgy mass worship celebration",
     summary: "The liturgy is the public worship of the Church, in which Christ continues the work of salvation and the Church gives glory to the Father.",
-    beginner: "Mass can feel unfamiliar at first. The Catechism treats it as the Church's shared prayer, not a performance you must already know how to do.",
+    beginner: "Mass can feel unfamiliar at first. The Catechism treats it as the Church's shared prayer, a form of worship you can learn by coming. The Easter Vigil is the high point of that same worship across the year.",
     official: "https://www.vatican.va/content/catechism/en.html",
   },
   {
@@ -1144,6 +1642,16 @@ const CATECHISM_TOPICS = [
     summary: "After Baptism, the sacrament of Penance reconciles the sinner with God and the Church through contrition, confession, and the priest's absolution.",
     beginner: "If you have never been to Confession, you are not expected to invent the steps alone. These pages can walk with you, and a priest or catechist can help when you are ready.",
     official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_4.html",
+  },
+  {
+    id: "anointing",
+    pillar: "sacraments",
+    title: "Anointing of the Sick",
+    cite: "CCC 1499–1501, 1514–1516",
+    keywords: "anointing sick healing oil viaticum hospital priest",
+    summary: "By the sacred anointing and the prayer of the priest, the Church commends the sick to Christ, asking for strength, peace, forgiveness, and healing according to God's will.",
+    beginner: "There is no need to wait until the last hour. If someone is seriously ill, facing surgery, or growing frail, call a priest. These pages can walk with you, and the parish can help when you are ready.",
+    official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5.html",
   },
   {
     id: "sacramentals",
@@ -1282,6 +1790,22 @@ const defaultState = () => ({
   confirmationStep: 0,
   confirmationWhy: false,
   confirmationQuestion: 0,
+  vigilStep: 0,
+  vigilWhy: false,
+  vigilQuestion: 0,
+  receptionStep: 0,
+  receptionWhy: false,
+  receptionQuestion: 0,
+  beginStep: 0,
+  beginWhy: false,
+  beginQuestion: 0,
+  anointingStep: 0,
+  anointingWhy: false,
+  anointingQuestion: 0,
+  rosaryStep: 0,
+  rosaryWhy: false,
+  rosaryQuestion: 0,
+  rosarySet: "joyful",
   teachLittle: true,
   mobilityAsAble: true,
   rhythmOpen: null,
@@ -1626,6 +2150,31 @@ function renderHome() {
           <strong>Walk through Confirmation</strong>
           <span>Prepare gently, receive the seal of the Spirit, and live as a witness.</span>
         </button>
+        <button class="home-tile" data-go="vigil">
+          <span class="badge">Easter Vigil</span>
+          <strong>Walk through the holy night</strong>
+          <span>See the fire, the readings, the font, and the first Easter Communion.</span>
+        </button>
+        <button class="home-tile" data-go="reception">
+          <span class="badge">Full communion</span>
+          <strong>Walk through reception</strong>
+          <span>For those already baptized, who keep that Baptism and profess the faith.</span>
+        </button>
+        <button class="home-tile" data-go="begin-ocia">
+          <span class="badge">Beginning OCIA</span>
+          <strong>Learn how to begin with a parish</strong>
+          <span>Finding a church, the first conversation, and the questions you can bring.</span>
+        </button>
+        <button class="home-tile" data-go="anointing">
+          <span class="badge">Anointing of the Sick</span>
+          <strong>Walk through the sacrament of healing</strong>
+          <span>Call a priest, pray with the Church, and receive strength and peace.</span>
+        </button>
+        <button class="home-tile" data-go="rosary">
+          <span class="badge">The Rosary</span>
+          <strong>Walk through the Rosary</strong>
+          <span>Decades, mysteries, and a simple way to pray with Mary.</span>
+        </button>
         <button class="home-tile" data-go="ocia">
           <span class="badge">OCIA and the Catechism</span>
           <strong>Line up the CCC with your OCIA period</strong>
@@ -1894,6 +2443,7 @@ function renderBaptismWalk() {
         ${prayerLink(step.prayer, "Open this prayer")}
         ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
         ${step.title === "Live as a child of God" ? `<button class="secondary" data-go="confirmation">Walk through Confirmation</button>` : ""}
+        ${step.title === "Live as a child of God" ? `<button class="secondary" data-go="vigil">Walk through the Easter Vigil</button>` : ""}
         <button class="primary" data-action="baptism-next">${state.baptismStep === BAPTISM_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
         <button class="secondary" data-action="baptism-prev" ${state.baptismStep === 0 ? "disabled" : ""}>Previous</button>
       </div>
@@ -1953,8 +2503,336 @@ function renderConfirmationWalk() {
         ${prayerLink(step.prayer, "Open this prayer")}
         ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
         ${step.title === "Receive Holy Communion" || step.title === "Live as a witness" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
+        ${step.title === "Live as a witness" ? `<button class="secondary" data-go="vigil">Walk through the Easter Vigil</button>` : ""}
         <button class="primary" data-action="confirmation-next">${state.confirmationStep === CONFIRMATION_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
         <button class="secondary" data-action="confirmation-prev" ${state.confirmationStep === 0 ? "disabled" : ""}>Previous</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderVigil() {
+  return `
+    <section class="screen">
+      ${topbar("Easter Vigil")}
+      <p class="kicker">The mother of all vigils</p>
+      <h2>You can keep watch with the Church.</h2>
+      <p class="lede">The Easter Vigil is the night liturgy of Holy Saturday. The Church blesses a new fire, hears the story of salvation, and celebrates the Resurrection. For many adults in OCIA, this is also the night of Baptism, Confirmation, and first Holy Communion. These pages are a gentle guide. Your parish remains the living path.</p>
+      <div class="stack" style="margin-top:16px">
+        ${VIGIL_QUESTIONS.map((entry, index) => `
+          <button class="choice ${state.vigilQuestion === index ? "selected" : ""}" data-vigil-question="${index}">
+            <strong>${entry.title}</strong>
+            <span>${state.vigilQuestion === index ? entry.body : "Tap to read"}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="note">
+        If you were already baptized, you keep that Baptism. Candidates profess the Catholic faith and usually receive Confirmation and the Eucharist.
+      </div>
+      <div class="actions">
+        <button class="primary" data-go="vigil-walk">Walk through the Easter Vigil</button>
+        ${catechismLink("initiation-journey", "Open the Catechism on initiation")}
+        <button class="secondary" data-go="baptism">Walk through Baptism</button>
+        <button class="secondary" data-go="confirmation">Walk through Confirmation</button>
+        <button class="secondary" data-go="communion">Walk through Holy Communion</button>
+        <a class="secondary link-button" href="https://www.usccb.org/beliefs-and-teachings/who-we-teach/christian-initiation-of-adults" target="_blank" rel="noreferrer">Read the USCCB guide to Christian initiation</a>
+        <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/triduum/roman-missal-and-the-easter-vigil" target="_blank" rel="noreferrer">Read the USCCB guide to the Easter Vigil</a>
+      </div>
+    </section>
+  `;
+}
+
+function renderVigilWalk() {
+  const step = VIGIL_STEPS[state.vigilStep] || VIGIL_STEPS[0];
+  return `
+    <section class="screen">
+      ${topbar("Walk through the Easter Vigil")}
+      <p class="kicker">${step.part}</p>
+      <div class="progress" aria-hidden="true"><span style="width:${((state.vigilStep + 1) / VIGIL_STEPS.length) * 100}%"></span></div>
+      <h2>${step.title}</h2>
+      <p class="lede">${step.body}</p>
+      <div class="step-card" style="margin-top:14px; cursor:default">
+        <strong>You</strong>
+        <span>${step.you}</span>
+      </div>
+      ${state.teachLittle ? `<div class="why"><strong>Teach me the little things.</strong><p class="soft">${step.little}</p></div>` : ""}
+      <div class="why">
+        <button data-action="toggle-vigil-why">${state.vigilWhy ? "Hide why" : "Why do we do this?"}</button>
+        ${state.vigilWhy ? `<p class="soft">${step.why}</p>` : ""}
+      </div>
+      <div class="parish"><strong>At Your Parish…</strong><br>${step.parish}</div>
+      <div class="actions">
+        ${prayerLink(step.prayer, "Open this prayer")}
+        ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        ${step.title === "Come to the water" ? `<button class="secondary" data-go="baptism">Walk through Baptism</button>` : ""}
+        ${step.title === "Be sealed with the Holy Spirit" ? `<button class="secondary" data-go="confirmation">Walk through Confirmation</button>` : ""}
+        ${step.title === "Receive Holy Communion" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
+        ${step.title === "Go in the joy of Easter" ? `<button class="secondary" data-go="ocia" data-ocia-open="mystagogy">See the season of mystagogy</button>` : ""}
+        <button class="primary" data-action="vigil-next">${state.vigilStep === VIGIL_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
+        <button class="secondary" data-action="vigil-prev" ${state.vigilStep === 0 ? "disabled" : ""}>Previous</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderReception() {
+  return `
+    <section class="screen">
+      ${topbar("Full communion")}
+      <p class="kicker">For those already baptized</p>
+      <h2>You can keep the Baptism you received.</h2>
+      <p class="lede">Reception into full communion is the way a baptized Christian comes fully into the Catholic Church. These pages are a gentle guide. Your parish, sponsor, and priest remain the living path.</p>
+      <div class="stack" style="margin-top:16px">
+        ${RECEPTION_QUESTIONS.map((entry, index) => `
+          <button class="choice ${state.receptionQuestion === index ? "selected" : ""}" data-reception-question="${index}">
+            <strong>${entry.title}</strong>
+            <span>${state.receptionQuestion === index ? entry.body : "Tap to read"}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="note">
+        A true Baptism is given only once. Candidates profess the Catholic faith and usually receive Confirmation and the Eucharist.
+      </div>
+      <div class="actions">
+        <button class="primary" data-go="reception-walk">Walk through reception</button>
+        ${catechismLink("initiation-journey", "Open the Catechism on initiation")}
+        <button class="secondary" data-go="confession">Walk through Confession</button>
+        <button class="secondary" data-go="confirmation">Walk through Confirmation</button>
+        <button class="secondary" data-go="communion">Walk through Holy Communion</button>
+        <a class="secondary link-button" href="https://www.usccb.org/beliefs-and-teachings/who-we-teach/christian-initiation-of-adults" target="_blank" rel="noreferrer">Read the USCCB guide to Christian initiation</a>
+      </div>
+    </section>
+  `;
+}
+
+function renderReceptionWalk() {
+  const step = RECEPTION_STEPS[state.receptionStep] || RECEPTION_STEPS[0];
+  return `
+    <section class="screen">
+      ${topbar("Walk through reception")}
+      <p class="kicker">${step.part}</p>
+      <div class="progress" aria-hidden="true"><span style="width:${((state.receptionStep + 1) / RECEPTION_STEPS.length) * 100}%"></span></div>
+      <h2>${step.title}</h2>
+      <p class="lede">${step.body}</p>
+      <div class="step-card" style="margin-top:14px; cursor:default">
+        <strong>You</strong>
+        <span>${step.you}</span>
+      </div>
+      ${state.teachLittle ? `<div class="why"><strong>Teach me the little things.</strong><p class="soft">${step.little}</p></div>` : ""}
+      <div class="why">
+        <button data-action="toggle-reception-why">${state.receptionWhy ? "Hide why" : "Why do we do this?"}</button>
+        ${state.receptionWhy ? `<p class="soft">${step.why}</p>` : ""}
+      </div>
+      <div class="parish"><strong>At Your Parish…</strong><br>${step.parish}</div>
+      <div class="actions">
+        ${prayerLink(step.prayer, "Open this prayer")}
+        ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        ${step.title === "Celebrate Confession" ? `<button class="secondary" data-go="confession">Walk through Confession</button>` : ""}
+        ${step.title === "Be sealed with the Holy Spirit" ? `<button class="secondary" data-go="confirmation">Walk through Confirmation</button>` : ""}
+        ${step.title === "Receive Holy Communion" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
+        <button class="primary" data-action="reception-next">${state.receptionStep === RECEPTION_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
+        <button class="secondary" data-action="reception-prev" ${state.receptionStep === 0 ? "disabled" : ""}>Previous</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderBeginOcia() {
+  return `
+    <section class="screen">
+      ${topbar("Beginning OCIA")}
+      <p class="kicker">A first conversation is enough</p>
+      <h2>You can begin with a parish.</h2>
+      <p class="lede">If you are exploring the Catholic faith, the ordinary door is a local parish. These pages show how to find a church, ask for a conversation, and bring your questions. No one should rush your conscience.</p>
+      <div class="stack" style="margin-top:16px">
+        ${BEGIN_QUESTIONS.map((entry, index) => `
+          <button class="choice ${state.beginQuestion === index ? "selected" : ""}" data-begin-question="${index}">
+            <strong>${entry.title}</strong>
+            <span>${state.beginQuestion === index ? entry.body : "Tap to read"}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="note">
+        This companion can help you prepare for the conversation. The priest, catechist, and parish remain the path.
+      </div>
+      <div class="actions">
+        <button class="primary" data-go="begin-ocia-walk">Walk through the first steps</button>
+        ${catechismLink("initiation-journey", "Open the Catechism on initiation")}
+        <button class="secondary" data-go="ocia">See the OCIA periods</button>
+        <a class="secondary link-button" href="https://www.usccb.org/mass-times" target="_blank" rel="noreferrer">Find a parish and Mass times</a>
+        <a class="secondary link-button" href="https://www.usccb.org/committees/evangelization-catechesis/ocia" target="_blank" rel="noreferrer">Read the USCCB guide to OCIA</a>
+        <a class="secondary link-button" href="https://www.usccb.org/find-a-bishop-and-diocese" target="_blank" rel="noreferrer">Find your diocese</a>
+      </div>
+    </section>
+  `;
+}
+
+function renderBeginOciaWalk() {
+  const step = BEGIN_STEPS[state.beginStep] || BEGIN_STEPS[0];
+  return `
+    <section class="screen">
+      ${topbar("Beginning OCIA")}
+      <p class="kicker">${step.part}</p>
+      <div class="progress" aria-hidden="true"><span style="width:${((state.beginStep + 1) / BEGIN_STEPS.length) * 100}%"></span></div>
+      <h2>${step.title}</h2>
+      <p class="lede">${step.body}</p>
+      <div class="step-card" style="margin-top:14px; cursor:default">
+        <strong>You</strong>
+        <span>${step.you}</span>
+      </div>
+      ${state.teachLittle ? `<div class="why"><strong>Teach me the little things.</strong><p class="soft">${step.little}</p></div>` : ""}
+      <div class="why">
+        <button data-action="toggle-begin-why">${state.beginWhy ? "Hide why" : "Why do we do this?"}</button>
+        ${state.beginWhy ? `<p class="soft">${step.why}</p>` : ""}
+      </div>
+      <div class="parish"><strong>At Your Parish…</strong><br>${step.parish}</div>
+      <div class="actions">
+        ${prayerLink(step.prayer, "Open this prayer")}
+        ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        ${step.title === "Look for a nearby Catholic church" ? `<a class="secondary link-button" href="https://www.usccb.org/mass-times" target="_blank" rel="noreferrer">Find a parish and Mass times</a>` : ""}
+        ${step.title === "Name whether you are baptized" ? `<button class="secondary" data-go="baptism">Walk through Baptism</button>` : ""}
+        ${step.title === "Name whether you are baptized" ? `<button class="secondary" data-go="reception">Walk through reception</button>` : ""}
+        <button class="primary" data-action="begin-next">${state.beginStep === BEGIN_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
+        <button class="secondary" data-action="begin-prev" ${state.beginStep === 0 ? "disabled" : ""}>Previous</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderAnointing() {
+  return `
+    <section class="screen">
+      ${topbar("Anointing of the Sick")}
+      <p class="kicker">Christ comes to heal and strengthen</p>
+      <h2>You can call for the priest in good time.</h2>
+      <p class="lede">Anointing of the Sick is the sacrament of healing for those who are seriously ill, facing a serious operation, or growing frail with age. These pages are a gentle guide. The parish can help you call a priest when you are ready.</p>
+      <div class="stack" style="margin-top:16px">
+        ${ANOINTING_QUESTIONS.map((entry, index) => `
+          <button class="choice ${state.anointingQuestion === index ? "selected" : ""}" data-anointing-question="${index}">
+            <strong>${entry.title}</strong>
+            <span>${state.anointingQuestion === index ? entry.body : "Tap to read"}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="note">
+        There is no need to wait until a person is at the point of death. A careful judgment about serious illness is enough.
+      </div>
+      <div class="actions">
+        <button class="primary" data-go="anointing-walk">Walk through Anointing of the Sick</button>
+        ${catechismLink("anointing", "Open the Catechism on Anointing")}
+        <button class="secondary" data-go="confession">Walk through Confession</button>
+        <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/anointing-of-the-sick" target="_blank" rel="noreferrer">Read the USCCB guide to Anointing of the Sick</a>
+      </div>
+    </section>
+  `;
+}
+
+function renderAnointingWalk() {
+  const step = ANOINTING_STEPS[state.anointingStep] || ANOINTING_STEPS[0];
+  return `
+    <section class="screen">
+      ${topbar("Walk through Anointing")}
+      <p class="kicker">${step.part}</p>
+      <div class="progress" aria-hidden="true"><span style="width:${((state.anointingStep + 1) / ANOINTING_STEPS.length) * 100}%"></span></div>
+      <h2>${step.title}</h2>
+      <p class="lede">${step.body}</p>
+      <div class="step-card" style="margin-top:14px; cursor:default">
+        <strong>You</strong>
+        <span>${step.you}</span>
+      </div>
+      ${state.teachLittle ? `<div class="why"><strong>Teach me the little things.</strong><p class="soft">${step.little}</p></div>` : ""}
+      <div class="why">
+        <button data-action="toggle-anointing-why">${state.anointingWhy ? "Hide why" : "Why do we do this?"}</button>
+        ${state.anointingWhy ? `<p class="soft">${step.why}</p>` : ""}
+      </div>
+      <div class="parish"><strong>At Your Parish…</strong><br>${step.parish}</div>
+      <div class="actions">
+        ${prayerLink(step.prayer, "Open this prayer")}
+        ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        ${step.title === "Pray, and confess if able" ? `<button class="secondary" data-go="confession">Walk through Confession</button>` : ""}
+        ${step.title === "Holy Communion, or Viaticum" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
+        <button class="primary" data-action="anointing-next">${state.anointingStep === ANOINTING_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
+        <button class="secondary" data-action="anointing-prev" ${state.anointingStep === 0 ? "disabled" : ""}>Previous</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderRosary() {
+  const set = ROSARY_SETS.find((item) => item.id === state.rosarySet) || ROSARY_SETS[0];
+  return `
+    <section class="screen">
+      ${topbar("The Rosary")}
+      <p class="kicker">A prayer that meditates on Christ</p>
+      <h2>You can learn the Rosary slowly.</h2>
+      <p class="lede">The Rosary uses simple repeated prayers while the heart dwells on mysteries in the life of Jesus and Mary. One decade is enough to begin. These pages show the beads, the prayers, and the mysteries.</p>
+      <div class="stack" style="margin-top:16px">
+        ${ROSARY_QUESTIONS.map((entry, index) => `
+          <button class="choice ${state.rosaryQuestion === index ? "selected" : ""}" data-rosary-question="${index}">
+            <strong>${entry.title}</strong>
+            <span>${state.rosaryQuestion === index ? entry.body : "Tap to read"}</span>
+          </button>
+        `).join("")}
+      </div>
+      <p class="kicker" style="margin-top:18px">The mysteries</p>
+      <div class="chip-row">
+        ${ROSARY_SETS.map((item) => `
+          <button class="chip ${set.id === item.id ? "active" : ""}" data-rosary-set="${item.id}">${item.title}</button>
+        `).join("")}
+      </div>
+      <article class="step-card" style="margin-top:12px; cursor:default">
+        <strong>${set.title} Mysteries</strong>
+        <span>Traditionally prayed on ${set.days}</span>
+        <p class="soft">${set.mysteries.map((mystery, index) => `${index + 1}. ${mystery}`).join("<br>")}</p>
+      </article>
+      <div class="actions">
+        <button class="primary" data-go="rosary-walk">Walk through the Rosary</button>
+        ${prayerLink("rosary", "Open the Rosary prayer page")}
+        ${catechismLink("mary", "Open the Catechism on Mary")}
+        <a class="secondary link-button" href="https://www.usccb.org/how-to-pray-the-rosary" target="_blank" rel="noreferrer">Read the USCCB guide to the Rosary</a>
+        <a class="secondary link-button" href="https://www.usccb.org/prayers/prayers-rosary" target="_blank" rel="noreferrer">Read the USCCB Rosary prayers</a>
+      </div>
+    </section>
+  `;
+}
+
+function renderRosaryWalk() {
+  const step = ROSARY_STEPS[state.rosaryStep] || ROSARY_STEPS[0];
+  const set = ROSARY_SETS.find((item) => item.id === state.rosarySet) || ROSARY_SETS[0];
+  return `
+    <section class="screen">
+      ${topbar("Walk through the Rosary")}
+      <p class="kicker">${step.part}</p>
+      <div class="progress" aria-hidden="true"><span style="width:${((state.rosaryStep + 1) / ROSARY_STEPS.length) * 100}%"></span></div>
+      <h2>${step.title}</h2>
+      <p class="lede">${step.body}</p>
+      ${step.title === "Choose the mysteries for today" ? `
+        <div class="chip-row" style="margin-top:12px">
+          ${ROSARY_SETS.map((item) => `
+            <button class="chip ${set.id === item.id ? "active" : ""}" data-rosary-set="${item.id}">${item.title}</button>
+          `).join("")}
+        </div>
+        <article class="step-card" style="margin-top:12px; cursor:default">
+          <strong>${set.title} Mysteries</strong>
+          <span>${set.days}</span>
+          <p class="soft">${set.mysteries.map((mystery, index) => `${index + 1}. ${mystery}`).join("<br>")}</p>
+        </article>
+      ` : ""}
+      <div class="step-card" style="margin-top:14px; cursor:default">
+        <strong>You</strong>
+        <span>${step.you}</span>
+      </div>
+      ${state.teachLittle ? `<div class="why"><strong>Teach me the little things.</strong><p class="soft">${step.little}</p></div>` : ""}
+      <div class="why">
+        <button data-action="toggle-rosary-why">${state.rosaryWhy ? "Hide why" : "Why do we do this?"}</button>
+        ${state.rosaryWhy ? `<p class="soft">${step.why}</p>` : ""}
+      </div>
+      <div class="parish"><strong>At Your Parish…</strong><br>${step.parish}</div>
+      <div class="actions">
+        ${prayerLink(step.prayer, "Open this prayer")}
+        ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        <button class="primary" data-action="rosary-next">${state.rosaryStep === ROSARY_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
+        <button class="secondary" data-action="rosary-prev" ${state.rosaryStep === 0 ? "disabled" : ""}>Previous</button>
       </div>
     </section>
   `;
@@ -2047,6 +2925,7 @@ function renderPrayer() {
       <div class="actions">
         ${prayer.id === "contrition" ? `<button class="secondary" data-go="confession">Walk through Confession</button>` : ""}
         ${prayer.id === "anima-christi" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
+        ${prayer.id === "rosary" ? `<button class="secondary" data-go="rosary">Walk through the Rosary</button>` : ""}
         ${catechismLink(prayer.ccc, "Take me deeper in the Catechism")}
         <a class="secondary link-button" href="${prayer.official}" target="_blank" rel="noreferrer">${prayer.official.includes("catholic.com") ? "Read this prayer on Catholic Answers" : "Read this prayer on the official site"}</a>
         <button class="secondary" data-go="prayers">Back to the prayer list</button>
@@ -2083,13 +2962,24 @@ function renderOcia() {
         <p class="soft">${period.detail}</p>
         <p class="soft">${roleNote}</p>
       </article>
+      ${period.id === "inquiry" ? `
+        <div class="actions">
+          <button class="secondary" data-go="begin-ocia">Learn how to begin with a parish</button>
+        </div>
+      ` : ""}
       ${period.id === "catechumenate" ? `
         <div class="actions">
           <button class="secondary" data-go="fathers">Read how the early Christians recognized the Church</button>
         </div>
       ` : ""}
+      ${period.id === "initiation" || period.id === "mystagogy" ? `
+        <div class="actions">
+          <button class="secondary" data-go="reception">Walk through reception into full communion</button>
+        </div>
+      ` : ""}
       ${period.id === "purification" || period.id === "initiation" || period.id === "mystagogy" ? `
         <div class="actions">
+          <button class="secondary" data-go="vigil">Walk through the Easter Vigil</button>
           <button class="secondary" data-go="baptism">Walk through Baptism</button>
           <button class="secondary" data-go="confirmation">Walk through Confirmation</button>
           <button class="secondary" data-go="communion">Walk through Holy Communion</button>
@@ -2184,6 +3074,11 @@ function renderCatechismTopic() {
         ${topic.id === "eucharist" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
         ${topic.id === "baptism" ? `<button class="secondary" data-go="baptism">Walk through Baptism</button>` : ""}
         ${topic.id === "confirmation" ? `<button class="secondary" data-go="confirmation">Walk through Confirmation</button>` : ""}
+        ${topic.id === "initiation-journey" || topic.id === "liturgy" ? `<button class="secondary" data-go="vigil">Walk through the Easter Vigil</button>` : ""}
+        ${topic.id === "initiation-journey" ? `<button class="secondary" data-go="reception">Walk through reception into full communion</button>` : ""}
+        ${topic.id === "initiation-journey" ? `<button class="secondary" data-go="begin-ocia">Learn how to begin OCIA</button>` : ""}
+        ${topic.id === "anointing" ? `<button class="secondary" data-go="anointing">Walk through Anointing of the Sick</button>` : ""}
+        ${topic.id === "mary" ? `<button class="secondary" data-go="rosary">Walk through the Rosary</button>` : ""}
         <a class="primary link-button" href="${topic.official}" target="_blank" rel="noreferrer">Read the official paragraphs</a>
         <button class="secondary" data-go="ocia">See this in the OCIA path</button>
         <button class="secondary" data-go="catechism">Back to the Catechism list</button>
@@ -2287,6 +3182,7 @@ function renderChurch() {
       <div class="actions">
         ${catechismLink(spot.ccc)}
         ${spot.id === "font" ? `<button class="secondary" data-go="baptism">Walk through Baptism</button>` : ""}
+        ${spot.id === "font" ? `<button class="secondary" data-go="vigil">Walk through the Easter Vigil</button>` : ""}
         <button class="primary" data-go="first-mass">Prepare for Mass</button>
       </div>
     </section>
@@ -2354,6 +3250,16 @@ function render() {
     "baptism-walk": renderBaptismWalk,
     confirmation: renderConfirmation,
     "confirmation-walk": renderConfirmationWalk,
+    vigil: renderVigil,
+    "vigil-walk": renderVigilWalk,
+    reception: renderReception,
+    "reception-walk": renderReceptionWalk,
+    "begin-ocia": renderBeginOcia,
+    "begin-ocia-walk": renderBeginOciaWalk,
+    anointing: renderAnointing,
+    "anointing-walk": renderAnointingWalk,
+    rosary: renderRosary,
+    "rosary-walk": renderRosaryWalk,
     rhythm: renderRhythm,
     prayers: renderPrayers,
     prayer: renderPrayer,
@@ -2392,7 +3298,10 @@ document.getElementById("app").addEventListener("click", (event) => {
     return go("path");
   }
   if (target.dataset.pathStep != null) return openPathStep(Number(target.dataset.pathStep));
-  if (target.dataset.go) return go(target.dataset.go);
+  if (target.dataset.go) {
+    if (target.dataset.ociaOpen) state.ociaPeriod = target.dataset.ociaOpen;
+    return go(target.dataset.go);
+  }
   if (target.dataset.prayerGroup) {
     state.prayerGroup = target.dataset.prayerGroup;
     saveState();
@@ -2459,6 +3368,36 @@ document.getElementById("app").addEventListener("click", (event) => {
   }
   if (target.dataset.confirmationQuestion) {
     state.confirmationQuestion = Number(target.dataset.confirmationQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.vigilQuestion) {
+    state.vigilQuestion = Number(target.dataset.vigilQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.receptionQuestion) {
+    state.receptionQuestion = Number(target.dataset.receptionQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.beginQuestion) {
+    state.beginQuestion = Number(target.dataset.beginQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.anointingQuestion) {
+    state.anointingQuestion = Number(target.dataset.anointingQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.rosaryQuestion) {
+    state.rosaryQuestion = Number(target.dataset.rosaryQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.rosarySet) {
+    state.rosarySet = target.dataset.rosarySet;
     saveState();
     return render();
   }
@@ -2569,6 +3508,116 @@ document.getElementById("app").addEventListener("click", (event) => {
   if (target.dataset.action === "confirmation-prev") {
     state.confirmationStep = Math.max(0, state.confirmationStep - 1);
     state.confirmationWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-vigil-why") {
+    state.vigilWhy = !state.vigilWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "vigil-next") {
+    if (state.vigilStep >= VIGIL_STEPS.length - 1) {
+      state.vigilStep = 0;
+      state.vigilWhy = false;
+      return go("home");
+    }
+    state.vigilStep += 1;
+    state.vigilWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "vigil-prev") {
+    state.vigilStep = Math.max(0, state.vigilStep - 1);
+    state.vigilWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-reception-why") {
+    state.receptionWhy = !state.receptionWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "reception-next") {
+    if (state.receptionStep >= RECEPTION_STEPS.length - 1) {
+      state.receptionStep = 0;
+      state.receptionWhy = false;
+      return go("home");
+    }
+    state.receptionStep += 1;
+    state.receptionWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "reception-prev") {
+    state.receptionStep = Math.max(0, state.receptionStep - 1);
+    state.receptionWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-begin-why") {
+    state.beginWhy = !state.beginWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "begin-next") {
+    if (state.beginStep >= BEGIN_STEPS.length - 1) {
+      state.beginStep = 0;
+      state.beginWhy = false;
+      return go("home");
+    }
+    state.beginStep += 1;
+    state.beginWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "begin-prev") {
+    state.beginStep = Math.max(0, state.beginStep - 1);
+    state.beginWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-anointing-why") {
+    state.anointingWhy = !state.anointingWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "anointing-next") {
+    if (state.anointingStep >= ANOINTING_STEPS.length - 1) {
+      state.anointingStep = 0;
+      state.anointingWhy = false;
+      return go("home");
+    }
+    state.anointingStep += 1;
+    state.anointingWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "anointing-prev") {
+    state.anointingStep = Math.max(0, state.anointingStep - 1);
+    state.anointingWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-rosary-why") {
+    state.rosaryWhy = !state.rosaryWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "rosary-next") {
+    if (state.rosaryStep >= ROSARY_STEPS.length - 1) {
+      state.rosaryStep = 0;
+      state.rosaryWhy = false;
+      return go("home");
+    }
+    state.rosaryStep += 1;
+    state.rosaryWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "rosary-prev") {
+    state.rosaryStep = Math.max(0, state.rosaryStep - 1);
+    state.rosaryWhy = false;
     saveState();
     return render();
   }
