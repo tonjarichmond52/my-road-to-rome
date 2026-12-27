@@ -1,0 +1,1820 @@
+const STORAGE_KEY = "my-road-to-rome-v1";
+
+const JOURNEYS = [
+  { id: "curious", title: "I'm curious about Catholicism", detail: "Something has drawn me here, and I want a gentle place to begin." },
+  { id: "considering", title: "I'm seriously considering becoming Catholic", detail: "I want to understand the faith before I take the next step." },
+  { id: "ocia", title: "I'm currently attending OCIA", detail: "I'm walking with a parish and want a companion between sessions." },
+  { id: "sacraments", title: "I'm preparing to receive the Sacraments", detail: "Baptism, Confirmation, or First Communion is drawing near." },
+  { id: "returning", title: "I'm returning to the Catholic Church", detail: "I want to find my way home with patience and clarity." },
+  { id: "deepen", title: "I'm already Catholic and want to deepen my faith", detail: "I know the path, and I want to walk it more attentively." },
+  { id: "finding", title: "I'm still finding my way", detail: "I don't have to have it all figured out yet." },
+];
+
+const JOURNEY_PATHS = {
+  curious: {
+    kicker: "A gentle beginning",
+    title: "Start by seeing, listening, and praying.",
+    welcome: "Curiosity is a good place to begin. You do not need answers yet, and you do not have to decide anything today.",
+    note: "Begin with one Mass, one church, and one short prayer. Let the rest wait until you are ready.",
+    steps: [
+      { title: "Prepare for a first Mass", body: "What to wear, where to sit, and what happens when you arrive.", go: "first-mass" },
+      { title: "Look around a parish church", body: "See the font, nave, ambo, altar, and tabernacle before you visit.", go: "church" },
+      { title: "Learn the Sign of the Cross", body: "A short prayer that begins almost every Catholic prayer.", prayer: "sign" },
+      { title: "God and the desire for faith", body: "The Catechism begins with the heart that is already looking for God.", ccc: "god-faith" },
+      { title: "See the inquiry period", body: "A time of first encounter, where questions are welcome.", go: "ocia", ociaPeriod: "inquiry" },
+      { title: "Write what drew you here", body: "A private note can keep the first questions without rushing them.", go: "journal" },
+    ],
+  },
+  considering: {
+    kicker: "Understanding before the next step",
+    title: "Take the faith slowly and honestly.",
+    welcome: "Considering the Catholic Church is serious work. Understanding can come before any public step, and no one should rush your conscience.",
+    note: "Learn what the Church believes, how she worships, and what OCIA is for. Your questions belong in this path.",
+    steps: [
+      { title: "The journey of Christian initiation", body: "How the Church walks with adults toward the sacraments.", ccc: "initiation-journey" },
+      { title: "Jesus Christ", body: "The heart of the Creed: true God and true man.", ccc: "jesus" },
+      { title: "Follow the shape of the Mass", body: "Stand, sit, kneel as able, and learn the little gestures.", go: "mass" },
+      { title: "Learn the Apostles' Creed", body: "A short profession of the faith you will hear the Church confess.", prayer: "apostles-creed" },
+      { title: "Walk the OCIA path", body: "See how inquiry, formation, and the sacraments fit together.", go: "ocia", ociaPeriod: "inquiry" },
+      { title: "Write the questions that remain", body: "Keep the honest questions. A catechist can walk through them with you.", go: "journal" },
+    ],
+  },
+  ocia: {
+    kicker: "A companion between sessions",
+    title: "Walk with your parish, one session at a time.",
+    welcome: "You are already walking with a parish. This companion can help between meetings. Your catechist, sponsor, and the rites remain the path.",
+    note: "Use the OCIA periods, the matching Catechism pages, and a simple prayer rhythm. Bring questions back to your parish.",
+    steps: [
+      { title: "Open your OCIA period", body: "Catechumenate, Lent, the sacraments, and mystagogy, with the matching Catechism readings.", go: "ocia", ociaPeriod: "catechumenate" },
+      { title: "Read the Catechism for this season", body: "Plain-language pages, with the official paragraph numbers.", go: "catechism" },
+      { title: "How the early Christians recognized the Church", body: "A short Fathers path for when the question of the Church arises.", go: "fathers" },
+      { title: "Learn the prayers of the Church", body: "Fundamental prayers, the Creed, and the prayers you will hear at Mass.", go: "prayers" },
+      { title: "Follow along at Mass", body: "Practice the shape of Sunday worship before you sit in the pew.", go: "mass" },
+      { title: "Write what stayed with you after a session", body: "A private journal can hold what you want to ask next time.", go: "journal" },
+    ],
+  },
+  sacraments: {
+    kicker: "When the sacraments draw near",
+    title: "Prepare with prayer, not with performance.",
+    welcome: "Baptism, Confirmation, or First Communion may be close. The Church prepares people by prayer, conversion, and the parish rites.",
+    note: "Stay close to your catechist. These pages can help you pray and understand what you are about to receive.",
+    steps: [
+      { title: "Purification and Enlightenment", body: "The Lenten season of prayer and preparation before the sacraments.", go: "ocia", ociaPeriod: "purification" },
+      { title: "Baptism", body: "The gateway to Christian life, for those preparing to be baptized.", ccc: "baptism" },
+      { title: "Confirmation", body: "The gift of the Holy Spirit that strengthens Baptism.", ccc: "confirmation" },
+      { title: "The Eucharist", body: "The source and summit of Christian life.", ccc: "eucharist" },
+      { title: "Penance and Reconciliation", body: "Many candidates celebrate Penance before Confirmation and Holy Communion.", ccc: "penance" },
+      { title: "Learn the Our Father", body: "The prayer Jesus taught, often handed on as the sacraments draw near.", prayer: "our-father" },
+      { title: "Follow the Mass you will soon share more fully", body: "Practice the responses and the little gestures.", go: "mass" },
+    ],
+  },
+  returning: {
+    kicker: "Finding the way home",
+    title: "Come back with patience and clarity.",
+    welcome: "Returning to the Church can be quiet and slow. Mercy comes first. You do not have to rebuild everything in a day.",
+    note: "Begin with Reconciliation, Sunday Mass, and a simple daily prayer. A priest or parish can help with the next practical steps.",
+    steps: [
+      { title: "Penance and Reconciliation", body: "The sacrament that reconciles a person with God and the Church.", ccc: "penance" },
+      { title: "Learn the Act of Contrition", body: "A prayer of sorrow and trust as you prepare to come home.", prayer: "contrition" },
+      { title: "Prepare for Mass again", body: "What to expect when you return to a parish, even after a long time away.", go: "first-mass" },
+      { title: "Follow the shape of the Mass", body: "The responses and gestures may feel familiar, or newly learned.", go: "mass" },
+      { title: "Begin a simple daily rhythm", body: "The Sign of the Cross, a morning offering, and an evening examen.", go: "rhythm" },
+      { title: "Pray the Divine Mercy Chaplet", body: "A prayer of trust in Christ's mercy, often prayed at 3 p.m.", prayer: "divine-mercy-chaplet" },
+      { title: "The Church", body: "One, holy, catholic, and apostolic: the family you are returning to.", ccc: "church" },
+    ],
+  },
+  deepen: {
+    kicker: "Walking more attentively",
+    title: "You already know the road. Walk it with care.",
+    welcome: "You are already Catholic. Deepening the faith is often a matter of attention: prayer, the Sunday Mass, and the teaching of the Church.",
+    note: "Choose one practice and keep it. Depth usually grows by returning, not by rushing.",
+    steps: [
+      { title: "Keep a simple daily rhythm", body: "Morning offering, a pause at the Hour of Mercy, and an evening examen.", go: "rhythm" },
+      { title: "Mystagogy", body: "The season of unfolding the mysteries, which remains a pattern for every Catholic.", go: "ocia", ociaPeriod: "mystagogy" },
+      { title: "Open the Catechism companion", body: "Return to a topic you want to understand more clearly.", go: "catechism" },
+      { title: "Pray the Divine Mercy Chaplet", body: "A prayer many Catholics keep close in ordinary weeks.", prayer: "divine-mercy-chaplet" },
+      { title: "Read the early Church Fathers", body: "Short witnesses to how the first Christians recognized the Church.", go: "fathers" },
+      { title: "Write what God is showing you", body: "A private journal can keep the fruit of prayer and Mass.", go: "journal" },
+    ],
+  },
+  finding: {
+    kicker: "No need to have it figured out",
+    title: "One small step is enough for today.",
+    welcome: "You may not know where you stand yet. That is allowed. You can look, listen, and rest without naming the whole journey.",
+    note: "Start with a church, a word, or a short prayer. When you are ready, you can choose a clearer path.",
+    steps: [
+      { title: "Look around a parish church", body: "See the places of Baptism, the Word, the altar, and the tabernacle.", go: "church" },
+      { title: "Look up a Church word", body: "Narthex, ambo, tabernacle, and other words you may hear.", go: "language" },
+      { title: "Learn the Sign of the Cross", body: "A short prayer you can try without committing to anything else.", prayer: "sign" },
+      { title: "Prepare for a first Mass", body: "If you visit, these pages can make the first Sunday less unfamiliar.", go: "first-mass" },
+      { title: "What prayer is", body: "Prayer is a relationship with God, not a test you have to pass.", ccc: "prayer" },
+      { title: "Write what you are noticing", body: "A private note can hold the questions while they are still forming.", go: "journal" },
+    ],
+  },
+};
+
+const MASS_STEPS = [
+  {
+    part: "Arriving",
+    posture: "Pause",
+    title: "Holy water and the Sign of the Cross",
+    body: "Many people dip their fingers in holy water near the entrance, then make the Sign of the Cross. This recalls Baptism and begins prayer with the Trinity.",
+    you: "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.",
+    prayer: "sign",
+    why: "Holy water is a reminder that Christian life begins in Baptism. If the font is empty or you are unsure, you may simply enter quietly.",
+    little: "Watch for the small basin by the door. A simple touch of water and a Sign of the Cross is enough.",
+    parish: "Some churches place the holy water font in the narthex. Others keep it just inside the nave.",
+    ccc: "sacramentals",
+  },
+  {
+    part: "Arriving",
+    posture: "Reverence",
+    title: "Genuflect toward the tabernacle",
+    body: "Catholics genuflect by bending the right knee toward the tabernacle, where the Blessed Sacrament is reserved. Look for a red sanctuary lamp nearby.",
+    you: "A quiet moment of reverence is enough if kneeling is difficult.",
+    why: "The tabernacle holds consecrated Hosts. The red lamp is a sign that Christ is present there.",
+    little: "If you cannot kneel, a profound bow is a fitting reverence.",
+    parish: "The tabernacle may be behind the altar, to one side, or in a separate chapel. Follow the sanctuary lamp.",
+    ccc: "eucharist",
+  },
+  {
+    part: "Introductory Rites",
+    posture: "Stand as able",
+    title: "The Sign of the Cross begins Mass",
+    body: "When the priest greets the people in the name of the Trinity, the whole assembly makes the Sign of the Cross and answers Amen.",
+    you: "Amen.",
+    why: "Mass begins by placing the whole prayer under the name of the Father, the Son, and the Holy Spirit.",
+    little: "Stand when the priest and servers enter, unless standing is hard for you.",
+    parish: "Some parishes begin with a hymn. Follow the people around you, or remain as you are.",
+  },
+  {
+    part: "Introductory Rites",
+    posture: "Stand as able",
+    title: "The greeting",
+    body: "The priest greets the assembly. The people respond. This is a prayerful exchange, not a casual hello.",
+    you: "And with your spirit.",
+    why: "The greeting asks the Lord to be with the priest and the people as they worship together.",
+    little: "If you miss a response, stay peaceful. Listening is also a way of taking part.",
+    parish: "The exact wording can vary slightly with the approved translation used in your country.",
+  },
+  {
+    part: "Introductory Rites",
+    posture: "Stand as able",
+    title: "The Confiteor",
+    body: "The Church begins by asking God's mercy. During the Confiteor, many people strike their breast lightly at the words of personal fault.",
+    you: "Lord, have mercy.",
+    prayer: "confiteor",
+    why: "We come to worship honestly, asking for mercy before we listen and offer.",
+    little: "A light tap on the chest is a sign of sorrow, not a performance.",
+    parish: "Some Masses use a shorter penitential form. Watch the priest and the people.",
+  },
+  {
+    part: "Liturgy of the Word",
+    posture: "Sit",
+    title: "The readings",
+    body: "Sit for the first reading and the psalm. The reader ends by inviting the people to acknowledge the word.",
+    you: "Thanks be to God.",
+    why: "God speaks first. The Church listens before she answers.",
+    little: "You do not need a missal to listen well. Follow along if you have one, or simply receive the reading.",
+    parish: "Some churches use a hymnal, a missalette, or a projection screen.",
+  },
+  {
+    part: "Liturgy of the Word",
+    posture: "Stand as able",
+    title: "The Gospel",
+    body: "Stand for the Gospel. Many people trace three small crosses on the forehead, lips, and heart.",
+    you: "Glory to you, O Lord.",
+    why: "The three crosses ask that the Gospel be in the mind, on the lips, and in the heart.",
+    little: "A small cross with the thumb is enough. If you forget, simply stand with attention.",
+    parish: "On some days a deacon proclaims the Gospel. The posture stays the same.",
+  },
+  {
+    part: "Liturgy of the Word",
+    posture: "Sit",
+    title: "The homily",
+    body: "After the Gospel, sit for the homily. This is a time to listen, not to take notes unless that helps you pray.",
+    you: "Listen quietly.",
+    why: "The homily helps the Scriptures speak to this community today.",
+    little: "It is all right not to understand every sentence. Bring one line home with you.",
+    parish: "Homily length and style vary from parish to parish.",
+  },
+  {
+    part: "Liturgy of the Word",
+    posture: "Stand as able",
+    title: "The Creed",
+    body: "The assembly stands to profess the faith. At the words about the Incarnation, a profound bow is made.",
+    you: "I believe.",
+    why: "The Creed is the Church's shared faith, spoken aloud together.",
+    little: "Bow from the waist at the Incarnation, then stand upright again.",
+    parish: "Some Masses use the Apostles' Creed, especially in certain seasons.",
+    ccc: "jesus",
+    prayer: "nicene-creed",
+  },
+  {
+    part: "Liturgy of the Eucharist",
+    posture: "Sit, then stand",
+    title: "The gifts are prepared",
+    body: "The altar is prepared and the gifts are brought forward. The people usually sit, then stand for the prayer that follows.",
+    you: "Blessed be God for ever.",
+    why: "Bread and wine are brought to the altar so they may become the Body and Blood of Christ.",
+    little: "If a collection is taken, you may give or simply pass the basket. No one is watching to measure you.",
+    parish: "Music, silence, or both may accompany the preparation of the gifts.",
+  },
+  {
+    part: "Liturgy of the Eucharist",
+    posture: "Kneel as able",
+    title: "The Eucharistic Prayer",
+    body: "After the Holy, holy, the assembly kneels as able. This is the heart of the Mass: the Church offers herself with Christ to the Father.",
+    you: "Pray in silence and attention.",
+    why: "Catholics believe the bread and wine become the Body and Blood of Christ. This is called the Eucharist.",
+    little: "If kneeling is painful, sit or stand reverently. God sees the offering of the heart.",
+    parish: "Some churches have kneelers, others do not. Do what you can without embarrassment.",
+    ccc: "eucharist",
+  },
+  {
+    part: "Communion Rite",
+    posture: "Stand as able",
+    title: "The Our Father and the Sign of Peace",
+    body: "The assembly stands for the Lord's Prayer. Then the priest invites a sign of peace, often a handshake or a simple bow to those nearby.",
+    you: "Offer a simple greeting of peace.",
+    why: "Communion is prepared by reconciliation and shared prayer.",
+    little: "A nod and a quiet 'Peace be with you' is enough. You do not have to greet the whole church.",
+    parish: "The way peace is exchanged can be more reserved or more warm, depending on the parish.",
+    ccc: "our-father",
+    prayer: "our-father",
+  },
+  {
+    part: "Communion Rite",
+    posture: "Follow as able",
+    title: "Holy Communion",
+    body: "Those who are Catholic and prepared to receive may go forward. If you are not yet Catholic, you may remain in the pew and pray, or come forward with arms crossed for a blessing if that is the custom.",
+    you: "If you receive: Amen. If you do not: stay and pray.",
+    why: "The Church asks that Holy Communion be received by Catholics who are prepared. Waiting is a respectful part of the journey, not a rejection.",
+    little: "Watch the person ahead of you. Hands or tongue may be used to receive, according to the norms of the Church.",
+    parish: "Some parishes offer Communion under both species. Others offer the Host alone. A blessing for those not receiving is common in many places, but not everywhere.",
+    ccc: "eucharist",
+  },
+  {
+    part: "Concluding Rites",
+    posture: "Stand as able",
+    title: "Blessing and dismissal",
+    body: "The priest blesses the people and sends them forth. Mass ends so that Christian life can continue in the world.",
+    you: "Thanks be to God.",
+    why: "The dismissal is a sending: go and live what you have received.",
+    little: "Remain until the closing hymn or procession has begun, unless you must leave.",
+    parish: "Some people stay to pray after Mass. You are welcome to do that too.",
+    prayer: "anima-christi",
+  },
+];
+
+const FIRST_MASS = [
+  { title: "What should I wear?", body: "Modest, clean, and comfortable is enough. You do not need special clothing for a first visit." },
+  { title: "Where should I sit?", body: "Sit where you can see and hear. A place near the middle or side is fine. Arrive a little early if you can." },
+  { title: "What if I cannot kneel?", body: "Stand, sit, or bow as you are able. The Church asks for reverence, not for physical strain." },
+  { title: "Am I even allowed to be here?", body: "Yes. Visitors are welcome at Mass. You do not have to be Catholic to attend and pray." },
+  { title: "What do I do during Communion?", body: "If you are not yet receiving, remain in prayer or follow local custom for a blessing. Your presence is still a gift." },
+];
+
+const RHYTHM = [
+  { id: "sign", title: "The Sign of the Cross", when: "Morning and evening", why: "It begins prayer in the name of the Trinity and remembers Baptism.", how: "Touch forehead, chest, left shoulder, then right shoulder as you pray: In the name of the Father, and of the Son, and of the Holy Spirit. Amen.", prayer: "sign" },
+  { id: "offering", title: "Morning Offering", when: "At the start of the day", why: "It places ordinary work, joys, and troubles into God's hands.", how: "Pray a short offering of the day, then go into your morning without hurry.", prayer: "morning-offering" },
+  { id: "mercy", title: "The Hour of Mercy", when: "Around 3 p.m.", why: "Many Catholics pause then to remember Christ's Passion and Divine Mercy.", how: "If you can, stop for one quiet minute. You may also pray the Divine Mercy Chaplet.", prayer: "divine-mercy-chaplet" },
+  { id: "examen", title: "Evening examen", when: "Before sleep", why: "It looks back on the day with gratitude and honesty.", how: "Thank God, notice where you loved well, ask pardon, and rest.", prayer: "evening-prayer" },
+];
+
+const PRAYER_GROUPS = [
+  { id: "fundamental", title: "Fundamental prayers", detail: "The prayers many Catholics learn first: the Sign of the Cross, Our Father, Hail Mary, Glory Be, and Apostles' Creed." },
+  { id: "mary", title: "Prayers to Our Lady", detail: "The Rosary, Hail Holy Queen, the Memorare, and the Angelus." },
+  { id: "daily", title: "Daily prayers", detail: "Grace at meals, the Guardian Angel, Morning Offering, Evening Prayer, and the Act of Contrition." },
+  { id: "after-mass", title: "Prayer after Mass", detail: "Anima Christi, a prayer of thanksgiving after receiving or attending Mass." },
+  { id: "spirit", title: "Holy Spirit", detail: "Come, Holy Spirit, and the prayer that follows it." },
+  { id: "saints", title: "Angels and saints", detail: "Prayers asking St. Joseph and St. Michael to pray and protect." },
+  { id: "mercy", title: "Divine Mercy", detail: "The Divine Mercy Chaplet, often prayed at the Hour of Mercy." },
+  { id: "mass", title: "Also at Mass", detail: "The Nicene Creed and the Confiteor, which you will often hear at Sunday Mass." },
+];
+
+const PRAYERS = [
+  {
+    id: "sign",
+    group: "fundamental",
+    title: "Sign of the Cross",
+    when: "To begin and end prayer, and when you enter church",
+    why: "It places the whole prayer under the Father, the Son, and the Holy Spirit, and it remembers Baptism.",
+    how: "Touch your forehead, then your chest, then your left shoulder, then your right shoulder, as you say the words slowly.",
+    text: "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.",
+    ccc: "sacramentals",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "our-father",
+    group: "fundamental",
+    title: "Our Father",
+    when: "Daily prayer, and together at Mass",
+    why: "Jesus taught this prayer to his disciples. It is the prayer of the children of God.",
+    how: "Pray it slowly. At Mass, join in when you can. If you are still learning the words, follow quietly.",
+    text: "Our Father, who art in heaven, hallowed be thy name; thy kingdom come, thy will be done, on earth as it is in heaven. Give us this day our daily bread and forgive us our trespasses, as we forgive those who trespass against us and lead us not into temptation, but deliver us from evil. Amen.",
+    ccc: "our-father",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "hail-mary",
+    group: "fundamental",
+    title: "Hail Mary",
+    when: "Daily prayer, the Rosary, and asking Mary's intercession",
+    why: "Most of this prayer comes from the Gospel. Catholics ask Mary to pray with them and for them.",
+    how: "Honor Mary as Mother of God. This prayer asks her to pray; it does not replace prayer to God.",
+    text: "Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women and blessed is the fruit of thy womb, Jesus. Holy Mary, mother of God, pray for us sinners now and at the hour of our death. Amen.",
+    ccc: "mary",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "glory-be",
+    group: "fundamental",
+    title: "Glory Be",
+    when: "After psalms, at the end of a decade of the Rosary, and in daily prayer",
+    why: "It is a short act of praise to the Holy Trinity.",
+    how: "Pray it as a simple offering of glory: Father, Son, and Holy Spirit, now and forever.",
+    text: "Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+    ccc: "prayer",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "apostles-creed",
+    group: "fundamental",
+    title: "Apostles' Creed",
+    when: "The Rosary, personal prayer, and sometimes at Mass",
+    why: "It is a short profession of the faith handed down from the apostles: Trinity, Christ, Church, and the life to come.",
+    how: "Pray it as a statement of trust. You do not have to feel every line fully yet; the Church lends you her faith while yours grows.",
+    text: "I believe in God, the Father almighty, creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into hell; the third day he rose again from the dead; he ascended into heaven and is seated at the right hand of the Father; from thence he shall come to judge the living and the dead. I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.",
+    ccc: "jesus",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "rosary",
+    group: "mary",
+    title: "The Rosary",
+    when: "A devotion to Mary that meditates on the life of Christ",
+    why: "The Rosary uses the fundamental prayers while the mind dwells on mysteries in the lives of Jesus and Mary.",
+    how: "Begin with the Sign of the Cross and the Apostles' Creed. On the next beads pray an Our Father, three Hail Marys, and a Glory Be. For each decade, announce the mystery, pray an Our Father, ten Hail Marys, and a Glory Be. After five decades, pray the Hail Holy Queen. Beads help you keep count; you can also use your fingers.",
+    text: "The Rosary consists of fifteen decades. Each decade focuses upon a particular mystery in the life of Christ and his Blessed Mother. It is customary to say five decades at a time, while meditating upon one set of mysteries.\n\nJoyful Mysteries\n1. The Annunciation\n2. The Visitation\n3. The Birth of our Lord\n4. The Presentation of our Lord\n5. The Finding of our Lord in the Temple\n\nSorrowful Mysteries\n1. The Agony in the Garden\n2. The Scourging at the Pillar\n3. The Crowning with Thorns\n4. The Carrying of the Cross\n5. The Crucifixion and Death of our Lord\n\nGlorious Mysteries\n1. The Resurrection\n2. The Ascension\n3. The Descent of the Holy Spirit\n4. The Assumption of our Blessed Mother into Heaven\n5. The Coronation of Mary as Queen of Heaven and Earth",
+    parish: "Many parishes also pray the Luminous Mysteries, often on Thursdays: the Baptism of the Lord, the Wedding at Cana, the Proclamation of the Kingdom, the Transfiguration, and the Institution of the Eucharist.",
+    ccc: "mary",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "hail-holy-queen",
+    group: "mary",
+    title: "Hail Holy Queen",
+    when: "At the end of the Rosary, and in Marian prayer",
+    why: "This ancient prayer turns to Mary as mother of mercy and asks her to lead us to Jesus.",
+    how: "Pray it as a plea for help in this life, looking toward Christ, the blessed fruit of her womb.",
+    text: "Hail, Holy Queen, Mother of mercy, hail, our life, our sweetness, and our hope. To thee do we cry, poor banished children of Eve. To thee do we send up our sighs, mourning and weeping in this vale of tears. Turn then, most gracious advocate, thine eyes of mercy towards us and after this, our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.\nV. Pray for us, O holy Mother of God.\nR. That we may be made worthy of the promises of Christ.",
+    ccc: "mary",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "memorare",
+    group: "mary",
+    title: "Memorare",
+    when: "When asking Mary's help with confidence",
+    why: "The Memorare is a trusting plea that Mary will hear those who come to her.",
+    how: "Pray it slowly when you need help. You are asking a mother to intercede, and leaving the answer to God.",
+    text: "Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession was left unaided. Inspired with this confidence, we turn to thee, O Virgin of virgins, our Mother. To thee we come, before thee we stand, sinful and sorrowful. O Mother of the Word Incarnate, do not despise our petitions, but in thy mercy hear and answer us. Amen.",
+    ccc: "mary",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "angelus",
+    group: "mary",
+    title: "The Angelus",
+    when: "Often at morning, noon, and evening, especially outside Eastertide",
+    why: "The Angelus remembers the Incarnation: the Word became flesh and dwelt among us.",
+    how: "Pray the versicles and responses, with a Hail Mary after each of the first three. End with the collect. In Eastertide many people pray the Regina Caeli instead.",
+    text: "V. The angel of the Lord declared unto Mary.\nR. And she conceived of the Holy Spirit.\nHail Mary . . .\n\nV. Behold the handmaid of the Lord.\nR. Be it done unto me according to thy word.\nHail Mary …\n\nV. And the Word was made flesh.\nR. And dwelt among us.\nHail Mary …\n\nV. Pray for us, O holy Mother of God.\nR. That we may be made worthy of the promises of Christ.\n\nLet us pray: Pour forth, we beseech thee, O Lord, thy grace into our hearts; that, we to whom the incarnation of Christ, thy Son, was made known by the message of an angel, may by his passion and cross, be brought to the glory of his resurrection, through the same Christ our Lord. Amen.",
+    ccc: "mary",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "grace",
+    group: "daily",
+    title: "Prayer Before Meals",
+    when: "Before eating",
+    why: "Grace thanks God for food and asks him to bless what you are about to receive.",
+    how: "Pause, make the Sign of the Cross if you wish, and pray. A simple thank-you is also prayer.",
+    text: "Bless us O Lord, and these thy gifts, which we are about to receive, from thy bounty, through Christ, our Lord. Amen.",
+    ccc: "prayer",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "guardian-angel",
+    group: "daily",
+    title: "Prayer to Our Guardian Angel",
+    when: "Morning, evening, or whenever you want to remember God's care",
+    why: "The Church teaches that God gives each person a guardian angel to protect and guide.",
+    how: "Pray it simply, especially with children, or whenever you feel alone or unsure.",
+    text: "Angel of God, my guardian dear, to whom God's love commits me here, ever this day be at my side to light and guard, to rule and guide. Amen.",
+    ccc: "saints",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "morning-offering",
+    group: "daily",
+    title: "Morning Offering",
+    when: "At the start of the day",
+    why: "It places the day's prayers, works, joys, and sufferings into Christ's hands.",
+    how: "Pray it in the morning, then go into the day without hurry. If the full form is too much at first, offer the day in your own words.",
+    text: "O Jesus, through the Immaculate Heart of Mary, I offer you my prayers, works, joys, and sufferings of this day in union with the holy sacrifice of the Mass throughout the world. I offer them for all the intentions of your sacred heart: the salvation of souls, reparation for sin, the reunion of all Christians. I offer them for the intentions of our bishops and of all the apostles of prayer, and in particular for those recommended by our Holy Father this month.",
+    ccc: "prayer",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "evening-prayer",
+    group: "daily",
+    title: "Evening prayer",
+    when: "At the end of the day",
+    why: "Evening prayer thanks God for the day's graces and asks protection through the night.",
+    how: "After this prayer, many people make a brief examination of conscience and then pray an Act of Contrition.",
+    text: "O my God, at the end of this day I thank you most heartily for all the graces I have received from you. I am sorry that I have not made a better use of them. I am sorry for all the sins I have committed against you. Forgive me, O my God, and graciously protect me this night. Blessed Virgin Mary, my dear heavenly mother, take me under your protection. St. Joseph, my dear guardian angel, and all you saints of God, pray for me. Sweet Jesus, have pity on all poor sinners, and save them from hell. Have mercy on the suffering souls in purgatory.",
+    ccc: "prayer",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "contrition",
+    group: "daily",
+    title: "Act of Contrition",
+    when: "In the sacrament of Penance, and after evening prayer",
+    why: "This prayer tells God you are sorry, not only because sin has consequences, but because it wounds love.",
+    how: "Pray it honestly. If you forget the words in Confession, the priest can lead you through it.",
+    text: "O my God, I am heartily sorry for having offended thee and I detest all my sins, because I dread the loss of heaven and the pains of hell, but most of all because they offend thee, my God, who are all good and deserving of all my love. I firmly resolve, with the help of thy grace, to confess my sins, to do penance, and to amend my life.",
+    parish: "Priests may invite a slightly different approved form. Any sincere Act of Contrition is enough; the priest can help if the words leave you.",
+    ccc: "penance",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "anima-christi",
+    group: "after-mass",
+    title: "Anima Christi",
+    when: "After Mass, or after receiving Holy Communion",
+    why: "This prayer asks Christ to make us holy, hide us in his wounds, and keep us close to him.",
+    how: "Stay a few moments after Mass if you can, and pray it slowly. If you are not yet receiving Communion, you can still pray it as a desire for Christ.",
+    text: "Soul of Christ, make me holy. Body of Christ, save me. Blood of Christ, fill me with love. Water from Christ's side, wash me. Passion of Christ, strengthen me. Good Jesus, hear me. Within your wounds, hide me. Never let me be parted from you. From the evil enemy, protect me. At the hour of my death, call me, and tell me to come to you that with your saints I may praise you through all eternity. Amen.",
+    ccc: "eucharist",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "come-holy-spirit",
+    group: "spirit",
+    title: "Come, Holy Spirit",
+    when: "When asking the Holy Spirit's help, including before study or prayer",
+    why: "Catholics ask the Holy Spirit to fill the heart, kindle love, and renew the face of the earth.",
+    how: "Pray the invocation, then the collect that follows. You can use it before reading Scripture or beginning OCIA study.",
+    text: "Come, O Holy Spirit, fill the hearts of your faithful and enkindle in them the fire of your love. Send forth your Spirit, and they shall be created. And you shall renew the face of the earth.\n\nLet us pray\nO God, who has taught the hearts of the faithful by the light of the Holy Spirit, grant that by the gift of the same Spirit we may be always truly wise and ever rejoice in his consolation, through Christ our Lord. Amen.",
+    ccc: "prayer",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "st-joseph",
+    group: "saints",
+    title: "Prayer to Saint Joseph",
+    when: "When asking St. Joseph's protection for the Church and for daily work",
+    why: "St. Joseph is foster father of Jesus and patron of the universal Church.",
+    how: "Ask him to protect the Holy Father, the clergy, and those who labor for souls. Worship remains given to God.",
+    text: "O glorious Saint Joseph, you were chosen by God to be the foster father of Jesus, the most pure spouse of Mary, ever virgin, and the head of the Holy Family. You have been chosen by Christ's vicar as the heavenly patron and protector of the Church founded by Christ.\n\nProtect the Holy Father, our sovereign pontiff, and all bishops and priests united with him. Be the protector of all who labor for souls amid the trials and tribulations of this life, and grant that all peoples of the world may follow Christ and the Church he founded.",
+    ccc: "saints",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "st-michael",
+    group: "saints",
+    title: "Prayer to Saint Michael the Archangel",
+    when: "When asking protection, and after some Masses or prayers",
+    why: "Catholics ask St. Michael to defend them against evil, while worship remains given to God alone.",
+    how: "Pray it as a request for protection. You are asking an angel to fight for you under God's power.",
+    text: "St. Michael the Archangel, defend us in battle; be our defense against the wickedness and snares of the devil. May God rebuke him, we humbly pray, and do thou, O prince of the heavenly host, by the power of God, thrust into hell Satan and all the other evil spirits who prowl about the world seeking the ruin of souls. Amen.",
+    ccc: "saints",
+    official: "https://www.catholic.com/tract/common-catholic-prayers",
+  },
+  {
+    id: "divine-mercy-chaplet",
+    group: "mercy",
+    title: "Divine Mercy Chaplet",
+    when: "Often around 3 p.m., the Hour of Mercy, and on Divine Mercy Sunday",
+    why: "This chaplet asks the Father for mercy through the Passion of Jesus. It is prayed on ordinary rosary beads.",
+    how: "Make the Sign of the Cross. You may pray the optional opening prayers. Then pray the Our Father, Hail Mary, and Apostles' Creed. For each of the five decades, pray the Eternal Father prayer on the large bead and For the sake of His sorrowful Passion on the ten small beads. Finish by praying Holy God three times. The closing prayer is optional.",
+    text: "Optional opening prayers\nYou expired, Jesus, but the source of life gushed forth for souls, and the ocean of mercy opened up for the whole world. O Fount of Life, unfathomable Divine Mercy, envelop the whole world and empty Yourself out upon us.\nRepeat three times.\nO Blood and Water, which gushed forth from the Heart of Jesus as a fountain of Mercy for us, I trust in You!\n\nThen pray the Our Father, the Hail Mary, and the Apostles' Creed.\n\nFor each of the five decades\nOn each Our Father bead:\nEternal Father, I offer You the Body and Blood, Soul and Divinity of Your dearly beloved Son, Our Lord Jesus Christ, in atonement for our sins and those of the whole world.\nOn each of the ten Hail Mary beads:\nFor the sake of His sorrowful Passion, have mercy on us and on the whole world.\n\nConcluding prayer, repeated three times\nHoly God, Holy Mighty One, Holy Immortal One, have mercy on us and on the whole world.\n\nOptional closing prayer\nEternal God, in whom mercy is endless and the treasury of compassion inexhaustible, look kindly upon us and increase Your mercy in us, that in difficult moments we might not despair nor become despondent, but with great confidence submit ourselves to Your holy will, which is Love and Mercy itself. Amen.",
+    ccc: "prayer",
+    official: "https://www.usccb.org/prayers/chaplet-divine-mercy",
+  },
+  {
+    id: "nicene-creed",
+    group: "mass",
+    title: "The Nicene Creed",
+    when: "Usually at Sunday Mass, after the homily",
+    why: "The Church stands to profess the faith together. At the words about the Incarnation, a profound bow is made.",
+    how: "Stand with the assembly. Bow at the words about Christ becoming man, then stand upright again. If you are still learning, listen and let the words become familiar.",
+    text: "I believe in one God,\nthe Father Almighty,\nMaker of heaven and earth,\nand of all things visible and invisible.\n\nAnd in one Lord Jesus Christ,\nthe only-begotten Son of God,\nborn of the Father before all ages;\nGod of God, Light of Light,\ntrue God of true God;\nbegotten, not made;\nconsubstantial with the Father;\nby whom all things were made.\nWho for us men, and for our salvation,\ncame down from heaven,\nand was incarnate by the Holy Ghost\nof the Virgin Mary, and was made man.\n\nHe was crucified also for us,\nsuffered under Pontius Pilate,\nand was buried.\nAnd the third day he rose again,\naccording to the Scriptures,\nand ascended into heaven.\nHe sitteth at the right hand of the Father;\nand he shall come again with glory\nto judge the living and the dead;\nand his kingdom shall have no end.\n\nAnd in the Holy Ghost,\nthe Lord and Giver of life,\nwho proceedeth from the Father and the Son,\nwho with the Father and the Son\ntogether is worshipped and glorified,\nwho spoke by the prophets.\nAnd one holy, catholic, and apostolic Church.\nI confess one baptism for the remission of sins.\nAnd I look for the resurrection of the dead,\nand the life of the world to come.\nAmen.",
+    parish: "At Sunday Mass in the United States, the current English translation may sound a little different from this traditional form. Follow the missalette, the screen, or the people around you.",
+    ccc: "jesus",
+    official: "https://www.usccb.org/prayers/nicene-creed",
+  },
+  {
+    id: "confiteor",
+    group: "mass",
+    title: "The Confiteor (\"I Confess\")",
+    when: "Often at the beginning of Mass, in the Penitential Act",
+    why: "The Church begins worship by asking God's mercy. Many people strike their breast lightly at the words of personal fault.",
+    how: "A light tap on the chest is a sign of sorrow, not a performance. Some Masses use a shorter penitential form; watch the priest and the people.",
+    text: "I confess to almighty God,\nto blessed Mary ever Virgin,\nto blessed Michael the Archangel,\nto blessed John the Baptist,\nto the holy apostles Peter and Paul,\nand to all the saints,\nthat I have sinned exceedingly\nin thought, word, and deed,\nthrough my fault, through my fault,\nthrough my most grievous fault.\nTherefore I beseech blessed Mary ever Virgin,\nblessed Michael the Archangel,\nblessed John the Baptist,\nthe holy apostles Peter and Paul,\nand all the saints,\nto pray for me to the Lord our God.",
+    parish: "The Confiteor at Mass in the United States often uses the current Roman Missal wording, which begins by confessing to almighty God and to the brothers and sisters gathered. Follow the parish text if it differs from this traditional form.",
+    ccc: "liturgy",
+    official: "https://www.usccb.org/prayer-and-worship/the-mass/order-of-mass",
+  },
+];
+
+const TERMS = [
+  { id: "narthex", word: "Narthex", say: "NAR-theks", meaning: "The entry area of a church, often where holy water is found.", where: "You meet it before you enter the main body of the church." },
+  { id: "nave", word: "Nave", say: "NAYV", meaning: "The main seating area where the people gather.", where: "This is where you will likely sit for Mass." },
+  { id: "ambo", word: "Ambo", say: "AM-boh", meaning: "The lectern or pulpit from which the Scriptures are proclaimed.", where: "Watch for it during the readings and the Gospel.", ccc: "scripture" },
+  { id: "tabernacle", word: "Tabernacle", say: "TAB-er-nak-uhl", meaning: "The secure place where the Blessed Sacrament is reserved.", where: "Look for it near the sanctuary and the red lamp.", ccc: "eucharist" },
+  { id: "ciborium", word: "Ciborium", say: "sih-BOR-ee-um", meaning: "A vessel used to hold consecrated Hosts.", where: "You may see it at Communion or near the tabernacle." },
+  { id: "monstrance", word: "Monstrance", say: "MON-struns", meaning: "A vessel used to display the Blessed Sacrament for adoration.", where: "You will see it during Eucharistic adoration, not usually at ordinary Sunday Mass." },
+  { id: "ocia", word: "OCIA", say: "oh-SEE-uh", meaning: "The Order of Christian Initiation of Adults, the Church's path for those preparing to enter full communion.", where: "Parish classes, sponsors, and the rites of initiation belong here.", ccc: "initiation-journey" },
+  { id: "catechumen", word: "Catechumen", say: "kat-uh-KYOO-men", meaning: "A person preparing for Baptism in the Catholic Church.", where: "This word is often used during the OCIA journey.", ccc: "initiation-journey" },
+  { id: "candidate", word: "Candidate", say: "KAN-di-dayt", meaning: "A baptized person preparing to be received into full communion with the Catholic Church.", where: "Many adult converts who were baptized elsewhere walk this path.", ccc: "initiation-journey" },
+  { id: "mystagogy", word: "Mystagogy", say: "MIS-tuh-goh-jee", meaning: "The season after initiation when new Catholics continue to unfold the mysteries they have received.", where: "It follows the Easter sacraments.", ccc: "initiation-journey" },
+];
+
+const OCIA_PERIODS = [
+  {
+    id: "inquiry",
+    title: "Inquiry",
+    official: "Period of Evangelization and Precatechumenate",
+    rite: "May lead to the Rite of Entrance",
+    detail: "A time of first encounter with Christ and the Church. Questions are welcome. No one is rushed.",
+    catechumen: "You may still be an inquirer, listening and praying before any public rite.",
+    candidate: "If you are already baptized, this is still a time to hear the Gospel again and ask what full communion would mean.",
+  },
+  {
+    id: "catechumenate",
+    title: "Catechumenate",
+    official: "Period of the Catechumenate",
+    rite: "Begins with the Rite of Entrance for catechumens",
+    detail: "A longer formation in Scripture, doctrine, moral life, prayer, and parish life. It lasts as long as conversion needs.",
+    catechumen: "Catechumens are joined to the Church in a special way while preparing for Baptism.",
+    candidate: "Candidates are already baptized. Formation helps them prepare for reception into full communion.",
+  },
+  {
+    id: "purification",
+    title: "Purification and Enlightenment",
+    official: "Period of Purification and Enlightenment",
+    rite: "Usually Lent, after the Rite of Election or the Call to Continuing Conversion",
+    detail: "Lent is chiefly a time of prayer, conversion, and spiritual preparation. The Creed and the Our Father are often handed on in this season, as the elect and candidates get ready for the sacraments.",
+    catechumen: "The elect prepare for Baptism, Confirmation, and the Eucharist, often through the scrutinies.",
+    candidate: "Candidates prepare for a profession of faith, Confirmation, and the Eucharist, and for Penance if they have not yet celebrated it as Catholics.",
+  },
+  {
+    id: "initiation",
+    title: "Sacraments of Initiation",
+    official: "Celebration of the Sacraments of Initiation",
+    rite: "Often the Easter Vigil, or another suitable day for candidates",
+    detail: "The Church celebrates Baptism for the unbaptized, then Confirmation and the Eucharist.",
+    catechumen: "At the Vigil, catechumens are baptized, confirmed, and receive Holy Communion.",
+    candidate: "Baptized candidates profess the Catholic faith and usually receive Confirmation and the Eucharist, keeping the Baptism they already received.",
+  },
+  {
+    id: "mystagogy",
+    title: "Mystagogy",
+    official: "Period of Mystagogy",
+    rite: "From the Vigil at least until Pentecost",
+    detail: "The newly initiated unfold what they have received: Scripture, sacraments, and a life of mission in the parish.",
+    catechumen: "Neophytes continue learning how to live as Catholics after the sacraments.",
+    candidate: "Those received into full communion also need this season of deepening, even though they were already baptized.",
+  },
+];
+
+const TOPIC_OCIA = {
+  "four-pillars": ["inquiry", "catechumenate", "purification", "initiation", "mystagogy"],
+  "initiation-journey": ["inquiry", "catechumenate", "purification", "initiation", "mystagogy"],
+  "god-faith": ["inquiry", "catechumenate"],
+  scripture: ["inquiry", "catechumenate", "mystagogy"],
+  jesus: ["inquiry", "catechumenate", "purification"],
+  church: ["catechumenate", "mystagogy"],
+  mary: ["catechumenate"],
+  saints: ["catechumenate", "mystagogy"],
+  liturgy: ["catechumenate", "mystagogy"],
+  baptism: ["catechumenate", "purification", "initiation"],
+  confirmation: ["purification", "initiation"],
+  eucharist: ["purification", "initiation", "mystagogy"],
+  penance: ["purification", "initiation", "mystagogy"],
+  sacramentals: ["inquiry", "catechumenate"],
+  sunday: ["catechumenate", "mystagogy"],
+  commandments: ["catechumenate", "purification", "mystagogy"],
+  prayer: ["inquiry", "catechumenate", "purification", "mystagogy"],
+  "our-father": ["catechumenate", "purification", "mystagogy"],
+};
+
+const CATECHISM_PILLARS = [
+  { id: "faith", title: "The Profession of Faith", short: "Faith", detail: "What the Church believes: the Creed, God, Christ, and the Church.", range: "CCC 26–1065" },
+  { id: "sacraments", title: "The Celebration of the Christian Mystery", short: "Sacraments", detail: "What the Church celebrates: the liturgy and the seven sacraments.", range: "CCC 1066–1690" },
+  { id: "life", title: "Life in Christ", short: "Life", detail: "How the Church lives: dignity, grace, and the Ten Commandments.", range: "CCC 1691–2557" },
+  { id: "prayer", title: "Christian Prayer", short: "Prayer", detail: "How the Church prays, including the Our Father.", range: "CCC 2558–2865" },
+];
+
+const CATECHISM_TOPICS = [
+  {
+    id: "four-pillars",
+    pillar: "intro",
+    title: "How the Catechism is arranged",
+    cite: "CCC 13–17",
+    keywords: "catechism pillars creed sacraments commandments our father structure",
+    summary: "The Catechism of the Catholic Church teaches the faith in four great movements: what the Church believes, what she celebrates, how she lives, and how she prays.",
+    beginner: "You do not have to read it from cover to cover. Start with the question you actually have, then follow the paragraph numbers when you want the Church's own wording.",
+    official: "https://www.vatican.va/content/catechism/en/prologue/iv_structure_of_this_catechism.html",
+  },
+  {
+    id: "initiation-journey",
+    pillar: "sacraments",
+    title: "The journey of Christian initiation",
+    cite: "CCC 1229–1233",
+    keywords: "ocia rcia catechumenate initiation journey baptism confirmation eucharist",
+    summary: "The Catechism teaches that becoming a Christian is a journey: proclamation of the Word, conversion, profession of faith, Baptism, the gift of the Holy Spirit, and admission to the Eucharist.",
+    beginner: "OCIA restores this staged path for adults. The Catechism still names the older English title, RCIA. In the United States the current title is OCIA. The parish rites mark the steps; they accompany the slow work of conversion.",
+    official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_1/iii_how_is_the_sacrament_of_baptism_celebrated.html",
+  },
+  {
+    id: "god-faith",
+    pillar: "faith",
+    title: "God and the desire for faith",
+    cite: "CCC 27–30, 142–143",
+    keywords: "god faith desire believe seek",
+    summary: "The Catechism begins with the human heart: people are made for God, and faith is a free response to the God who first comes looking for us.",
+    beginner: "Curiosity, longing, and even uncertainty can be the beginning of faith. You are not behind for asking where to start.",
+    official: "https://www.vatican.va/content/catechism/en.html",
+  },
+  {
+    id: "scripture",
+    pillar: "faith",
+    title: "Scripture and Tradition",
+    cite: "CCC 80–83, 101–108",
+    keywords: "bible scripture tradition gospel word of god ambo",
+    summary: "Catholics receive God's revelation through Sacred Scripture and Sacred Tradition, both guarded and interpreted by the Church.",
+    beginner: "At Mass, the readings are not background music. They are God speaking to the Church now.",
+    official: "https://www.vatican.va/content/catechism/en.html",
+  },
+  {
+    id: "jesus",
+    pillar: "faith",
+    title: "Jesus Christ",
+    cite: "CCC 422–429, 456–460",
+    keywords: "jesus christ incarnation son of god lord savior",
+    summary: "The heart of the Creed is Jesus Christ: true God and true man, who became one of us, died, and rose for our salvation.",
+    beginner: "When Catholics bow at the Holy Name of Jesus, they are honoring this mystery, not performing a custom for its own sake.",
+    official: "https://www.vatican.va/content/catechism/en.html",
+  },
+  {
+    id: "church",
+    pillar: "faith",
+    title: "The Church",
+    cite: "CCC 748–757, 811–812",
+    keywords: "church catholic one holy apostolic parish fathers ignatius irenaeus",
+    summary: "The Church is the People of God, the Body of Christ, and the temple of the Holy Spirit. She is one, holy, catholic, and apostolic.",
+    beginner: "A modest parish church and a great cathedral belong to the same Church. The building changes; the faith does not. When you are ready to ask how the early Christians recognized that Church, the Fathers can help.",
+    official: "https://www.vatican.va/content/catechism/en.html",
+  },
+  {
+    id: "mary",
+    pillar: "faith",
+    title: "Mary, Mother of Christ",
+    cite: "CCC 963–970",
+    keywords: "mary mother virgin hail mary",
+    summary: "The Catechism teaches that Mary is the Mother of God because her son is God made man, and that she is also mother of the Church.",
+    beginner: "Honoring Mary does not replace worship of God. Catholics ask her to pray with them and for them.",
+    official: "https://www.vatican.va/content/catechism/en.html",
+  },
+  {
+    id: "saints",
+    pillar: "faith",
+    title: "The communion of saints",
+    cite: "CCC 946–962",
+    keywords: "saints communion heaven prayer intercession",
+    summary: "The communion of saints is the unity of Christ's members on earth, in purification, and in heaven.",
+    beginner: "This is why Catholics may ask a saint to pray for them, just as they might ask a friend on earth.",
+    official: "https://www.vatican.va/content/catechism/en.html",
+  },
+  {
+    id: "liturgy",
+    pillar: "sacraments",
+    title: "The liturgy",
+    cite: "CCC 1066–1070",
+    keywords: "liturgy mass worship celebration",
+    summary: "The liturgy is the public worship of the Church, in which Christ continues the work of salvation and the Church gives glory to the Father.",
+    beginner: "Mass can feel unfamiliar at first. The Catechism treats it as the Church's shared prayer, not a performance you must already know how to do.",
+    official: "https://www.vatican.va/content/catechism/en.html",
+  },
+  {
+    id: "baptism",
+    pillar: "sacraments",
+    title: "Baptism",
+    cite: "CCC 1213–1216",
+    keywords: "baptism font water ocia catechumen initiation",
+    summary: "Baptism is the gateway to Christian life. Through water and the word, a person is freed from sin, reborn as a child of God, and joined to the Church.",
+    beginner: "Holy water at the church door recalls this beginning. If you are preparing for Baptism, the Church is already walking with you. If you were already baptized, you keep that Baptism and are received into full communion.",
+    official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_1.index.html",
+  },
+  {
+    id: "confirmation",
+    pillar: "sacraments",
+    title: "Confirmation",
+    cite: "CCC 1285–1289",
+    keywords: "confirmation holy spirit chrism seal",
+    summary: "Confirmation strengthens Baptism with the gift of the Holy Spirit and binds a person more closely to the Church and her mission.",
+    beginner: "Many adults in OCIA receive Confirmation together with Baptism or after being received into full communion.",
+    official: "https://www.vatican.va/content/catechism/en.html",
+  },
+  {
+    id: "eucharist",
+    pillar: "sacraments",
+    title: "The Eucharist",
+    cite: "CCC 1324–1327, 1373–1378",
+    keywords: "eucharist mass communion real presence transubstantiation tabernacle altar",
+    summary: "The Eucharist is the source and summit of Christian life. In it Christ is truly, really, and substantially present under the appearances of bread and wine.",
+    beginner: "This is why Catholics genuflect toward the tabernacle, and why those not yet able to receive still come to Mass with reverence.",
+    official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_3/i_the_eucharist_source_and_summit_of_ecclesial_life.html",
+  },
+  {
+    id: "penance",
+    pillar: "sacraments",
+    title: "Penance and Reconciliation",
+    cite: "CCC 1422–1424, 1440–1442",
+    keywords: "confession penance reconciliation forgiveness sin",
+    summary: "After Baptism, the sacrament of Penance reconciles the sinner with God and the Church through contrition, confession, and the priest's absolution.",
+    beginner: "If you have never been to Confession, you are not expected to invent the steps alone. A priest or catechist can walk you through it when you are ready.",
+    official: "https://www.vatican.va/content/catechism/en.html",
+  },
+  {
+    id: "sacramentals",
+    pillar: "sacraments",
+    title: "Sacramentals and holy water",
+    cite: "CCC 1667–1670",
+    keywords: "sacramentals holy water blessing sign of the cross",
+    summary: "Sacramentals are sacred signs instituted by the Church. They often include a prayer and a sign, such as the Sign of the Cross or holy water recalling Baptism.",
+    beginner: "Holy water is not magic. It is a reminder that Christian life begins in Baptism and continues under God's blessing.",
+    official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_four/article_1/other_liturgical_celebrations.index.html",
+  },
+  {
+    id: "sunday",
+    pillar: "life",
+    title: "Sunday and the Lord's Day",
+    cite: "CCC 2177–2182",
+    keywords: "sunday mass obligation lord's day holy day",
+    summary: "Sunday is the foremost holy day of obligation. The Church asks the faithful to take part in Mass on Sundays and other holy days of obligation.",
+    beginner: "If you are not yet Catholic, Sunday Mass is still a place to listen and pray. The obligation belongs to the baptized life you may be preparing to enter.",
+    official: "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_one/article_3/ii_the_lords_day.html",
+  },
+  {
+    id: "commandments",
+    pillar: "life",
+    title: "The Ten Commandments",
+    cite: "CCC 2052–2055, 2083",
+    keywords: "commandments love god neighbor moral life",
+    summary: "The Ten Commandments unfold the twofold love of God and neighbor. They are a path of freedom, not a list meant to crush a beginner.",
+    beginner: "OCIA often returns to these commandments because Christian life is something to be lived, not only studied.",
+    official: "https://www.vatican.va/content/catechism/en.html",
+  },
+  {
+    id: "prayer",
+    pillar: "prayer",
+    title: "What prayer is",
+    cite: "CCC 2558–2565",
+    keywords: "prayer heart god relationship",
+    summary: "Prayer is the living relationship of God's children with the Father, the Son, and the Holy Spirit. It rises from the heart.",
+    beginner: "You do not need polished words. A simple turning of the heart toward God is already prayer.",
+    official: "https://www.vatican.va/content/catechism/en/part_four/section_one.html",
+  },
+  {
+    id: "our-father",
+    pillar: "prayer",
+    title: "The Our Father",
+    cite: "CCC 2759–2760, 2773",
+    keywords: "our father lord's prayer daily bread forgive",
+    summary: "The Lord's Prayer is the summary of the whole Gospel and the prayer Jesus taught his disciples.",
+    beginner: "At Mass, everyone who can is invited to pray it together. If you are still learning the words, you can follow quietly.",
+    official: "https://www.vatican.va/content/catechism/en.html",
+  },
+];
+
+const FATHERS = [
+  {
+    id: "why-fathers",
+    title: "How the early Christians recognized the Church",
+    writer: "A first path through the Fathers",
+    when: "Catechumenate, and whenever the question of the Church arises",
+    why: "Catholics believe Christ founded one Church, and that the Catholic Church is that Church. The earliest Christian writers help us see how the first generations recognized her: the bishop, the Eucharist, the faith handed on from the apostles, and Sunday worship.",
+    quote: "Wherever the bishop shall appear, there let the multitude of the people also be; even as, wherever Jesus Christ is, there is the Catholic Church.",
+    cite: "St. Ignatius of Antioch, Letter to the Smyrnaeans, 8",
+    beginner: "Start here if you are asking why Catholics speak of one Church. These pages are short on purpose. Other Christians are brothers and sisters in Christ; the question of full communion is handled with honesty and charity, and your catechist can walk with you through it.",
+    official: "https://www.newadvent.org/fathers/0109.htm",
+  },
+  {
+    id: "ignatius",
+    title: "The bishop, the Eucharist, and the Catholic Church",
+    writer: "St. Ignatius of Antioch, c. A.D. 107",
+    when: "When learning what 'catholic' and 'apostolic' meant in the first generations",
+    why: "Ignatius was a bishop on his way to martyrdom in Rome. He writes as if the Church already had a visible shape: bishop, presbyters, deacons, and a Eucharist that is truly Christ's flesh.",
+    quote: "See that you all follow the bishop, even as Jesus Christ does the Father, and the presbytery as you would the apostles; and reverence the deacons, as being the institution of God. Let no man do anything connected with the Church without the bishop. Let that be deemed a proper Eucharist, which is administered either by the bishop, or by one to whom he has entrusted it. Wherever the bishop shall appear, there let the multitude of the people also be; even as, wherever Jesus Christ is, there is the Catholic Church.",
+    cite: "Letter to the Smyrnaeans, 8",
+    beginner: "The word catholic means universal. Ignatius uses it for the Church gathered around Christ, with the bishop as a sign of unity. At your parish, the priest celebrates the Eucharist in communion with the bishop.",
+    official: "https://www.newadvent.org/fathers/0109.htm",
+  },
+  {
+    id: "clement",
+    title: "Christ, the apostles, and the Church's order",
+    writer: "St. Clement of Rome, c. A.D. 96",
+    when: "When asking whether the Church's ministry was invented later",
+    why: "Clement wrote from Rome to the church at Corinth. He describes a chain of sending: God sent Christ, Christ sent the apostles, and the apostles appointed ministers for those who would believe.",
+    quote: "The apostles have preached the gospel to us from the Lord Jesus Christ; Jesus Christ from God. Christ therefore was sent forth by God, and the apostles by Christ. Both these appointments, then, were made in an orderly way, according to the will of God. ... Preaching through countries and cities, they appointed the first fruits of their labours, having first proved them by the Spirit, to be bishops and deacons of those who should afterwards believe.",
+    cite: "Letter to the Corinthians, 42",
+    beginner: "This is why Catholics speak of apostolic succession. The Church did not start over in a later century. She received a ministry meant to continue after the apostles.",
+    official: "https://www.newadvent.org/fathers/1010.htm",
+  },
+  {
+    id: "irenaeus",
+    title: "The faith handed on through the bishops",
+    writer: "St. Irenaeus of Lyons, c. A.D. 180",
+    when: "When asking how the Church kept the apostles' teaching",
+    why: "Irenaeus argued that the true faith is public, not a secret teaching. Anyone who wished to see the truth could look at the churches founded by the apostles and the succession of their bishops.",
+    quote: "It is within the power of all, therefore, in every Church, who may wish to see the truth, to contemplate clearly the tradition of the apostles manifested throughout the whole world; and we are in a position to reckon up those who were by the apostles instituted bishops in the Churches, and to demonstrate the succession of these men to our own times.",
+    cite: "Against Heresies, Book III, Chapter 3, 1",
+    beginner: "Irenaeus also points to the Church of Rome, founded by Peter and Paul, as a sure witness to that apostolic faith. The Pope is the successor of Peter in that same service of unity.",
+    official: "https://www.newadvent.org/fathers/0103303.htm",
+  },
+  {
+    id: "justin",
+    title: "Sunday worship that still looks familiar",
+    writer: "St. Justin Martyr, c. A.D. 155",
+    when: "When connecting the early Church with the Mass you attend now",
+    why: "Justin described Christian Sunday worship for outsiders. The shape is already recognizable: readings, a homily, common prayer, and the Eucharist.",
+    quote: "On the day called Sunday, all who live in cities or in the country gather together to one place, and the memoirs of the apostles or the writings of the prophets are read, as long as time permits; then, when the reader has ceased, the president verbally instructs, and exhorts to the imitation of these good things. Then we all rise together and pray... bread and wine and water are brought, and the president in like manner offers prayers and thanksgivings... and the people assent, saying Amen.",
+    cite: "First Apology, 67",
+    beginner: "Justin also says Christians do not receive the Eucharist as common bread and common drink, but as the flesh and blood of Jesus. That is the same faith the Church professes at Mass today.",
+    official: "https://www.newadvent.org/fathers/0126.htm",
+  },
+];
+
+const CHURCH_SPOTS = [
+  { id: "font", label: "1", top: "78%", left: "18%", title: "Baptismal font", body: "Here the Church baptizes. Even a visitor can pause and remember that Christian life begins in water and the Spirit.", ccc: "baptism" },
+  { id: "nave", label: "2", top: "62%", left: "48%", title: "The nave", body: "This is the people's place. Sit, listen, and pray. You do not have to know every gesture yet.", ccc: "church" },
+  { id: "ambo", label: "3", top: "40%", left: "28%", title: "The ambo", body: "The Scriptures are read from here. When the Gospel is proclaimed, the people stand.", ccc: "scripture" },
+  { id: "altar", label: "4", top: "34%", left: "50%", title: "The altar", body: "The altar is the table of the Eucharistic sacrifice. It is treated with great reverence.", ccc: "eucharist" },
+  { id: "tabernacle", label: "5", top: "36%", left: "74%", title: "The tabernacle", body: "The Blessed Sacrament is reserved here. The red lamp nearby is a quiet sign of Christ's presence. At your parish it may be in another place; follow the lamp.", ccc: "eucharist" },
+];
+
+const defaultState = () => ({
+  screen: "welcome",
+  journey: null,
+  skippedJourney: false,
+  massStep: 0,
+  massWhy: false,
+  teachLittle: true,
+  mobilityAsAble: true,
+  rhythmOpen: null,
+  rhythmDone: {},
+  prayerGroup: "fundamental",
+  prayerOpen: null,
+  termOpen: null,
+  catechismPillar: "all",
+  catechismTopic: null,
+  catechismQuery: "",
+  catechismView: "pillars",
+  ociaPeriod: "inquiry",
+  ociaRole: "catechumen",
+  fatherOpen: null,
+  churchSpot: "tabernacle",
+  firstMassOpen: 0,
+  journal: "",
+  history: [],
+});
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (!saved) return defaultState();
+    const merged = { ...defaultState(), ...saved, history: [] };
+    if (!("ociaPeriod" in saved) && merged.journey) {
+      merged.ociaPeriod = defaultOciaPeriodForJourney(merged.journey);
+    }
+    if (!("ociaRole" in saved) && (merged.journey === "returning" || merged.journey === "deepen")) {
+      merged.ociaRole = "candidate";
+    }
+    if (!PRAYER_GROUPS.some((group) => group.id === merged.prayerGroup)) {
+      merged.prayerGroup = "fundamental";
+    }
+    return merged;
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  const { history, ...rest } = state;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(rest));
+}
+
+function go(screen) {
+  state.history.push(state.screen);
+  state.screen = screen;
+  saveState();
+  render();
+}
+
+function back() {
+  state.screen = state.history.pop() || "home";
+  saveState();
+  render();
+}
+
+function journeyLabel() {
+  return JOURNEYS.find((item) => item.id === state.journey)?.title || "Exploring at your own pace";
+}
+
+function currentJourneyPath() {
+  return JOURNEY_PATHS[state.journey] || null;
+}
+
+function openPathStep(index) {
+  const path = currentJourneyPath();
+  const step = path?.steps[index];
+  if (!step) return;
+  if (step.ociaPeriod) state.ociaPeriod = step.ociaPeriod;
+  if (step.prayer) {
+    const prayer = PRAYERS.find((item) => item.id === step.prayer);
+    if (prayer) state.prayerGroup = prayer.group;
+    state.prayerOpen = step.prayer;
+    return go("prayer");
+  }
+  if (step.ccc) {
+    state.catechismTopic = step.ccc;
+    return go("catechism-topic");
+  }
+  if (step.father) {
+    state.fatherOpen = step.father;
+    return go("father");
+  }
+  if (step.go) return go(step.go);
+}
+
+function stainedGlass() {
+  return `
+    <svg class="mark" viewBox="0 0 160 160" role="img" aria-label="Stained glass window with a golden road and a cross">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="36%" r="58%">
+          <stop offset="0%" stop-color="#f6e3b4"/>
+          <stop offset="48%" stop-color="#c9a15d"/>
+          <stop offset="100%" stop-color="#5a2f68"/>
+        </radialGradient>
+      </defs>
+      <circle cx="80" cy="80" r="74" fill="#3b2148"/>
+      <circle cx="80" cy="80" r="66" fill="url(#glow)"/>
+      <path d="M80 16 L80 144" stroke="#f4ead6" stroke-width="3"/>
+      <path d="M16 80 L144 80" stroke="#f4ead6" stroke-width="3"/>
+      <path d="M32 32 L128 128" stroke="#f4ead6" stroke-width="2.5"/>
+      <path d="M128 32 L32 128" stroke="#f4ead6" stroke-width="2.5"/>
+      <path d="M80 128 C72 104, 66 88, 80 62 C94 88, 88 104, 80 128 Z" fill="#f0d48a"/>
+      <rect x="75" y="42" width="10" height="42" rx="1.5" fill="#fff8ea"/>
+      <rect x="62" y="54" width="36" height="10" rx="1.5" fill="#fff8ea"/>
+      <circle cx="80" cy="80" r="66" fill="none" stroke="#f6f0e4" stroke-width="4"/>
+      <circle cx="80" cy="80" r="73" fill="none" stroke="#2a1633" stroke-width="5"/>
+    </svg>
+  `;
+}
+
+function churchArt() {
+  return `
+    <svg viewBox="0 0 360 280" aria-hidden="true">
+      <rect width="360" height="280" fill="#d7c29a"/>
+      <rect x="24" y="18" width="312" height="244" rx="8" fill="#efe3c8"/>
+      <rect x="24" y="18" width="312" height="78" fill="#c9ae7d"/>
+      <rect x="48" y="34" width="42" height="46" rx="20" fill="#6d4d82"/>
+      <rect x="270" y="34" width="42" height="46" rx="20" fill="#6d4d82"/>
+      <rect x="148" y="48" width="64" height="16" fill="#f4e6c4"/>
+      <rect x="168" y="32" width="24" height="48" fill="#f7f0e0"/>
+      <rect x="108" y="78" width="36" height="28" fill="#b8924a"/>
+      <rect x="132" y="108" width="96" height="18" fill="#c4a15a"/>
+      <rect x="168" y="96" width="24" height="30" fill="#8a6240"/>
+      <rect x="248" y="96" width="28" height="36" fill="#f6edd8"/>
+      <circle cx="262" cy="88" r="6" fill="#b33a3a"/>
+      <rect x="78" y="148" width="204" height="12" rx="3" fill="#cbb58a"/>
+      <rect x="78" y="172" width="204" height="12" rx="3" fill="#cbb58a"/>
+      <rect x="78" y="196" width="204" height="12" rx="3" fill="#cbb58a"/>
+      <rect x="52" y="214" width="28" height="34" rx="4" fill="#d8c39a"/>
+      <rect x="156" y="232" width="48" height="30" fill="#8a6240"/>
+    </svg>
+  `;
+}
+
+function catechismLink(topicId, label = "Open in the Catechism") {
+  if (!topicId) return "";
+  return `<button class="secondary" data-ccc="${topicId}">${label}</button>`;
+}
+
+function prayerLink(prayerId, label = "Learn this prayer") {
+  if (!prayerId) return "";
+  return `<button class="secondary" data-prayer="${prayerId}">${label}</button>`;
+}
+
+function citeIncludesParagraph(cite, query) {
+  if (!/^\d+$/.test(query)) return false;
+  const paragraph = Number(query);
+  const ranges = [...cite.matchAll(/(\d+)\s*[–-]\s*(\d+)/g)];
+  if (ranges.some((match) => paragraph >= Number(match[1]) && paragraph <= Number(match[2]))) return true;
+  return (cite.match(/\d+/g) || []).includes(query);
+}
+
+function topicOciaPeriods(topicId) {
+  return TOPIC_OCIA[topicId] || [];
+}
+
+function topicsForOciaPeriod(periodId) {
+  return CATECHISM_TOPICS.filter((topic) => topicOciaPeriods(topic.id).includes(periodId));
+}
+
+function filteredCatechismTopics() {
+  const query = (state.catechismQuery || "").trim().toLowerCase();
+  return CATECHISM_TOPICS.filter((topic) => {
+    const pillarOk = state.catechismView === "ocia" || state.catechismPillar === "all" || topic.pillar === state.catechismPillar || topic.id === "four-pillars";
+    const ociaOk = state.catechismView !== "ocia" || topicOciaPeriods(topic.id).includes(state.ociaPeriod);
+    if (!query) return pillarOk && ociaOk;
+    const haystack = `${topic.title} ${topic.cite} ${topic.keywords} ${topic.summary} ${topic.beginner}`.toLowerCase();
+    return haystack.includes(query) || citeIncludesParagraph(topic.cite, query);
+  });
+}
+
+function defaultOciaPeriodForJourney(journey) {
+  if (journey === "curious" || journey === "finding") return "inquiry";
+  if (journey === "sacraments") return "purification";
+  if (journey === "ocia" || journey === "considering" || journey === "returning") return "catechumenate";
+  if (journey === "deepen") return "mystagogy";
+  return state.ociaPeriod || "inquiry";
+}
+
+function topbar(title) {
+  return `
+    <div class="topbar">
+      <button class="back" data-action="back">Back</button>
+      <span class="meta">${title}</span>
+    </div>
+  `;
+}
+
+function renderWelcome() {
+  return `
+    <section class="screen welcome">
+      <div>
+        ${stainedGlass()}
+        <p class="kicker">A companion for the first steps</p>
+        <h1>My Road to Rome</h1>
+        <p class="tagline">A Light Unto My Path</p>
+        <p class="scripture">Psalm 119:105</p>
+        <p class="lede">Welcome, Pilgrim. You do not have to know the prayers, the gestures, or even whether you want to become Catholic. You are welcome here.</p>
+      </div>
+      <div class="actions">
+        <button class="primary" data-action="begin">Begin My Journey</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderJourney() {
+  return `
+    <section class="screen">
+      ${topbar("Your journey")}
+      <p class="kicker">Begin gently</p>
+      <h2>Where are you on your journey?</h2>
+      <p class="lede">Wherever you are, you're welcome here. Each place has a gentle path, with a few next steps that fit that person.</p>
+      <div class="stack" style="margin-top:16px">
+        ${JOURNEYS.map((item) => `
+          <button class="choice ${state.journey === item.id ? "selected" : ""}" data-journey="${item.id}">
+            <strong>${item.title}</strong>
+            <span>${item.detail}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="actions">
+        <button class="secondary" data-action="skip-journey">Skip for now</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderPath() {
+  const path = currentJourneyPath();
+  if (!path) return renderHome();
+  return `
+    <section class="screen">
+      ${topbar("Your path")}
+      <p class="kicker">${path.kicker}</p>
+      <h2>${path.title}</h2>
+      <p class="lede">${journeyLabel()}</p>
+      <p class="soft">${path.welcome}</p>
+      <div class="note">${path.note}</div>
+      <div class="stack" style="margin-top:16px">
+        ${path.steps.map((step, index) => `
+          <button class="choice path-step" data-path-step="${index}">
+            <span class="path-num">${index + 1}</span>
+            <strong>${step.title}</strong>
+            <span>${step.body}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="note">
+        This path is a companion. Your parish, sponsor, priest, or catechist remains the living guide.
+      </div>
+      <div class="actions">
+        <button class="primary" data-path-step="0">Start with the first step</button>
+        <button class="secondary" data-go="home">See all the helps</button>
+        <button class="secondary" data-go="journey">Choose a different place on the journey</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderHome() {
+  const path = currentJourneyPath();
+  const ociaNote = path
+    ? path.note
+    : "Start with the need that feels most urgent today. Nothing here has to be finished at once.";
+
+  return `
+    <section class="screen">
+      <p class="kicker">My Road to Rome</p>
+      <h2>Come as you are.</h2>
+      <p class="lede">${journeyLabel()}</p>
+      <p class="soft">${ociaNote}</p>
+      ${path ? `
+        <div class="why" style="margin-top:16px">
+          <strong>Your next steps</strong>
+          <p class="soft">${path.welcome}</p>
+        </div>
+        <div class="stack" style="margin-top:12px">
+          ${path.steps.slice(0, 3).map((step, index) => `
+            <button class="choice path-step" data-path-step="${index}">
+              <span class="path-num">${index + 1}</span>
+              <strong>${step.title}</strong>
+              <span>${step.body}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="actions" style="margin-top:12px">
+          <button class="primary" data-go="path">See my full path</button>
+        </div>
+      ` : `
+        <div class="note">
+          When you are ready, choose where you are on the journey. Each place has a gentle path.
+        </div>
+        <div class="actions" style="margin-top:12px">
+          <button class="primary" data-go="journey">Choose where I am</button>
+        </div>
+      `}
+      <p class="kicker" style="margin-top:22px">All the helps</p>
+      <div class="home-grid" style="margin-top:10px">
+        <button class="home-tile" data-go="first-mass">
+          <span class="badge">Walk Me Through Mass</span>
+          <strong>Prepare for your first Mass</strong>
+          <span>What to wear, where to sit, and what happens when you arrive.</span>
+        </button>
+        <button class="home-tile" data-go="mass">
+          <span class="badge">Follow along</span>
+          <strong>Pray the shape of the Mass</strong>
+          <span>Stand, sit, kneel as able, and learn the little gestures.</span>
+        </button>
+        <button class="home-tile" data-go="prayers">
+          <span class="badge">Common prayers</span>
+          <strong>Learn the prayers of the Church</strong>
+          <span>Fundamental prayers, Our Lady, daily prayers, the Divine Mercy Chaplet, and more.</span>
+        </button>
+        <button class="home-tile" data-go="rhythm">
+          <span class="badge">The Rhythm of Faith</span>
+          <strong>Learn a simple daily prayer</strong>
+          <span>Begin with the Sign of the Cross and a gentle evening examen.</span>
+        </button>
+        <button class="home-tile" data-go="ocia">
+          <span class="badge">OCIA and the Catechism</span>
+          <strong>Line up the CCC with your OCIA period</strong>
+          <span>Inquiry, catechumenate, Lent, the sacraments, and mystagogy, with the matching Catechism readings.</span>
+        </button>
+        <button class="home-tile" data-go="catechism">
+          <span class="badge">The Catechism</span>
+          <strong>Learn what the Church teaches</strong>
+          <span>The four pillars, beginner explanations, and the official paragraph numbers.</span>
+        </button>
+        <button class="home-tile" data-go="language">
+          <span class="badge">The language of the Church</span>
+          <strong>Look up unfamiliar words</strong>
+          <span>Narthex, ambo, tabernacle, OCIA, and other words you will hear.</span>
+        </button>
+        <button class="home-tile" data-go="church">
+          <span class="badge">My Local Parish</span>
+          <strong>Explore a modest church</strong>
+          <span>Tap the font, nave, ambo, altar, and tabernacle before you visit.</span>
+        </button>
+        <button class="home-tile" data-go="journal">
+          <span class="badge">My Journal</span>
+          <strong>Keep a private note</strong>
+          <span>Write what struck you. This stays on this device.</span>
+        </button>
+      </div>
+      <div class="actions">
+        <button class="secondary" data-go="settings">Settings</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderFirstMass() {
+  return `
+    <section class="screen">
+      ${topbar("Before My First Mass")}
+      <p class="kicker">Walk Me Through Mass</p>
+      <h2>You are welcome at Mass.</h2>
+      <p class="lede">These are the questions people often carry in the parking lot. Tap one, then practice the Mass when you are ready.</p>
+      <div class="stack" style="margin-top:16px">
+        ${FIRST_MASS.map((entry, index) => `
+          <button class="choice ${state.firstMassOpen === index ? "selected" : ""}" data-first="${index}">
+            <strong>${entry.title}</strong>
+            <span>${state.firstMassOpen === index ? entry.body : "Tap to read"}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="actions">
+        <button class="primary" data-go="mass">Practice following Mass</button>
+        <button class="secondary" data-go="church">Look around a parish first</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderMass() {
+  const step = MASS_STEPS[state.massStep];
+  const posture = state.mobilityAsAble ? step.posture : step.posture.replace(" as able", "");
+  return `
+    <section class="screen">
+      ${topbar("Follow Along at Mass")}
+      <p class="kicker">${step.part}</p>
+      <div class="progress" aria-hidden="true"><span style="width:${((state.massStep + 1) / MASS_STEPS.length) * 100}%"></span></div>
+      <div class="posture">${posture}</div>
+      <h2 style="margin-top:12px">${step.title}</h2>
+      <p class="lede">${step.body}</p>
+      <div class="step-card" style="margin-top:14px; cursor:default">
+        <strong>You</strong>
+        <span>${step.you}</span>
+      </div>
+      ${state.teachLittle ? `<div class="why"><strong>Teach me the little things.</strong><p class="soft">${step.little}</p></div>` : ""}
+      <div class="why">
+        <button data-action="toggle-why">${state.massWhy ? "Hide why" : "Why do we do this?"}</button>
+        ${state.massWhy ? `<p class="soft">${step.why}</p>` : ""}
+      </div>
+      <div class="parish"><strong>At Your Parish…</strong><br>${step.parish}</div>
+      <div class="actions">
+        ${prayerLink(step.prayer, "Open this prayer")}
+        ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        <button class="primary" data-action="mass-next">${state.massStep === MASS_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
+        <button class="secondary" data-action="mass-prev" ${state.massStep === 0 ? "disabled" : ""}>Previous</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderRhythm() {
+  const open = RHYTHM.find((item) => item.id === state.rhythmOpen);
+  return `
+    <section class="screen">
+      ${topbar("The Rhythm of Faith")}
+      <p class="kicker">A first week, not a lifetime all at once</p>
+      <h2>Learn the rhythm slowly.</h2>
+      <p class="lede">Each practice can be learned, prayed, and added only when you are ready.</p>
+      <div class="stack" style="margin-top:16px">
+        ${RHYTHM.map((item) => `
+          <button class="card" data-rhythm="${item.id}">
+            <strong>${item.title}</strong>
+            <span>${item.when}${state.rhythmDone[item.id] ? " · Added to my rhythm" : ""}</span>
+          </button>
+        `).join("")}
+      </div>
+      ${open ? `
+        <article class="step-card" style="margin-top:14px; cursor:default">
+          <strong>${open.title}</strong>
+          <span>${open.why}</span>
+          <p class="soft">${open.how}</p>
+          <div class="actions">
+            ${prayerLink(open.prayer, `Open ${PRAYERS.find((item) => item.id === open.prayer)?.title || "this prayer"}`)}
+            ${catechismLink("prayer")}
+            <button class="primary" data-action="add-rhythm">${state.rhythmDone[open.id] ? "Kept in my rhythm" : "Add to my rhythm"}</button>
+          </div>
+        </article>
+      ` : ""}
+      <div class="actions">
+        <button class="secondary" data-go="prayers">See the common prayers</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderPrayers() {
+  const group = PRAYER_GROUPS.find((item) => item.id === state.prayerGroup) || PRAYER_GROUPS[0];
+  const prayers = PRAYERS.filter((item) => item.group === group.id);
+  return `
+    <section class="screen">
+      ${topbar("Common prayers")}
+      <p class="kicker">Learn them slowly</p>
+      <h2>The common prayers of the Church.</h2>
+      <p class="lede">You do not have to memorize everything at once. Open one prayer, read it, and pray it when you are ready.</p>
+      <div class="chip-row">
+        ${PRAYER_GROUPS.map((item) => `
+          <button class="chip ${group.id === item.id ? "active" : ""}" data-prayer-group="${item.id}">${item.title}</button>
+        `).join("")}
+      </div>
+      <p class="soft">${group.detail}</p>
+      <div class="stack" style="margin-top:12px">
+        ${prayers.map((item) => `
+          <button class="card" data-prayer="${item.id}">
+            <strong>${item.title}</strong>
+            <span>${item.when}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="note">
+        These traditional prayers follow the Catholic Answers list of common Catholic prayers. Your parish, sponsor, or catechist can help if the wording at Mass sounds a little different.
+        <p><a href="https://www.catholic.com/tract/common-catholic-prayers" target="_blank" rel="noreferrer">Read the Catholic Answers prayer list</a></p>
+        <p><a href="https://www.usccb.org/prayer-and-worship/prayers-and-devotions/prayers/basic-prayers" target="_blank" rel="noreferrer">See the USCCB basic prayers</a></p>
+      </div>
+    </section>
+  `;
+}
+
+function renderPrayer() {
+  const prayer = PRAYERS.find((item) => item.id === state.prayerOpen) || PRAYERS[0];
+  const group = PRAYER_GROUPS.find((item) => item.id === prayer.group);
+  return `
+    <section class="screen">
+      ${topbar("Common prayers")}
+      <p class="kicker">${group ? group.title : "A prayer to learn"}</p>
+      <h2>${prayer.title}</h2>
+      <p class="cite">${prayer.when}</p>
+      <p class="lede">${prayer.why}</p>
+      <div class="prayer-text">${prayer.text}</div>
+      <div class="why">
+        <strong>How to pray it</strong>
+        <p class="soft">${prayer.how}</p>
+      </div>
+      ${prayer.parish ? `<div class="parish"><strong>At Your Parish…</strong><br>${prayer.parish}</div>` : ""}
+      <div class="actions">
+        ${catechismLink(prayer.ccc, "Take me deeper in the Catechism")}
+        <a class="secondary link-button" href="${prayer.official}" target="_blank" rel="noreferrer">${prayer.official.includes("catholic.com") ? "Read this prayer on Catholic Answers" : "Read this prayer on the official site"}</a>
+        <button class="secondary" data-go="prayers">Back to the prayer list</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderOcia() {
+  const period = OCIA_PERIODS.find((item) => item.id === state.ociaPeriod) || OCIA_PERIODS[0];
+  const topics = topicsForOciaPeriod(period.id);
+  const roleNote = state.ociaRole === "candidate" ? period.candidate : period.catechumen;
+  return `
+    <section class="screen">
+      ${topbar("OCIA and the Catechism")}
+      <p class="kicker">Formation aided by the Catechism</p>
+      <h2>Walk the OCIA path with the CCC.</h2>
+      <p class="lede">U.S. norms ask that catechumens be formed in Scripture, doctrine, and the moral life, with the Catechism as a companion text. This page lines those readings up with each OCIA period.</p>
+      <div class="chip-row">
+        <button class="chip ${state.ociaRole === "catechumen" ? "active" : ""}" data-ocia-role="catechumen">Catechumen</button>
+        <button class="chip ${state.ociaRole === "candidate" ? "active" : ""}" data-ocia-role="candidate">Candidate</button>
+      </div>
+      <div class="period-list">
+        ${OCIA_PERIODS.map((item, index) => `
+          <button class="choice ${state.ociaPeriod === item.id ? "selected" : ""}" data-ocia-period="${item.id}">
+            <strong>${index + 1}. ${item.title}</strong>
+            <span>${item.official}</span>
+          </button>
+        `).join("")}
+      </div>
+      <article class="step-card" style="margin-top:14px; cursor:default">
+        <strong>${period.title}</strong>
+        <span>${period.rite}</span>
+        <p class="soft">${period.detail}</p>
+        <p class="soft">${roleNote}</p>
+      </article>
+      ${period.id === "catechumenate" ? `
+        <div class="actions">
+          <button class="secondary" data-go="fathers">Read how the early Christians recognized the Church</button>
+        </div>
+      ` : ""}
+      <p class="kicker" style="margin-top:18px">Catechism for this period</p>
+      <div class="stack">
+        ${topics.map((topic) => `
+          <button class="card" data-ccc="${topic.id}">
+            <strong>${topic.title}</strong>
+            <span>${topic.cite}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="note">
+        This is a companion reading plan. Your catechist and the liturgical rites remain the path. Baptized candidates keep the Baptism they already received.
+      </div>
+    </section>
+  `;
+}
+
+function renderCatechism() {
+  const topics = filteredCatechismTopics();
+  return `
+    <section class="screen">
+      ${topbar("The Catechism")}
+      <p class="kicker">What the Church teaches</p>
+      <h2>A companion to the Catechism.</h2>
+      <p class="lede">These pages explain the Catechism in plain language for beginners. The numbered citations point to the Church's own text.</p>
+      <label class="search-label" for="catechism-search">Search the Catechism companion</label>
+      <input id="catechism-search" class="search" data-catechism-search type="search" value="${state.catechismQuery.replace(/"/g, "&quot;")}" placeholder="Try Eucharist, Baptism, prayer, or 1376" />
+      <div class="chip-row">
+        <button class="chip ${state.catechismView === "pillars" ? "active" : ""}" data-catechism-view="pillars">Four pillars</button>
+        <button class="chip ${state.catechismView === "ocia" ? "active" : ""}" data-catechism-view="ocia">OCIA periods</button>
+      </div>
+      ${state.catechismView === "pillars" ? `
+      <div class="chip-row">
+        <button class="chip ${state.catechismPillar === "all" ? "active" : ""}" data-pillar="all">All</button>
+        ${CATECHISM_PILLARS.map((pillar) => `
+          <button class="chip ${state.catechismPillar === pillar.id ? "active" : ""}" data-pillar="${pillar.id}">${pillar.short}</button>
+        `).join("")}
+      </div>
+      ${state.catechismPillar !== "all" ? `<p class="soft">${CATECHISM_PILLARS.find((pillar) => pillar.id === state.catechismPillar)?.detail || ""}</p>` : ""}
+      ` : `
+      <div class="chip-row">
+        ${OCIA_PERIODS.map((period) => `
+          <button class="chip ${state.ociaPeriod === period.id ? "active" : ""}" data-ocia-period="${period.id}">${period.title}</button>
+        `).join("")}
+      </div>
+      <p class="soft">${OCIA_PERIODS.find((period) => period.id === state.ociaPeriod)?.detail || ""}</p>
+      `}
+      <div class="stack" style="margin-top:12px">
+        ${topics.map((topic) => `
+          <button class="card" data-ccc="${topic.id}">
+            <strong>${topic.title}</strong>
+            <span>${topic.cite} · ${topic.summary}</span>
+          </button>
+        `).join("") || `<p class="soft">No matching topic yet. Try another word, or open the official Catechism.</p>`}
+      </div>
+      <div class="note">
+        The full Catechism is published by the Holy See. This companion does not replace that text, your catechist, or your parish.
+        <p><a href="https://www.vatican.va/archive/ENG0015/_INDEX.HTM" target="_blank" rel="noreferrer">Read the official Catechism</a></p>
+      </div>
+    </section>
+  `;
+}
+
+function renderCatechismTopic() {
+  const topic = CATECHISM_TOPICS.find((item) => item.id === state.catechismTopic) || CATECHISM_TOPICS[0];
+  const pillar = CATECHISM_PILLARS.find((item) => item.id === topic.pillar);
+  return `
+    <section class="screen">
+      ${topbar("Catechism")}
+      <p class="kicker">${pillar ? pillar.title : "How to begin"}</p>
+      <h2>${topic.title}</h2>
+      <p class="cite">${topic.cite}</p>
+      <p class="lede">${topic.summary}</p>
+      <div class="why">
+        <strong>For a beginner</strong>
+        <p class="soft">${topic.beginner}</p>
+      </div>
+      <div class="note">
+        <strong>Where this sits in OCIA</strong>
+        <p>${topicOciaPeriods(topic.id).map((id) => OCIA_PERIODS.find((period) => period.id === id)?.title).filter(Boolean).join(" · ") || "This topic supports the whole journey."}</p>
+      </div>
+      <div class="note">
+        These explanations are a guide for first steps. For the Church's exact teaching, read the cited paragraphs in the official Catechism.
+      </div>
+      <div class="actions">
+        ${topic.id === "church" ? `<button class="secondary" data-go="fathers">Read the early Church Fathers</button>` : ""}
+        <a class="primary link-button" href="${topic.official}" target="_blank" rel="noreferrer">Read the official paragraphs</a>
+        <button class="secondary" data-go="ocia">See this in the OCIA path</button>
+        <button class="secondary" data-go="catechism">Back to the Catechism list</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderFathers() {
+  return `
+    <section class="screen">
+      ${topbar("The early Church Fathers")}
+      <p class="kicker">Take me deeper</p>
+      <h2>How the early Christians recognized the Church.</h2>
+      <p class="lede">These short readings are for when you are ready to ask why Catholics believe the Church is one, holy, catholic, and apostolic. Begin with the first page, then open any Father.</p>
+      <div class="stack" style="margin-top:16px">
+        ${FATHERS.map((item) => `
+          <button class="card" data-father="${item.id}">
+            <strong>${item.title}</strong>
+            <span>${item.writer}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="note">
+        The quotations use public-domain English translations of the Ante-Nicene Fathers. They are witnesses to the early Church, and they sit beside Scripture, the Catechism, and the living teaching of the Church.
+      </div>
+    </section>
+  `;
+}
+
+function renderFather() {
+  const father = FATHERS.find((item) => item.id === state.fatherOpen) || FATHERS[0];
+  return `
+    <section class="screen">
+      ${topbar("The early Church Fathers")}
+      <p class="kicker">${father.writer}</p>
+      <h2>${father.title}</h2>
+      <p class="cite">${father.when}</p>
+      <p class="lede">${father.why}</p>
+      <div class="prayer-text">${father.quote}</div>
+      <p class="soft" style="margin-top:8px">${father.cite}</p>
+      <div class="why">
+        <strong>For a beginner</strong>
+        <p class="soft">${father.beginner}</p>
+      </div>
+      <div class="actions">
+        ${catechismLink("church", "Open the Catechism on the Church")}
+        <a class="secondary link-button" href="${father.official}" target="_blank" rel="noreferrer">Read the full public-domain text</a>
+        <button class="secondary" data-go="fathers">Back to the Fathers list</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderLanguage() {
+  const open = TERMS.find((item) => item.id === state.termOpen);
+  return `
+    <section class="screen">
+      ${topbar("Language of the Church")}
+      <p class="kicker">Never assume the vocabulary</p>
+      <h2>Words you will hear.</h2>
+      <p class="lede">Tap a word for a plain-English meaning and where you will meet it.</p>
+      <div class="term-list" style="margin-top:16px">
+        ${TERMS.map((item) => `
+          <button class="term" data-term="${item.id}">
+            <strong>${item.word}</strong>
+            <span>${item.say}</span>
+          </button>
+        `).join("")}
+      </div>
+      ${open ? `
+        <article class="note">
+          <strong>${open.word}</strong> · ${open.say}
+          <p>${open.meaning}</p>
+          <p>${open.where}</p>
+          ${catechismLink(open.ccc)}
+        </article>
+      ` : ""}
+    </section>
+  `;
+}
+
+function renderChurch() {
+  const spot = CHURCH_SPOTS.find((item) => item.id === state.churchSpot) || CHURCH_SPOTS[0];
+  return `
+    <section class="screen">
+      ${topbar("My Local Parish")}
+      <p class="kicker">A modest church, not a cathedral</p>
+      <h2>Come inside. Take your time.</h2>
+      <p class="lede">This is closer to an ordinary parish than a European basilica. The same Christ is present in both.</p>
+      <div class="church">
+        ${churchArt()}
+        ${CHURCH_SPOTS.map((item) => `
+          <button class="hotspot" style="top:${item.top}; left:${item.left}" data-spot="${item.id}" aria-label="${item.title}">${item.label}</button>
+        `).join("")}
+      </div>
+      <article class="step-card" style="cursor:default">
+        <strong>${spot.title}</strong>
+        <span>${spot.body}</span>
+      </article>
+      <div class="actions">
+        ${catechismLink(spot.ccc)}
+        <button class="primary" data-go="first-mass">Prepare for Mass</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderJournal() {
+  return `
+    <section class="screen">
+      ${topbar("My Journal")}
+      <p class="kicker">Private to this device</p>
+      <h2>What stayed with you?</h2>
+      <p class="lede">Write freely. This prototype keeps the note in your browser only.</p>
+      <textarea class="journal" data-journal placeholder="A question, a prayer, or a moment from Mass...">${state.journal}</textarea>
+      <div class="actions">
+        <button class="primary" data-action="save-journal">Save this note</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderSettings() {
+  return `
+    <section class="screen">
+      ${topbar("Settings")}
+      <p class="kicker">Made for real bodies and real beginners</p>
+      <h2>A few gentle helps.</h2>
+      <div class="note">
+        ${state.journey ? journeyLabel() : "No journey place is chosen yet."}
+      </div>
+      <div class="actions" style="margin-top:12px">
+        ${state.journey ? `<button class="secondary" data-go="path">See my path</button>` : ""}
+        <button class="secondary" data-go="journey">Change where I am on the journey</button>
+      </div>
+      <label class="toggle">
+        <span>Teach me the little things</span>
+        <input type="checkbox" data-setting="teachLittle" ${state.teachLittle ? "checked" : ""} />
+      </label>
+      <label class="toggle">
+        <span>Remind me to stand or kneel as able</span>
+        <input type="checkbox" data-setting="mobilityAsAble" ${state.mobilityAsAble ? "checked" : ""} />
+      </label>
+      <div class="actions">
+        <button class="secondary" data-action="reset">Start this prototype over</button>
+      </div>
+      <p class="footer-note">This first version is a companion for learning. It does not replace your parish, sponsor, or catechist.</p>
+    </section>
+  `;
+}
+
+function render() {
+  const app = document.getElementById("app");
+  const screens = {
+    welcome: renderWelcome,
+    journey: renderJourney,
+    path: renderPath,
+    home: renderHome,
+    "first-mass": renderFirstMass,
+    mass: renderMass,
+    rhythm: renderRhythm,
+    prayers: renderPrayers,
+    prayer: renderPrayer,
+    ocia: renderOcia,
+    catechism: renderCatechism,
+    "catechism-topic": renderCatechismTopic,
+    fathers: renderFathers,
+    father: renderFather,
+    language: renderLanguage,
+    church: renderChurch,
+    journal: renderJournal,
+    settings: renderSettings,
+  };
+  app.innerHTML = (screens[state.screen] || renderWelcome)();
+}
+
+document.getElementById("app").addEventListener("click", (event) => {
+  const target = event.target.closest("button");
+  if (!target) return;
+
+  if (target.dataset.action === "begin") return go("journey");
+  if (target.dataset.action === "back") return back();
+  if (target.dataset.action === "skip-journey") {
+    state.skippedJourney = true;
+    state.journey = null;
+    return go("home");
+  }
+  if (target.dataset.journey) {
+    state.journey = target.dataset.journey;
+    state.skippedJourney = false;
+    state.ociaPeriod = defaultOciaPeriodForJourney(state.journey);
+    if (state.journey === "returning" || state.journey === "deepen") state.ociaRole = "candidate";
+    else if (state.journey === "curious" || state.journey === "finding" || state.journey === "considering" || state.journey === "ocia" || state.journey === "sacraments") {
+      state.ociaRole = "catechumen";
+    }
+    return go("path");
+  }
+  if (target.dataset.pathStep != null) return openPathStep(Number(target.dataset.pathStep));
+  if (target.dataset.go) return go(target.dataset.go);
+  if (target.dataset.prayerGroup) {
+    state.prayerGroup = target.dataset.prayerGroup;
+    saveState();
+    return render();
+  }
+  if (target.dataset.prayer) {
+    const prayer = PRAYERS.find((item) => item.id === target.dataset.prayer);
+    if (prayer) state.prayerGroup = prayer.group;
+    state.prayerOpen = target.dataset.prayer;
+    return go("prayer");
+  }
+  if (target.dataset.ociaPeriod) {
+    state.ociaPeriod = target.dataset.ociaPeriod;
+    saveState();
+    return render();
+  }
+  if (target.dataset.ociaRole) {
+    state.ociaRole = target.dataset.ociaRole;
+    saveState();
+    return render();
+  }
+  if (target.dataset.catechismView) {
+    state.catechismView = target.dataset.catechismView;
+    saveState();
+    return render();
+  }
+  if (target.dataset.ccc) {
+    state.catechismTopic = target.dataset.ccc;
+    return go("catechism-topic");
+  }
+  if (target.dataset.father) {
+    state.fatherOpen = target.dataset.father;
+    return go("father");
+  }
+  if (target.dataset.pillar) {
+    state.catechismPillar = target.dataset.pillar;
+    saveState();
+    return render();
+  }
+  if (target.dataset.first) {
+    state.firstMassOpen = Number(target.dataset.first);
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-why") {
+    state.massWhy = !state.massWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "mass-next") {
+    if (state.massStep >= MASS_STEPS.length - 1) {
+      state.massStep = 0;
+      state.massWhy = false;
+      return go("home");
+    }
+    state.massStep += 1;
+    state.massWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "mass-prev") {
+    state.massStep = Math.max(0, state.massStep - 1);
+    state.massWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.rhythm) {
+    state.rhythmOpen = target.dataset.rhythm;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "add-rhythm" && state.rhythmOpen) {
+    state.rhythmDone[state.rhythmOpen] = true;
+    saveState();
+    return render();
+  }
+  if (target.dataset.term) {
+    state.termOpen = target.dataset.term;
+    saveState();
+    return render();
+  }
+  if (target.dataset.spot) {
+    state.churchSpot = target.dataset.spot;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "save-journal") {
+    const field = document.querySelector("[data-journal]");
+    state.journal = field ? field.value : "";
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "reset") {
+    state = defaultState();
+    saveState();
+    return render();
+  }
+});
+
+document.getElementById("app").addEventListener("input", (event) => {
+  const field = event.target;
+  if (!field.matches("[data-catechism-search]")) return;
+  state.catechismQuery = field.value;
+  saveState();
+  const start = field.selectionStart;
+  render();
+  const next = document.querySelector("[data-catechism-search]");
+  if (next) {
+    next.focus();
+    next.setSelectionRange(start, start);
+  }
+});
+
+document.getElementById("app").addEventListener("change", (event) => {
+  const input = event.target;
+  if (input.dataset.setting) {
+    state[input.dataset.setting] = input.checked;
+    saveState();
+  }
+});
+
+render();
