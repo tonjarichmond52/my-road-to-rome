@@ -53,6 +53,8 @@ const JOURNEY_PATHS = {
       { title: "Learn the prayers of the Church", body: "Fundamental prayers, the Creed, and the prayers you will hear at Mass.", go: "prayers" },
       { title: "Follow along at Mass", body: "Practice the shape of Sunday worship before you sit in the pew.", go: "mass" },
       { title: "Walk through the Easter Vigil", body: "See how the Church keeps watch, and how initiation often unfolds on that night.", go: "vigil" },
+      { title: "Walk through Holy Thursday and Good Friday", body: "The days of the Triduum that lead into the Easter Vigil.", go: "triduum" },
+      { title: "Learn a first path through Scripture", body: "A simple way to read the Gospel, pray with it, and hear it at Mass.", go: "scripture" },
       { title: "Write what stayed with you after a session", body: "A private journal can hold what you want to ask next time.", go: "journal" },
     ],
   },
@@ -63,6 +65,7 @@ const JOURNEY_PATHS = {
     note: "Stay close to your catechist. These pages can help you pray and understand what you are about to receive.",
     steps: [
       { title: "Purification and Enlightenment", body: "The Lenten season of prayer and preparation before the sacraments.", go: "ocia", ociaPeriod: "purification" },
+      { title: "Walk the Stations of the Cross", body: "A gentle Lent prayer that follows Jesus to the Cross.", go: "stations" },
       { title: "Baptism", body: "The gateway to Christian life, for those preparing to be baptized.", ccc: "baptism" },
       { title: "Walk through Baptism", body: "A gentle guide to the font, the water, and becoming a child of God.", go: "baptism" },
       { title: "Confirmation", body: "The gift of the Holy Spirit that strengthens Baptism.", ccc: "confirmation" },
@@ -106,6 +109,7 @@ const JOURNEY_PATHS = {
       { title: "Open the Catechism companion", body: "Return to a topic you want to understand more clearly.", go: "catechism" },
       { title: "Pray the Divine Mercy Chaplet", body: "A prayer many Catholics keep close in ordinary weeks.", prayer: "divine-mercy-chaplet" },
       { title: "Walk through the Rosary", body: "A simple way to pray the mysteries of Christ's life with Mary.", go: "rosary" },
+      { title: "Make a visit to the Blessed Sacrament", body: "A quiet adoration before Christ present in the Eucharist.", go: "adoration" },
       { title: "Read the early Church Fathers", body: "Short witnesses to how the first Christians recognized the Church.", go: "fathers" },
       { title: "Write what God is showing you", body: "A private journal can keep the fruit of prayer and Mass.", go: "journal" },
     ],
@@ -1044,6 +1048,516 @@ const ROSARY_STEPS = [
   },
 ];
 
+const THURSDAY_QUESTIONS = [
+  { title: "When does Holy Thursday begin the Triduum?", body: "The Easter Triduum begins with the evening Mass of the Lord's Supper on Holy Thursday. That Mass remembers the Last Supper, the gift of the Eucharist, and the love of Christ that goes even to the Cross." },
+  { title: "Is this an ordinary evening Mass?", body: "The Mass of the Lord's Supper is the Church's usual evening liturgy of Holy Thursday. It begins the three holy days that lead to Easter." },
+  { title: "What is the washing of the feet?", body: "After the homily, the priest may wash the feet of some of the faithful. This is a sign of Christ's humble service. It happens where pastoral reasons suggest it." },
+  { title: "Why is the Blessed Sacrament carried in procession?", body: "After Communion, the Eucharist is carried to a place of repose. The faithful are invited to spend time in adoration, remembering the Lord who gave himself and then went to the garden." },
+  { title: "May I stay after Mass?", body: "Yes. Many people remain for a quiet visit while the Blessed Sacrament is reserved. The church often grows still as the night of the Passion begins." },
+];
+
+const THURSDAY_STEPS = [
+  {
+    part: "Holy Thursday evening",
+    title: "The Triduum begins",
+    body: "Come to the evening Mass of the Lord's Supper. With this liturgy the Church begins the three holiest days of the year: Holy Thursday, Good Friday, and the Easter Vigil.",
+    you: "I can come and keep these holy days with the Church.",
+    why: "The Triduum is one celebration of Christ's Passover: his supper, his Cross, and his Resurrection.",
+    little: "Arrive a little early. The church may already feel more solemn than an ordinary Sunday.",
+    parish: "Some parishes also receive the holy oils blessed at the Chrism Mass. Follow the parish.",
+    ccc: "liturgy",
+  },
+  {
+    part: "The Mass",
+    title: "The Gloria returns",
+    body: "The Mass begins as usual. At the Gloria, the bells are rung. Then they fall silent until the Easter Vigil.",
+    you: "Glory to God in the highest.",
+    why: "The bells rejoice in the gift of the Eucharist, then keep silence as the Church enters the Passion.",
+    little: "Stand for the Gloria, as at Sunday Mass.",
+    parish: "The altar may be decorated with flowers, in a way that fits the day.",
+    prayer: "sign",
+  },
+  {
+    part: "The Mass",
+    title: "Hear the word of the Last Supper",
+    body: "The readings tell of the Passover, the gift of the Eucharist, and the washing of the feet. The Creed is omitted. Listen as the Church remembers the night Jesus gave himself.",
+    you: "I can listen as God speaks.",
+    why: "Holy Thursday joins the table of the Lord with the love that serves.",
+    little: "Sit for the readings. Stand for the Gospel.",
+    parish: "The Gospel is the washing of the feet from Saint John.",
+    ccc: "eucharist",
+  },
+  {
+    part: "The Mass",
+    title: "The washing of the feet",
+    body: "Where the parish celebrates it, the priest washes the feet of some of the faithful. This recalls Jesus kneeling before his disciples and teaching them to serve.",
+    you: "Lord, teach me to love and serve.",
+    why: "The washing of the feet is a sign of humble charity, not a performance.",
+    little: "If you are asked to have your feet washed, you may accept simply. If you are watching, pray.",
+    parish: "The washing of the feet is not required at every Mass of the Lord's Supper. Follow the parish.",
+  },
+  {
+    part: "The Mass",
+    title: "Receive the Eucharist",
+    body: "The Church remembers that Jesus offered his Body and Blood and gave them to the apostles. Those who can receive come forward as at Sunday Mass.",
+    you: "If you receive: Amen.",
+    why: "This Mass is first of all the memorial of the gift of the Eucharist.",
+    little: "Follow the Communion customs of the parish. If you are not yet receiving, remain in prayer.",
+    parish: "Some of the Eucharist is reserved so it can be brought to the sick.",
+    ccc: "eucharist",
+  },
+  {
+    part: "After Communion",
+    title: "The Blessed Sacrament is carried to repose",
+    body: "After Communion, the Eucharist is carried in procession to a place of repose. The Church keeps watch, as the disciples were asked to watch with Jesus.",
+    you: "I can follow with reverence, or remain in prayer.",
+    why: "The procession honors Christ present in the Eucharist and leads into the night of the Passion.",
+    little: "Walk quietly if you join the procession. A simple bow or genuflection is enough.",
+    parish: "The place of repose may be a side chapel or another suitable place in the church.",
+  },
+  {
+    part: "After Mass",
+    title: "Spend time in adoration",
+    body: "The faithful are invited to stay and pray before the Blessed Sacrament. This can be a short visit or a longer watch.",
+    you: "Jesus, I adore you. Stay with me.",
+    why: "Adoration continues the thanksgiving of the Mass and prepares the heart for Good Friday.",
+    little: "A few quiet minutes are enough. You do not need many words.",
+    parish: "Some churches keep the place of repose open late. Others close after a set time.",
+    prayer: "anima-christi",
+    ccc: "eucharist",
+  },
+  {
+    part: "Afterward",
+    title: "The altar is stripped",
+    body: "At an appropriate time the altar is stripped. The church becomes bare. Holy Thursday leads into Good Friday, when the Church stands at the Cross.",
+    you: "I can leave in quiet, and return for the Passion.",
+    why: "The stripped altar is a sign that the Church is entering the Lord's Passion.",
+    little: "Take holy water if you wish, and keep the night simple.",
+    parish: "If Good Friday is celebrated in another church, the Mass ends in the usual way and the Eucharist is placed in the tabernacle.",
+    ccc: "liturgy",
+  },
+];
+
+const FRIDAY_QUESTIONS = [
+  { title: "Is there Mass on Good Friday?", body: "The Church does not celebrate Mass on Good Friday. The liturgy is the Celebration of the Lord's Passion: the word, the Cross, and Holy Communion from the Eucharist reserved on Holy Thursday." },
+  { title: "When does the liturgy take place?", body: "It usually takes place in the afternoon, often around 3 p.m. A parish may choose another suitable time. Ask for the hour at your church." },
+  { title: "Do Catholics fast on Good Friday?", body: "Good Friday is a day of fasting and abstinence for Catholics. Your parish can explain the ages and the practical details." },
+  { title: "What do I do at the veneration of the Cross?", body: "People come forward and reverence the Cross with a genuflection, a bow, or a kiss, according to local custom. A simple reverence is enough." },
+  { title: "May I attend if I am not yet Catholic?", body: "Yes. You may listen, kneel as able, and pray. If you are not yet able to receive Holy Communion, remain in the pew or follow the local custom for a blessing." },
+];
+
+const FRIDAY_STEPS = [
+  {
+    part: "Good Friday",
+    title: "Keep the day of the Cross",
+    body: "Good Friday is the day the Church remembers the Passion and death of Jesus. The liturgy is quiet, solemn, and centered on the Cross.",
+    you: "Lord Jesus, I come to stand with you at the Cross.",
+    why: "The Triduum is one mystery. Holy Thursday's gift of the Eucharist leads to the offering of the Cross.",
+    little: "Dress simply. Arrive a little early so you can enter in quiet.",
+    parish: "Some parishes also pray the Stations of the Cross earlier in the day.",
+    ccc: "jesus",
+  },
+  {
+    part: "The beginning",
+    title: "Enter in silence and kneel",
+    body: "The priest and deacon come to the bare altar and prostrate or kneel. The people kneel and pray in silence. There is no usual entrance song.",
+    you: "I can kneel as I am able, and pray.",
+    why: "The silence and the kneeling express the Church's sorrow and love at the Passion.",
+    little: "If kneeling is hard, stand or sit with reverence. The Church asks for love, not for strain.",
+    parish: "The altar is bare. The tabernacle is empty until the Easter Vigil.",
+  },
+  {
+    part: "Liturgy of the Word",
+    title: "Hear the Passion",
+    body: "The Church reads from Isaiah and Hebrews, then the Passion according to Saint John. The homily follows. Afterward the people may pray in silence.",
+    you: "I can listen to the Passion with a quiet heart.",
+    why: "The word of God opens the mystery of the Cross before the Church venerates it.",
+    little: "Sit for the first readings. Stand for the Passion. You may sit if standing is hard.",
+    parish: "The Passion may be read or sung by several ministers.",
+    ccc: "scripture",
+  },
+  {
+    part: "Liturgy of the Word",
+    title: "Pray the solemn intercessions",
+    body: "The Church prays for herself, for the Pope, for all who believe, for those who do not yet believe, for the Jewish people, and for the needs of the world. The people kneel and stand as invited.",
+    you: "Lord, hear our prayer.",
+    why: "On Good Friday the Church's prayer stretches out to the whole world for which Christ died.",
+    little: "Follow the invitation to kneel and stand. If kneeling is difficult, stand or bow.",
+    parish: "A deacon or another minister may announce each intention.",
+  },
+  {
+    part: "The Cross",
+    title: "Venerate the Holy Cross",
+    body: "The Cross is shown to the people. Then the faithful come forward to reverence it. This is a personal act of love for Christ crucified.",
+    you: "We adore you, O Christ, and we bless you, because by your holy Cross you have redeemed the world.",
+    why: "The Cross is the sign of Christ's saving love. Veneration is worship of the Lord, not of wood for its own sake.",
+    little: "A bow, a genuflection, or a kiss is enough. Follow the parish, and leave space for others.",
+    parish: "If the church is very full, the priest may elevate the Cross for all to adore in silence.",
+    ccc: "jesus",
+  },
+  {
+    part: "Holy Communion",
+    title: "Receive Communion from the reserved Eucharist",
+    body: "The Eucharist reserved on Holy Thursday is brought to the altar. After the Our Father, those who can receive come forward. Mass is not celebrated; Communion is given from the sacrament already consecrated.",
+    you: "If you receive: Amen.",
+    why: "Even on this day of the Cross, the Church feeds her children with the Body of Christ.",
+    little: "Follow the Communion customs of the parish. If you are not receiving, remain in prayer.",
+    parish: "After Communion the Eucharist is taken to a place prepared outside the church, or placed in the tabernacle if needed.",
+    ccc: "eucharist",
+  },
+  {
+    part: "The end",
+    title: "Depart in silence",
+    body: "After the prayer, the people genuflect to the Cross and leave in silence. The Cross remains, with candles, as a sign of the day.",
+    you: "I can keep the silence of the Cross.",
+    why: "Good Friday does not rush toward Easter. The Church stays with Jesus in his death.",
+    little: "If you wish, stay a moment before the Cross.",
+    parish: "Some people remain for private prayer. Others leave quietly.",
+  },
+  {
+    part: "Afterward",
+    title: "Wait for the holy night",
+    body: "Holy Saturday is a day of waiting at the tomb. The Easter Vigil will begin after nightfall. Keep the day simple, and return for the Resurrection.",
+    you: "Lord, I wait with you for the dawn of Easter.",
+    why: "The Triduum reaches its high point in the Easter Vigil, when the Church celebrates Christ's passage from death to life.",
+    little: "If you are being baptized or received, your parish will tell you when to arrive for the Vigil.",
+    parish: "The Easter Vigil is the one great night liturgy of Holy Saturday.",
+    ccc: "initiation-journey",
+  },
+];
+
+const ADORATION_QUESTIONS = [
+  { title: "What is Eucharistic Adoration?", body: "Adoration is prayer before Jesus Christ present in the Blessed Sacrament. It can happen before the tabernacle, or when the Host is exposed in a monstrance." },
+  { title: "Do I need to stay a whole hour?", body: "A Holy Hour is a beautiful custom. A shorter visit is also a real prayer. Begin with the time you can keep well." },
+  { title: "What should I do when I enter?", body: "Genuflect toward the Blessed Sacrament, then sit or kneel. Silence is a gift. You may pray in words or simply remain with Jesus." },
+  { title: "What is Benediction?", body: "When the Blessed Sacrament is exposed, the rite often ends with a blessing given with the Eucharist. Follow the priest or deacon." },
+  { title: "May I visit if I am not yet Catholic?", body: "Yes. You may enter, genuflect or bow, and pray in silence. Reception of Holy Communion comes later, when the Church asks it." },
+];
+
+const ADORATION_STEPS = [
+  {
+    part: "Arriving",
+    title: "Come to the Blessed Sacrament",
+    body: "Find the tabernacle or the chapel of adoration. The red lamp is a quiet sign that Christ is present. Come as you are.",
+    you: "Jesus, I come to be with you.",
+    why: "The Eucharist reserved after Mass makes a visit possible at other hours.",
+    little: "Turn your phone to silence. A short visit kept with love is enough.",
+    parish: "Some churches have a separate adoration chapel. Others keep the Blessed Sacrament in the main church.",
+    ccc: "eucharist",
+  },
+  {
+    part: "Arriving",
+    title: "Genuflect, or bow",
+    body: "When you come before the Blessed Sacrament, genuflect on the right knee if you are able. If kneeling is hard, a profound bow is a true reverence.",
+    you: "I adore you, Jesus, hidden in the Eucharist.",
+    why: "The genuflection honors Christ present under the appearance of bread.",
+    little: "Look toward the tabernacle or the monstrance. Follow the sanctuary lamp.",
+    parish: "The tabernacle may be behind the altar, to one side, or in a chapel.",
+  },
+  {
+    part: "The visit",
+    title: "Be still",
+    body: "Sit or kneel, and let the first minutes be quiet. Adoration is presence before Jesus, not a task to finish.",
+    you: "I can rest in your presence, Lord.",
+    why: "Silence helps the heart notice the One who is already there.",
+    little: "If your mind wanders, return gently. A simple glance toward the Eucharist is prayer.",
+    parish: "Some chapels are silent. Others allow soft prayer. Follow the custom of the place.",
+    prayer: "anima-christi",
+  },
+  {
+    part: "The visit",
+    title: "Pray simply",
+    body: "You may pray the Our Father, the Anima Christi, or a prayer in your own words. You may also bring a need, a thanks, or a sorrow.",
+    you: "Lord, I believe. Help my unbelief.",
+    why: "Adoration deepens the communion with Christ that begins at Mass.",
+    little: "A prayer book is a help. Your own short words are also enough.",
+    parish: "Some people pray the Rosary quietly during a visit. Keep the focus on Christ present.",
+    prayer: "our-father",
+    ccc: "prayer",
+  },
+  {
+    part: "The visit",
+    title: "Listen, and read if you wish",
+    body: "A short Scripture reading can nourish the visit. The Gospel of the day, or a psalm, is enough. Then return to silence.",
+    you: "Speak, Lord. Your servant is listening.",
+    why: "The word of God and the Eucharist belong together. Both are Christ giving himself.",
+    little: "One verse, read slowly, is better than many pages hurried through.",
+    parish: "During exposition, the Church prefers prayer that leads to adoration of Christ present.",
+    ccc: "scripture",
+  },
+  {
+    part: "Exposition",
+    title: "If the Host is exposed",
+    body: "Sometimes the Blessed Sacrament is placed in a monstrance for exposition. The rite is a liturgy of the Church. It often ends with Benediction, a blessing given with the Eucharist.",
+    you: "I can kneel as able while the blessing is given.",
+    why: "Exposition flows from the Mass and deepens hunger for Communion with Christ.",
+    little: "Follow the priest or deacon. A bow of the head during the blessing is enough.",
+    parish: "Exposition requires a minister and people present. The Host is never left exposed with no one to adore.",
+    ccc: "eucharist",
+  },
+  {
+    part: "Leaving",
+    title: "Leave with reverence",
+    body: "When you go, genuflect or bow again. Carry the quiet of the visit into the rest of the day.",
+    you: "Thank you, Jesus. Stay with me.",
+    why: "Adoration is meant to bear fruit in ordinary love of God and neighbor.",
+    little: "If others are praying, leave quietly.",
+    parish: "Some people make a short visit after Mass. That custom is a gift.",
+  },
+  {
+    part: "Afterward",
+    title: "Return when you can",
+    body: "A regular visit, even a short one, can become part of the rhythm of faith. Sunday Mass remains the source. Adoration helps the heart stay near the Eucharist.",
+    you: "I can come back, even for a few minutes.",
+    why: "The Church keeps the Eucharist so the faithful can worship Christ outside Mass as well.",
+    little: "Choose one time this week, and keep it if you can.",
+    parish: "Ask the parish for adoration hours. Some churches have a Holy Hour each week.",
+    prayer: "anima-christi",
+    ccc: "eucharist",
+  },
+];
+
+const STATION_NAMES = [
+  "Jesus is condemned to death",
+  "Jesus takes up his Cross",
+  "Jesus falls the first time",
+  "Jesus meets his Mother",
+  "Simon of Cyrene helps carry the Cross",
+  "Veronica wipes the face of Jesus",
+  "Jesus falls the second time",
+  "Jesus meets the women of Jerusalem",
+  "Jesus falls the third time",
+  "Jesus is stripped of his garments",
+  "Jesus is nailed to the Cross",
+  "Jesus dies on the Cross",
+  "Jesus is taken down from the Cross",
+  "Jesus is laid in the tomb",
+];
+
+const STATIONS_QUESTIONS = [
+  { title: "What are the Stations of the Cross?", body: "The Stations, also called the Way of the Cross, follow Jesus from his condemnation to his burial. Most churches have fourteen stations on the walls." },
+  { title: "When do people pray them?", body: "Many parishes pray the Stations on Fridays in Lent, and on Good Friday. You may also pray them privately whenever you wish." },
+  { title: "Do I have to walk to each station?", body: "In church, people often move from station to station. At home, or when walking is hard, you may pray them sitting, looking at the images or simply naming each one." },
+  { title: "What do I say?", body: "A common acclamation is: We adore you, O Christ, and we bless you, because by your holy Cross you have redeemed the world. Then pause with the scene." },
+  { title: "Can I pray only a few stations?", body: "The full devotion is fourteen stations. If you are beginning, pray slowly, even if you complete only part today." },
+];
+
+const STATIONS_STEPS = [
+  {
+    part: "Beginning",
+    title: "Begin the Way of the Cross",
+    body: "Make the Sign of the Cross and ask Jesus to let you walk with him. The Stations are a prayer of the Passion, often prayed in Lent.",
+    you: "Jesus, let me walk with you to the Cross.",
+    why: "The Way of the Cross helps the heart stay with Christ's love, even unto death.",
+    little: "You may hold a booklet, or simply look at each image.",
+    parish: "A priest, deacon, or lay person may lead the Stations in church.",
+    prayer: "sign",
+    ccc: "jesus",
+  },
+  ...STATION_NAMES.map((title, index) => ({
+    part: `Station ${index + 1}`,
+    title,
+    body: `Pause at this station. Look at the scene, or picture it quietly. Stay with Jesus in this moment of the Passion, and ask for the grace to follow him.`,
+    you: "We adore you, O Christ, and we bless you, because by your holy Cross you have redeemed the world.",
+    why: "Each station is a meeting with Christ, who loved us to the end.",
+    little: "A short silence after the acclamation is enough. You do not need a long reflection.",
+    parish: "Some parishes use the traditional stations. Others use a scriptural form. Follow the leader.",
+    ccc: "jesus",
+  })),
+  {
+    part: "Closing",
+    title: "Rest at the tomb, and hope",
+    body: "After the fourteenth station, the Church remembers that the tomb is not the end. The Passion leads to the Resurrection. Close with a short prayer and the Sign of the Cross.",
+    you: "Lord Jesus, by your Cross and Resurrection, have mercy on us.",
+    why: "The Way of the Cross is a path of love that looks toward Easter.",
+    little: "If you prayed in church, leave quietly. If you prayed at home, sit a moment in silence.",
+    parish: "On Good Friday the Stations often lead into the day's silence and the wait for the Vigil.",
+    prayer: "sign",
+    ccc: "jesus",
+  },
+];
+
+const MARRIAGE_QUESTIONS = [
+  { title: "What is Catholic marriage?", body: "Marriage is a covenant between a man and a woman, ordered to their good and to the gift of children. Between baptized persons, Christ has raised this covenant to the dignity of a sacrament." },
+  { title: "Who celebrates the sacrament?", body: "The spouses themselves are the ministers of the sacrament. They give consent. A priest or deacon assists, and the Church receives their vows." },
+  { title: "When should we speak with the parish?", body: "Speak with the parish as early as you can, often many months before a hoped-for date. Preparation takes time, and the parish can guide the next steps." },
+  { title: "What if one of us was married before?", body: "Tell the parish. The Church needs to know whether a previous bond still exists. The priest can explain the process with patience and care." },
+  { title: "What if my fiancé is not Catholic?", body: "A Catholic may marry a baptized Christian who is not Catholic, or a person who is not baptized, when the Church's requirements are met. The parish will explain what is needed." },
+];
+
+const MARRIAGE_STEPS = [
+  {
+    part: "The gift",
+    title: "A covenant of the whole of life",
+    body: "Christian marriage is more than a contract or a celebration. A man and a woman give themselves to each other in a lifelong covenant, open to love and to the gift of children.",
+    you: "Lord, teach us to love as you love.",
+    why: "Marriage between the baptized is a sacrament: a sign of Christ's faithful love for the Church.",
+    little: "If you are only beginning to wonder about marriage, you can still learn what the Church believes.",
+    parish: "The parish can help both those preparing for marriage and those already married.",
+    ccc: "marriage",
+  },
+  {
+    part: "Preparation",
+    title: "Speak with the parish early",
+    body: "Contact the parish before you set every detail of a wedding. The priest or deacon will explain preparation, documents, and the freedom needed for a true yes.",
+    you: "We can begin with a conversation, not with a finished plan.",
+    why: "The Church prepares couples because marriage is a vocation, not only a day.",
+    little: "Bring your questions. If dates are still open, say so.",
+    parish: "Many dioceses ask couples to begin preparation several months ahead.",
+  },
+  {
+    part: "Preparation",
+    title: "Prepare together",
+    body: "Preparation often includes conversations with a priest or deacon, meetings with a married couple, and prayer. The aim is a free, faithful, and fruitful yes.",
+    you: "We can learn, pray, and speak honestly with each other.",
+    why: "Marriage asks for a mature gift of self. Preparation helps that gift become clear.",
+    little: "If a hard question arises, bring it to the priest. He is there to help.",
+    parish: "Programs differ from diocese to diocese. Follow your parish.",
+    prayer: "come-holy-spirit",
+    ccc: "marriage",
+  },
+  {
+    part: "The yes",
+    title: "Consent must be free",
+    body: "The heart of the sacrament is the consent of the spouses. Each one freely gives and receives the other. Fear, force, or a hidden refusal of marriage itself would wound that yes.",
+    you: "I give myself to you, freely and completely.",
+    why: "God seals the covenant that the spouses freely make.",
+    little: "If you feel pressured, tell the priest privately. The Church protects freedom.",
+    parish: "The priest will meet with each person, often separately, to hear that the consent is free.",
+  },
+  {
+    part: "The yes",
+    title: "Tell the truth about previous bonds",
+    body: "If either person was married before, the parish must know. The Church examines whether a previous bond still exists. This is careful pastoral work, not a punishment.",
+    you: "We can tell the truth, and let the Church help.",
+    why: "A valid marriage bond is lifelong. The Church protects that truth for the good of the spouses.",
+    little: "Bring whatever documents you have. The parish will say what else is needed.",
+    parish: "The process takes time. Begin early, and ask questions as they come.",
+    ccc: "marriage",
+  },
+  {
+    part: "The celebration",
+    title: "Celebrate in the Church",
+    body: "Catholic marriage is a public liturgy, usually in the parish church. Catholics are encouraged to celebrate marriage within Mass. The priest or deacon assists at the exchange of consent.",
+    you: "We come before God and the Church to give our yes.",
+    why: "Marriage is a liturgical act of the Church, not only a family gathering.",
+    little: "Modest festivity is good. The liturgy remains the center.",
+    parish: "If one spouse is not Catholic, the parish will explain the form of the celebration.",
+    ccc: "marriage",
+  },
+  {
+    part: "The celebration",
+    title: "Exchange the vows",
+    body: "The spouses declare their consent before God and the Church. Rings are often blessed and exchanged as a sign of fidelity. The nuptial blessing asks God to strengthen the couple.",
+    you: "I take you as my husband. I take you as my wife.",
+    why: "The vows are the sacrament happening. The words give the whole of life.",
+    little: "Practice the words beforehand if that helps. A sincere yes is what matters.",
+    parish: "The wording follows the Church's rite. The priest or deacon will guide you.",
+  },
+  {
+    part: "Afterward",
+    title: "Live the domestic church",
+    body: "Marriage continues after the wedding. The home becomes a small church: prayer, forgiveness, hospitality, and care for children if God gives them. Sunday Mass remains the center.",
+    you: "Lord, stay with us in our home.",
+    why: "The grace of the sacrament is meant for ordinary days, not only for the day of the vows.",
+    little: "A short prayer together, even once a day, can keep the covenant near.",
+    parish: "The parish remains a home for married couples, in joy and in difficulty.",
+    prayer: "our-father",
+    ccc: "marriage",
+  },
+];
+
+const SCRIPTURE_QUESTIONS = [
+  { title: "Where should a beginner start?", body: "Start with the Gospel. Then let the Sunday readings lead you. The Church already gives a path through Scripture at Mass." },
+  { title: "Do I need a special Bible?", body: "A Catholic Bible includes the books the Church receives as Scripture. Your parish or a Catholic bookstore can help you choose one. The daily readings are also available from the USCCB." },
+  { title: "How long should I read?", body: "A short passage, read slowly, is enough. Ten quiet minutes can be a real beginning." },
+  { title: "What if I do not understand?", body: "Write down the question. Ask a catechist, a priest, or a trusted Catholic friend. The Church reads Scripture together, not alone." },
+  { title: "Is Scripture read differently from a novel?", body: "Yes. Catholics read Scripture as God's word, in the Church, with Tradition and the teaching of the Church as guides." },
+];
+
+const SCRIPTURE_STEPS = [
+  {
+    part: "Beginning",
+    title: "Ask the Holy Spirit for light",
+    body: "Before you read, pause and pray. Scripture is God's word. The Spirit who inspired it also helps the heart receive it.",
+    you: "Come, Holy Spirit. Open my heart to your word.",
+    why: "Reading Scripture is prayer, not only study.",
+    little: "A short prayer is enough. Then open the page.",
+    parish: "Some parishes offer Bible study. Ask if you want company on the path.",
+    prayer: "come-holy-spirit",
+    ccc: "scripture",
+  },
+  {
+    part: "The path",
+    title: "Begin with the Gospel",
+    body: "The four Gospels tell the life, death, and Resurrection of Jesus. A beginner can start with the Gospel of Mark or Luke, a short section at a time.",
+    you: "I can meet Jesus in the Gospel.",
+    why: "The Gospels are the heart of the Scriptures. At Mass, the Church stands to hear them.",
+    little: "Read one scene, not a whole book, at first.",
+    parish: "The Sunday Gospel is a good weekly companion.",
+    ccc: "jesus",
+  },
+  {
+    part: "The path",
+    title: "Read slowly",
+    body: "Read the passage once for the story. Read it again more slowly. Notice who is there, what Jesus does, and what word stays with you.",
+    you: "I can give this passage my attention.",
+    why: "God speaks through the words. Slow reading helps the heart listen.",
+    little: "If a name or custom is unclear, keep reading. You can look it up later.",
+    parish: "At Mass, the readings are proclaimed slowly for this reason.",
+    ccc: "scripture",
+  },
+  {
+    part: "The path",
+    title: "Ask what God is saying",
+    body: "After reading, ask: What does this show me about God? What does it ask of me? Is there a word I should remember today?",
+    you: "Lord, what are you saying to me?",
+    why: "Scripture is meant to be received, not only analyzed.",
+    little: "One honest sentence in a journal is enough.",
+    parish: "The homily at Mass is a help for hearing the readings in the Church.",
+  },
+  {
+    part: "The path",
+    title: "Pray from the passage",
+    body: "Turn the reading into prayer. Thank God, ask for help, or simply sit with a phrase. The Our Father can close this time.",
+    you: "Your word, Lord, is a lamp for my steps.",
+    why: "The Church reads Scripture so that prayer and life may answer God's voice.",
+    little: "If no words come, repeat the phrase that stayed with you.",
+    parish: "Some people keep the Sunday Gospel nearby through the week.",
+    prayer: "our-father",
+    ccc: "prayer",
+  },
+  {
+    part: "The path",
+    title: "Rest in silence",
+    body: "After prayer, keep a short silence. Let the word sink in. Contemplation is a quiet staying with God.",
+    you: "I can be still with you, Lord.",
+    why: "Silence gives the word room to bear fruit.",
+    little: "One or two minutes of silence is a real ending.",
+    parish: "At Mass, a brief silence after the readings is a gift when it is kept.",
+  },
+  {
+    part: "The path",
+    title: "Carry one line into the day",
+    body: "Choose one phrase and return to it. Scripture is meant to shape ordinary love, patience, and courage.",
+    you: "I can live this word today.",
+    why: "The word of God is living. It asks to be done, not only heard.",
+    little: "Write the phrase on a card, or keep it in your journal.",
+    parish: "The dismissal at Mass sends the Church to live what she has heard.",
+    ccc: "scripture",
+  },
+  {
+    part: "Afterward",
+    title: "Return to the readings at Mass",
+    body: "Sunday Mass is the Church's great school of Scripture. Read the readings ahead of time if you can, then hear them proclaimed with the parish.",
+    you: "I can listen at Mass as God speaking now.",
+    why: "Catholics receive Scripture in the liturgy, where Christ himself speaks to his people.",
+    little: "A missalette, a parish bulletin, or the USCCB readings page can help you prepare.",
+    parish: "Stand for the Gospel. After the reading, the people answer, Praise to you, Lord Jesus Christ.",
+    ccc: "scripture",
+  },
+];
+
 const CONFESSION_QUESTIONS = [
   { title: "Who can go to Confession?", body: "Confession is for baptized Catholics. If you are preparing for Baptism, your sins are forgiven in Baptism. Confession comes later, after you have been baptized." },
   { title: "What if it has been many years?", body: "You are welcome. Tell the priest how long it has been. He is there to help you, not to shame you. Many people return after a long time." },
@@ -1433,6 +1947,10 @@ const TERMS = [
   { id: "anointing", word: "Anointing of the Sick", say: "uh-NOYN-ting", meaning: "The sacrament in which a priest anoints a seriously ill or frail person with holy oil and prays for healing, strength, and peace.", where: "It may be celebrated at home, in a hospital, or in church.", ccc: "anointing" },
   { id: "viaticum", word: "Viaticum", say: "vy-AT-ih-kum", meaning: "Holy Communion given to a person near death, as food for the passage from this life to eternal life.", where: "It is the last sacrament of the earthly journey.", ccc: "anointing" },
   { id: "decade", word: "Decade", say: "DEK-ayd", meaning: "One set of Rosary prayers: an Our Father, ten Hail Marys, and a Glory Be, while meditating on a mystery.", where: "A full Rosary is five decades.", ccc: "mary" },
+  { id: "triduum", word: "Triduum", say: "TRID-oo-um", meaning: "The three holy days from the evening of Holy Thursday to the evening of Easter Sunday: the Lord's Supper, the Passion, and the Resurrection.", where: "These are the summit of the Church's year.", ccc: "liturgy" },
+  { id: "adoration", word: "Adoration", say: "ad-uh-RAY-shun", meaning: "Prayer before Jesus Christ present in the Blessed Sacrament, in the tabernacle or exposed in a monstrance.", where: "You may make a visit in church or in an adoration chapel.", ccc: "eucharist" },
+  { id: "stations", word: "Stations of the Cross", say: "STAY-shuns", meaning: "A devotion that follows Jesus from his condemnation to his burial, usually in fourteen stations.", where: "Many parishes pray the Stations on Fridays in Lent.", ccc: "jesus" },
+  { id: "matrimony", word: "Matrimony", say: "MAT-ruh-moh-nee", meaning: "The sacrament of marriage, a lifelong covenant between a man and a woman. The spouses themselves are the ministers of the sacrament.", where: "Catholics are encouraged to celebrate marriage in the parish church.", ccc: "marriage" },
 ];
 
 const OCIA_PERIODS = [
@@ -1498,6 +2016,7 @@ const TOPIC_OCIA = {
   eucharist: ["purification", "initiation", "mystagogy"],
   penance: ["purification", "initiation", "mystagogy"],
   anointing: ["mystagogy"],
+  marriage: ["catechumenate", "mystagogy"],
   sacramentals: ["inquiry", "catechumenate"],
   sunday: ["catechumenate", "mystagogy"],
   commandments: ["catechumenate", "purification", "mystagogy"],
@@ -1550,7 +2069,7 @@ const CATECHISM_TOPICS = [
     cite: "CCC 80–83, 101–108",
     keywords: "bible scripture tradition gospel word of god ambo",
     summary: "Catholics receive God's revelation through Sacred Scripture and Sacred Tradition, both guarded and interpreted by the Church.",
-    beginner: "At Mass, the readings are not background music. They are God speaking to the Church now.",
+    beginner: "At Mass, the readings are God speaking to the Church now. A beginner can start with the Gospel, read slowly, and return to the Sunday readings each week.",
     official: "https://www.vatican.va/content/catechism/en.html",
   },
   {
@@ -1652,6 +2171,16 @@ const CATECHISM_TOPICS = [
     summary: "By the sacred anointing and the prayer of the priest, the Church commends the sick to Christ, asking for strength, peace, forgiveness, and healing according to God's will.",
     beginner: "There is no need to wait until the last hour. If someone is seriously ill, facing surgery, or growing frail, call a priest. These pages can walk with you, and the parish can help when you are ready.",
     official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5.html",
+  },
+  {
+    id: "marriage",
+    pillar: "sacraments",
+    title: "Marriage",
+    cite: "CCC 1601–1605, 1625–1632",
+    keywords: "marriage matrimony wedding covenant spouse vows",
+    summary: "The matrimonial covenant, by which a man and a woman establish a partnership of the whole of life, is ordered to the good of the spouses and the procreation and education of children. Between baptized persons, Christ has raised this covenant to the dignity of a sacrament.",
+    beginner: "If you are preparing for marriage, speak with the parish early. These pages can walk with you, and a priest or deacon can guide the preparation.",
+    official: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_three/article_7.html",
   },
   {
     id: "sacramentals",
@@ -1806,6 +2335,24 @@ const defaultState = () => ({
   rosaryWhy: false,
   rosaryQuestion: 0,
   rosarySet: "joyful",
+  thursdayStep: 0,
+  thursdayWhy: false,
+  thursdayQuestion: 0,
+  fridayStep: 0,
+  fridayWhy: false,
+  fridayQuestion: 0,
+  adorationStep: 0,
+  adorationWhy: false,
+  adorationQuestion: 0,
+  stationsStep: 0,
+  stationsWhy: false,
+  stationsQuestion: 0,
+  marriageStep: 0,
+  marriageWhy: false,
+  marriageQuestion: 0,
+  scriptureStep: 0,
+  scriptureWhy: false,
+  scriptureQuestion: 0,
   teachLittle: true,
   mobilityAsAble: true,
   rhythmOpen: null,
@@ -2175,6 +2722,31 @@ function renderHome() {
           <strong>Walk through the Rosary</strong>
           <span>Decades, mysteries, and a simple way to pray with Mary.</span>
         </button>
+        <button class="home-tile" data-go="triduum">
+          <span class="badge">Holy Week</span>
+          <strong>Walk through the Triduum</strong>
+          <span>Holy Thursday, Good Friday, and the way to the Easter Vigil.</span>
+        </button>
+        <button class="home-tile" data-go="adoration">
+          <span class="badge">Adoration</span>
+          <strong>Visit the Blessed Sacrament</strong>
+          <span>A quiet prayer before Christ present in the Eucharist.</span>
+        </button>
+        <button class="home-tile" data-go="stations">
+          <span class="badge">Lent</span>
+          <strong>Walk the Stations of the Cross</strong>
+          <span>Fourteen stations that follow Jesus to the Cross and the tomb.</span>
+        </button>
+        <button class="home-tile" data-go="marriage">
+          <span class="badge">Marriage</span>
+          <strong>Learn about the sacrament of Marriage</strong>
+          <span>A covenant, parish preparation, and the lifelong yes.</span>
+        </button>
+        <button class="home-tile" data-go="scripture">
+          <span class="badge">Scripture</span>
+          <strong>Learn a first path through the Bible</strong>
+          <span>Begin with the Gospel, read slowly, and hear the word at Mass.</span>
+        </button>
         <button class="home-tile" data-go="ocia">
           <span class="badge">OCIA and the Catechism</span>
           <strong>Line up the CCC with your OCIA period</strong>
@@ -2256,6 +2828,7 @@ function renderMass() {
       <div class="actions">
         ${prayerLink(step.prayer, "Open this prayer")}
         ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        ${step.title === "The readings" ? `<button class="secondary" data-go="scripture">Learn a first path through Scripture</button>` : ""}
         ${step.title === "Holy water and the Sign of the Cross" ? `<button class="secondary" data-go="baptism">Walk through Baptism</button>` : ""}
         ${step.title === "Holy Communion" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
         <button class="primary" data-action="mass-next">${state.massStep === MASS_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
@@ -2532,6 +3105,7 @@ function renderVigil() {
       <div class="actions">
         <button class="primary" data-go="vigil-walk">Walk through the Easter Vigil</button>
         ${catechismLink("initiation-journey", "Open the Catechism on initiation")}
+        <button class="secondary" data-go="triduum">Walk through the Triduum</button>
         <button class="secondary" data-go="baptism">Walk through Baptism</button>
         <button class="secondary" data-go="confirmation">Walk through Confirmation</button>
         <button class="secondary" data-go="communion">Walk through Holy Communion</button>
@@ -2838,6 +3412,279 @@ function renderRosaryWalk() {
   `;
 }
 
+function renderCompanionIntro({ title, kicker, heading, lede, questions, questionKey, dataKey, note, actions }) {
+  return `
+    <section class="screen">
+      ${topbar(title)}
+      <p class="kicker">${kicker}</p>
+      <h2>${heading}</h2>
+      <p class="lede">${lede}</p>
+      <div class="stack" style="margin-top:16px">
+        ${questions.map((entry, index) => `
+          <button class="choice ${state[questionKey] === index ? "selected" : ""}" data-${dataKey}="${index}">
+            <strong>${entry.title}</strong>
+            <span>${state[questionKey] === index ? entry.body : "Tap to read"}</span>
+          </button>
+        `).join("")}
+      </div>
+      ${note ? `<div class="note">${note}</div>` : ""}
+      <div class="actions">${actions}</div>
+    </section>
+  `;
+}
+
+function renderCompanionWalk({ title, steps, stepKey, whyKey, whyAction, nextAction, prevAction, extra }) {
+  const step = steps[state[stepKey]] || steps[0];
+  return `
+    <section class="screen">
+      ${topbar(title)}
+      <p class="kicker">${step.part}</p>
+      <div class="progress" aria-hidden="true"><span style="width:${((state[stepKey] + 1) / steps.length) * 100}%"></span></div>
+      <h2>${step.title}</h2>
+      <p class="lede">${step.body}</p>
+      <div class="step-card" style="margin-top:14px; cursor:default">
+        <strong>You</strong>
+        <span>${step.you}</span>
+      </div>
+      ${state.teachLittle ? `<div class="why"><strong>Teach me the little things.</strong><p class="soft">${step.little}</p></div>` : ""}
+      <div class="why">
+        <button data-action="${whyAction}">${state[whyKey] ? "Hide why" : "Why do we do this?"}</button>
+        ${state[whyKey] ? `<p class="soft">${step.why}</p>` : ""}
+      </div>
+      <div class="parish"><strong>At Your Parish…</strong><br>${step.parish}</div>
+      <div class="actions">
+        ${prayerLink(step.prayer, "Open this prayer")}
+        ${catechismLink(step.ccc, "Take me deeper in the Catechism")}
+        ${extra ? extra(step) : ""}
+        <button class="primary" data-action="${nextAction}">${state[stepKey] === steps.length - 1 ? "Finish this walkthrough" : "Next"}</button>
+        <button class="secondary" data-action="${prevAction}" ${state[stepKey] === 0 ? "disabled" : ""}>Previous</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderTriduum() {
+  return `
+    <section class="screen">
+      ${topbar("The Easter Triduum")}
+      <p class="kicker">The summit of the Church's year</p>
+      <h2>Keep the three holy days.</h2>
+      <p class="lede">The Easter Triduum begins on the evening of Holy Thursday, reaches its high point at the Easter Vigil, and closes on Easter Sunday. These pages walk through Holy Thursday and Good Friday, then lead to the Vigil.</p>
+      <div class="stack" style="margin-top:16px">
+        <button class="card" data-go="thursday">
+          <strong>Holy Thursday</strong>
+          <span>The Mass of the Lord's Supper, the gift of the Eucharist, and the watch of adoration.</span>
+        </button>
+        <button class="card" data-go="friday">
+          <strong>Good Friday</strong>
+          <span>The Celebration of the Lord's Passion, the veneration of the Cross, and Holy Communion.</span>
+        </button>
+        <button class="card" data-go="vigil">
+          <strong>The Easter Vigil</strong>
+          <span>The holy night of the Resurrection, and often the night of Christian initiation.</span>
+        </button>
+      </div>
+      <div class="actions">
+        <a class="secondary link-button" href="https://www.usccb.org/prayer-worship/liturgical-year/triduum" target="_blank" rel="noreferrer">Read the USCCB guide to the Triduum</a>
+        ${catechismLink("liturgy", "Open the Catechism on the liturgy")}
+      </div>
+    </section>
+  `;
+}
+
+function renderThursday() {
+  return renderCompanionIntro({
+    title: "Holy Thursday",
+    kicker: "The Mass of the Lord's Supper",
+    heading: "The Triduum begins in the evening.",
+    lede: "Holy Thursday evening begins the Easter Triduum. The Church remembers the Last Supper, the gift of the Eucharist, and the love that serves. These pages are a gentle guide.",
+    questions: THURSDAY_QUESTIONS,
+    questionKey: "thursdayQuestion",
+    dataKey: "thursday-question",
+    note: "After Mass, the faithful are invited to spend time in adoration before the Blessed Sacrament.",
+    actions: `
+      <button class="primary" data-go="thursday-walk">Walk through Holy Thursday</button>
+      <button class="secondary" data-go="adoration">Walk through Adoration</button>
+      <button class="secondary" data-go="friday">Walk through Good Friday</button>
+      <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/triduum/roman-missal-and-the-evening-mass-of-the-lords-supper" target="_blank" rel="noreferrer">Read the USCCB guide to Holy Thursday</a>
+    `,
+  });
+}
+
+function renderThursdayWalk() {
+  return renderCompanionWalk({
+    title: "Walk through Holy Thursday",
+    steps: THURSDAY_STEPS,
+    stepKey: "thursdayStep",
+    whyKey: "thursdayWhy",
+    whyAction: "toggle-thursday-why",
+    nextAction: "thursday-next",
+    prevAction: "thursday-prev",
+    extra: (step) => step.title === "Spend time in adoration" ? `<button class="secondary" data-go="adoration">Walk through Adoration</button>` : "",
+  });
+}
+
+function renderFriday() {
+  return renderCompanionIntro({
+    title: "Good Friday",
+    kicker: "The Celebration of the Lord's Passion",
+    heading: "The Church stands at the Cross.",
+    lede: "Good Friday is the day of the Passion and death of Jesus. There is no Mass. The liturgy is the word, the veneration of the Cross, and Holy Communion from the Eucharist reserved on Holy Thursday.",
+    questions: FRIDAY_QUESTIONS,
+    questionKey: "fridayQuestion",
+    dataKey: "friday-question",
+    note: "Good Friday is a day of fasting and abstinence for Catholics. Your parish can explain the practical details.",
+    actions: `
+      <button class="primary" data-go="friday-walk">Walk through Good Friday</button>
+      <button class="secondary" data-go="stations">Walk the Stations of the Cross</button>
+      <button class="secondary" data-go="vigil">Walk through the Easter Vigil</button>
+      <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/triduum/roman-missal-and-the-good-friday-liturgy" target="_blank" rel="noreferrer">Read the USCCB guide to Good Friday</a>
+    `,
+  });
+}
+
+function renderFridayWalk() {
+  return renderCompanionWalk({
+    title: "Walk through Good Friday",
+    steps: FRIDAY_STEPS,
+    stepKey: "fridayStep",
+    whyKey: "fridayWhy",
+    whyAction: "toggle-friday-why",
+    nextAction: "friday-next",
+    prevAction: "friday-prev",
+    extra: (step) => {
+      if (step.title === "Keep the day of the Cross") return `<button class="secondary" data-go="stations">Walk the Stations of the Cross</button>`;
+      if (step.title === "Wait for the holy night") return `<button class="secondary" data-go="vigil">Walk through the Easter Vigil</button>`;
+      return "";
+    },
+  });
+}
+
+function renderAdoration() {
+  return renderCompanionIntro({
+    title: "Eucharistic Adoration",
+    kicker: "Christ present in the Eucharist",
+    heading: "You can make a quiet visit.",
+    lede: "Adoration is prayer before Jesus in the Blessed Sacrament. You may visit the tabernacle, or come when the Host is exposed. A short visit kept with love is already a gift.",
+    questions: ADORATION_QUESTIONS,
+    questionKey: "adorationQuestion",
+    dataKey: "adoration-question",
+    note: "Sunday Mass remains the source. Adoration continues the worship of the Eucharist outside Mass.",
+    actions: `
+      <button class="primary" data-go="adoration-walk">Walk through Adoration</button>
+      ${prayerLink("anima-christi", "Learn the Anima Christi")}
+      ${catechismLink("eucharist", "Open the Catechism on the Eucharist")}
+      <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/prayers-and-devotions/eucharistic-devotion" target="_blank" rel="noreferrer">Read the USCCB guide to Eucharistic devotion</a>
+    `,
+  });
+}
+
+function renderAdorationWalk() {
+  return renderCompanionWalk({
+    title: "Walk through Adoration",
+    steps: ADORATION_STEPS,
+    stepKey: "adorationStep",
+    whyKey: "adorationWhy",
+    whyAction: "toggle-adoration-why",
+    nextAction: "adoration-next",
+    prevAction: "adoration-prev",
+    extra: (step) => step.title === "Listen, and read if you wish" ? `<button class="secondary" data-go="scripture">Learn a first path through Scripture</button>` : "",
+  });
+}
+
+function renderStations() {
+  return renderCompanionIntro({
+    title: "Stations of the Cross",
+    kicker: "The Way of the Cross",
+    heading: "You can walk with Jesus to the Cross.",
+    lede: "The Stations of the Cross follow Jesus from his condemnation to his burial. Most churches have fourteen stations. You may pray them with a parish, or quietly on your own.",
+    questions: STATIONS_QUESTIONS,
+    questionKey: "stationsQuestion",
+    dataKey: "stations-question",
+    note: "Many parishes pray the Stations on Fridays in Lent, and on Good Friday.",
+    actions: `
+      <button class="primary" data-go="stations-walk">Walk through the Stations</button>
+      <button class="secondary" data-go="friday">Walk through Good Friday</button>
+      <a class="secondary link-button" href="https://www.usccb.org/prayer-worship/prayers-devotions/stations" target="_blank" rel="noreferrer">Read the USCCB guide to the Stations</a>
+      <a class="secondary link-button" href="https://www.usccb.org/prayers/scriptural-stations-cross" target="_blank" rel="noreferrer">See the USCCB scriptural Stations</a>
+    `,
+  });
+}
+
+function renderStationsWalk() {
+  return renderCompanionWalk({
+    title: "Walk the Stations of the Cross",
+    steps: STATIONS_STEPS,
+    stepKey: "stationsStep",
+    whyKey: "stationsWhy",
+    whyAction: "toggle-stations-why",
+    nextAction: "stations-next",
+    prevAction: "stations-prev",
+  });
+}
+
+function renderMarriage() {
+  return renderCompanionIntro({
+    title: "Marriage",
+    kicker: "A covenant of the whole of life",
+    heading: "You can prepare with the Church.",
+    lede: "Christian marriage is a lifelong covenant between a man and a woman. Between baptized persons, Christ has raised this covenant to a sacrament. These pages are a beginner guide. The parish remains the path for preparation.",
+    questions: MARRIAGE_QUESTIONS,
+    questionKey: "marriageQuestion",
+    dataKey: "marriage-question",
+    note: "Speak with the parish early. Preparation takes time, and hard questions belong with a priest or deacon.",
+    actions: `
+      <button class="primary" data-go="marriage-walk">Walk through Marriage</button>
+      ${catechismLink("marriage", "Open the Catechism on Marriage")}
+      <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/matrimony" target="_blank" rel="noreferrer">Read the USCCB guide to Matrimony</a>
+    `,
+  });
+}
+
+function renderMarriageWalk() {
+  return renderCompanionWalk({
+    title: "Walk through Marriage",
+    steps: MARRIAGE_STEPS,
+    stepKey: "marriageStep",
+    whyKey: "marriageWhy",
+    whyAction: "toggle-marriage-why",
+    nextAction: "marriage-next",
+    prevAction: "marriage-prev",
+  });
+}
+
+function renderScripture() {
+  return renderCompanionIntro({
+    title: "Reading Scripture",
+    kicker: "God speaks, and the Church listens",
+    heading: "You can begin with the Gospel.",
+    lede: "Catholics read Scripture as God's word, in the Church. A first path is simple: begin with the Gospel, read slowly, pray, and return to the readings at Mass.",
+    questions: SCRIPTURE_QUESTIONS,
+    questionKey: "scriptureQuestion",
+    dataKey: "scripture-question",
+    note: "If a passage is hard, keep the question and bring it to a catechist or priest.",
+    actions: `
+      <button class="primary" data-go="scripture-walk">Walk through a first reading</button>
+      ${catechismLink("scripture", "Open the Catechism on Scripture")}
+      <button class="secondary" data-go="mass">Follow the readings at Mass</button>
+      <a class="secondary link-button" href="https://bible.usccb.org/daily-bible-reading" target="_blank" rel="noreferrer">Read today's readings on the USCCB site</a>
+    `,
+  });
+}
+
+function renderScriptureWalk() {
+  return renderCompanionWalk({
+    title: "A first path through Scripture",
+    steps: SCRIPTURE_STEPS,
+    stepKey: "scriptureStep",
+    whyKey: "scriptureWhy",
+    whyAction: "toggle-scripture-why",
+    nextAction: "scripture-next",
+    prevAction: "scripture-prev",
+    extra: (step) => step.title === "Return to the readings at Mass" ? `<button class="secondary" data-go="mass">Follow along at Mass</button>` : "",
+  });
+}
+
 function renderRhythm() {
   const open = RHYTHM.find((item) => item.id === state.rhythmOpen);
   return `
@@ -2925,6 +3772,7 @@ function renderPrayer() {
       <div class="actions">
         ${prayer.id === "contrition" ? `<button class="secondary" data-go="confession">Walk through Confession</button>` : ""}
         ${prayer.id === "anima-christi" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
+        ${prayer.id === "anima-christi" ? `<button class="secondary" data-go="adoration">Walk through Adoration</button>` : ""}
         ${prayer.id === "rosary" ? `<button class="secondary" data-go="rosary">Walk through the Rosary</button>` : ""}
         ${catechismLink(prayer.ccc, "Take me deeper in the Catechism")}
         <a class="secondary link-button" href="${prayer.official}" target="_blank" rel="noreferrer">${prayer.official.includes("catholic.com") ? "Read this prayer on Catholic Answers" : "Read this prayer on the official site"}</a>
@@ -2967,9 +3815,10 @@ function renderOcia() {
           <button class="secondary" data-go="begin-ocia">Learn how to begin with a parish</button>
         </div>
       ` : ""}
-      ${period.id === "catechumenate" ? `
+      ${period.id === "catechumenate" || period.id === "mystagogy" ? `
         <div class="actions">
-          <button class="secondary" data-go="fathers">Read how the early Christians recognized the Church</button>
+          ${period.id === "catechumenate" ? `<button class="secondary" data-go="fathers">Read how the early Christians recognized the Church</button>` : ""}
+          <button class="secondary" data-go="scripture">Learn a first path through Scripture</button>
         </div>
       ` : ""}
       ${period.id === "initiation" || period.id === "mystagogy" ? `
@@ -2983,6 +3832,8 @@ function renderOcia() {
           <button class="secondary" data-go="baptism">Walk through Baptism</button>
           <button class="secondary" data-go="confirmation">Walk through Confirmation</button>
           <button class="secondary" data-go="communion">Walk through Holy Communion</button>
+          ${period.id === "purification" ? `<button class="secondary" data-go="stations">Walk the Stations of the Cross</button>` : ""}
+          ${period.id === "purification" || period.id === "initiation" ? `<button class="secondary" data-go="triduum">Walk through the Triduum</button>` : ""}
         </div>
       ` : ""}
       <p class="kicker" style="margin-top:18px">Catechism for this period</p>
@@ -3079,6 +3930,11 @@ function renderCatechismTopic() {
         ${topic.id === "initiation-journey" ? `<button class="secondary" data-go="begin-ocia">Learn how to begin OCIA</button>` : ""}
         ${topic.id === "anointing" ? `<button class="secondary" data-go="anointing">Walk through Anointing of the Sick</button>` : ""}
         ${topic.id === "mary" ? `<button class="secondary" data-go="rosary">Walk through the Rosary</button>` : ""}
+        ${topic.id === "scripture" ? `<button class="secondary" data-go="scripture">Learn a first path through Scripture</button>` : ""}
+        ${topic.id === "eucharist" ? `<button class="secondary" data-go="adoration">Walk through Adoration</button>` : ""}
+        ${topic.id === "liturgy" ? `<button class="secondary" data-go="triduum">Walk through the Triduum</button>` : ""}
+        ${topic.id === "jesus" ? `<button class="secondary" data-go="stations">Walk the Stations of the Cross</button>` : ""}
+        ${topic.id === "marriage" ? `<button class="secondary" data-go="marriage">Walk through Marriage</button>` : ""}
         <a class="primary link-button" href="${topic.official}" target="_blank" rel="noreferrer">Read the official paragraphs</a>
         <button class="secondary" data-go="ocia">See this in the OCIA path</button>
         <button class="secondary" data-go="catechism">Back to the Catechism list</button>
@@ -3183,6 +4039,7 @@ function renderChurch() {
         ${catechismLink(spot.ccc)}
         ${spot.id === "font" ? `<button class="secondary" data-go="baptism">Walk through Baptism</button>` : ""}
         ${spot.id === "font" ? `<button class="secondary" data-go="vigil">Walk through the Easter Vigil</button>` : ""}
+        ${spot.id === "tabernacle" ? `<button class="secondary" data-go="adoration">Walk through Adoration</button>` : ""}
         <button class="primary" data-go="first-mass">Prepare for Mass</button>
       </div>
     </section>
@@ -3260,6 +4117,19 @@ function render() {
     "anointing-walk": renderAnointingWalk,
     rosary: renderRosary,
     "rosary-walk": renderRosaryWalk,
+    triduum: renderTriduum,
+    thursday: renderThursday,
+    "thursday-walk": renderThursdayWalk,
+    friday: renderFriday,
+    "friday-walk": renderFridayWalk,
+    adoration: renderAdoration,
+    "adoration-walk": renderAdorationWalk,
+    stations: renderStations,
+    "stations-walk": renderStationsWalk,
+    marriage: renderMarriage,
+    "marriage-walk": renderMarriageWalk,
+    scripture: renderScripture,
+    "scripture-walk": renderScriptureWalk,
     rhythm: renderRhythm,
     prayers: renderPrayers,
     prayer: renderPrayer,
@@ -3393,6 +4263,36 @@ document.getElementById("app").addEventListener("click", (event) => {
   }
   if (target.dataset.rosaryQuestion) {
     state.rosaryQuestion = Number(target.dataset.rosaryQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.thursdayQuestion) {
+    state.thursdayQuestion = Number(target.dataset.thursdayQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.fridayQuestion) {
+    state.fridayQuestion = Number(target.dataset.fridayQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.adorationQuestion) {
+    state.adorationQuestion = Number(target.dataset.adorationQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.stationsQuestion) {
+    state.stationsQuestion = Number(target.dataset.stationsQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.marriageQuestion) {
+    state.marriageQuestion = Number(target.dataset.marriageQuestion);
+    saveState();
+    return render();
+  }
+  if (target.dataset.scriptureQuestion) {
+    state.scriptureQuestion = Number(target.dataset.scriptureQuestion);
     saveState();
     return render();
   }
@@ -3618,6 +4518,138 @@ document.getElementById("app").addEventListener("click", (event) => {
   if (target.dataset.action === "rosary-prev") {
     state.rosaryStep = Math.max(0, state.rosaryStep - 1);
     state.rosaryWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-thursday-why") {
+    state.thursdayWhy = !state.thursdayWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "thursday-next") {
+    if (state.thursdayStep >= THURSDAY_STEPS.length - 1) {
+      state.thursdayStep = 0;
+      state.thursdayWhy = false;
+      return go("home");
+    }
+    state.thursdayStep += 1;
+    state.thursdayWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "thursday-prev") {
+    state.thursdayStep = Math.max(0, state.thursdayStep - 1);
+    state.thursdayWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-friday-why") {
+    state.fridayWhy = !state.fridayWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "friday-next") {
+    if (state.fridayStep >= FRIDAY_STEPS.length - 1) {
+      state.fridayStep = 0;
+      state.fridayWhy = false;
+      return go("home");
+    }
+    state.fridayStep += 1;
+    state.fridayWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "friday-prev") {
+    state.fridayStep = Math.max(0, state.fridayStep - 1);
+    state.fridayWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-adoration-why") {
+    state.adorationWhy = !state.adorationWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "adoration-next") {
+    if (state.adorationStep >= ADORATION_STEPS.length - 1) {
+      state.adorationStep = 0;
+      state.adorationWhy = false;
+      return go("home");
+    }
+    state.adorationStep += 1;
+    state.adorationWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "adoration-prev") {
+    state.adorationStep = Math.max(0, state.adorationStep - 1);
+    state.adorationWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-stations-why") {
+    state.stationsWhy = !state.stationsWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "stations-next") {
+    if (state.stationsStep >= STATIONS_STEPS.length - 1) {
+      state.stationsStep = 0;
+      state.stationsWhy = false;
+      return go("home");
+    }
+    state.stationsStep += 1;
+    state.stationsWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "stations-prev") {
+    state.stationsStep = Math.max(0, state.stationsStep - 1);
+    state.stationsWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-marriage-why") {
+    state.marriageWhy = !state.marriageWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "marriage-next") {
+    if (state.marriageStep >= MARRIAGE_STEPS.length - 1) {
+      state.marriageStep = 0;
+      state.marriageWhy = false;
+      return go("home");
+    }
+    state.marriageStep += 1;
+    state.marriageWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "marriage-prev") {
+    state.marriageStep = Math.max(0, state.marriageStep - 1);
+    state.marriageWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "toggle-scripture-why") {
+    state.scriptureWhy = !state.scriptureWhy;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "scripture-next") {
+    if (state.scriptureStep >= SCRIPTURE_STEPS.length - 1) {
+      state.scriptureStep = 0;
+      state.scriptureWhy = false;
+      return go("home");
+    }
+    state.scriptureStep += 1;
+    state.scriptureWhy = false;
+    saveState();
+    return render();
+  }
+  if (target.dataset.action === "scripture-prev") {
+    state.scriptureStep = Math.max(0, state.scriptureStep - 1);
+    state.scriptureWhy = false;
     saveState();
     return render();
   }

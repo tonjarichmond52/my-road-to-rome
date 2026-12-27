@@ -21,11 +21,16 @@ Open `index.html` in a browser.
 9. Learn how to begin OCIA with a parish
 10. Walk through Anointing of the Sick
 11. Walk through the Rosary
-12. Explore a modest local parish
-13. Learn the common prayers and Church words
-14. Open the Catechism companion and search a topic
-15. Line up the Catechism with your OCIA period, and read a first path through the early Church Fathers
-16. Save a private journal note on this device
+12. Walk through Holy Thursday, Good Friday, and the Easter Triduum
+13. Visit the Blessed Sacrament in Eucharistic Adoration
+14. Walk the Stations of the Cross
+15. Learn about the sacrament of Marriage
+16. Learn a first path for reading Scripture
+17. Explore a modest local parish
+18. Learn the common prayers and Church words
+19. Open the Catechism companion and search a topic
+20. Line up the Catechism with your OCIA period, and read a first path through the early Church Fathers
+21. Save a private journal note on this device
 
 After you choose where you are on the journey, a short path offers next steps that fit that person: curiosity, considering the faith, OCIA, the sacraments, returning, deepening, or still finding the way. Home keeps those next steps nearby, and all the other helps stay available.
 
@@ -37,7 +42,7 @@ The Confession pages are a beginner walkthrough of the sacrament of Penance: pre
 
 The Holy Communion pages are a beginner walkthrough of receiving the Eucharist: preparation, the one-hour fast, approaching the altar, receiving the Host, the chalice if offered, thanksgiving, and living what you have received. Official teaching is linked from the USCCB and the Catechism.
 
-The Baptism pages walk through preparation, the sponsor, the font, the profession of faith, water and the words of Baptism, the white garment and candle, and what it means if you were already baptized. The Confirmation pages walk through preparation, Confession when needed, the renewal of baptismal promises, the laying on of hands, the anointing with chrism, and living as a witness. The Easter Vigil pages walk through the holy night itself: the new fire, the Easter candle, the readings, the font, Confirmation, and first Holy Communion. The reception pages walk baptized candidates through keeping their Baptism, Confession, the profession of faith, Confirmation, and Holy Communion. The beginning-OCIA pages show how to find a parish, ask for a first conversation, and bring honest questions. The Anointing pages walk through calling a priest, the laying on of hands, the anointing, and Viaticum when death is near. The Rosary pages show the opening prayers, the decades, the mysteries, and the closing prayers. Official teaching is linked from the USCCB and the Catechism.
+The Baptism pages walk through preparation, the sponsor, the font, the profession of faith, water and the words of Baptism, the white garment and candle, and what it means if you were already baptized. The Confirmation pages walk through preparation, Confession when needed, the renewal of baptismal promises, the laying on of hands, the anointing with chrism, and living as a witness. The Easter Vigil pages walk through the holy night itself: the new fire, the Easter candle, the readings, the font, Confirmation, and first Holy Communion. The reception pages walk baptized candidates through keeping their Baptism, Confession, the profession of faith, Confirmation, and Holy Communion. The beginning-OCIA pages show how to find a parish, ask for a first conversation, and bring honest questions. The Anointing pages walk through calling a priest, the laying on of hands, the anointing, and Viaticum when death is near. The Rosary pages show the opening prayers, the decades, the mysteries, and the closing prayers. The Triduum pages walk through Holy Thursday and Good Friday, then lead to the Easter Vigil. The Adoration pages show a quiet visit before the Blessed Sacrament. The Stations pages follow Jesus from his condemnation to his burial. The Marriage pages cover the covenant, parish preparation, free consent, and the lifelong yes. The Scripture pages offer a first path: begin with the Gospel, read slowly, pray, and return to the readings at Mass. Official teaching is linked from the USCCB and the Catechism.
 
 The common-prayer pages follow the full [Catholic Answers common prayers tract](https://www.catholic.com/tract/common-catholic-prayers): fundamental prayers, prayers to Our Lady, daily prayers, Anima Christi, Come Holy Spirit, and prayers to St. Joseph and St. Michael. The Nicene Creed and Confiteor are also included for Mass, along with the Divine Mercy Chaplet. Official published texts are also linked from the USCCB.
 
