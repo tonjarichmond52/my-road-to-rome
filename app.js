@@ -2994,7 +2994,7 @@ function renderExplore() {
         <div class="hero-copy">
           <p class="kicker">Browse the helps</p>
           <h1>Explore</h1>
-          <p class="lede">Every walkthrough, prayer, and parish help is still here. Open a group, then choose what you need today.</p>
+          <p class="lede">Take your time. Open a group, and choose the help that feels right for today.</p>
         </div>
       </div>
       <div class="explore-body">
