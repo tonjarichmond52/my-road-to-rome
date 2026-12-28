@@ -1,4 +1,4 @@
-const CACHE = "my-road-to-rome-v7";
+const CACHE = "my-road-to-rome-v9";
 const FILES = [
   "./",
   "./index.html",
@@ -10,6 +10,27 @@ const FILES = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-512-maskable.png",
+  "./art/hero-home.jpg",
+  "./art/welcome-glass.jpg",
+  "./art/tile-adoration.jpg",
+  "./art/tile-anointing.jpg",
+  "./art/tile-baptism.jpg",
+  "./art/tile-catechism.jpg",
+  "./art/tile-confession.jpg",
+  "./art/tile-cross.jpg",
+  "./art/tile-journal.jpg",
+  "./art/tile-marriage.jpg",
+  "./art/tile-mass.jpg",
+  "./art/tile-ocia.jpg",
+  "./art/tile-parish.jpg",
+  "./art/tile-pew.jpg",
+  "./art/tile-prayer.jpg",
+  "./art/tile-rhythm.jpg",
+  "./art/tile-rosary.jpg",
+  "./art/tile-scripture.jpg",
+  "./art/tile-spirit.jpg",
+  "./art/tile-vigil.jpg",
+  "./art/tile-words.jpg",
 ];
 
 self.addEventListener("install", (event) => {
@@ -37,7 +58,14 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("./index.html")))
   );
 });
-

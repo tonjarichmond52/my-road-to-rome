@@ -2442,6 +2442,7 @@ const defaultState = () => ({
   churchSpot: "tabernacle",
   firstMassOpen: 0,
   journal: "",
+  exploreGroup: "mass",
   history: [],
 });
 
@@ -2611,32 +2612,34 @@ function stainedGlass() {
 function churchArt() {
   return `
     <svg viewBox="0 0 360 280" aria-hidden="true">
-      <rect width="360" height="280" fill="#d7c29a"/>
-      <rect x="28" y="16" width="304" height="248" rx="10" fill="#f3e8d2"/>
-      <rect x="28" y="16" width="304" height="92" fill="#d4b888"/>
-      <path d="M48 78 V42 a22 22 0 0 1 44 0 v36 Z" fill="#6a3f78"/>
-      <path d="M268 78 V42 a22 22 0 0 1 44 0 v36 Z" fill="#6a3f78"/>
-      <rect x="162" y="28" width="36" height="52" fill="#f7f1e4"/>
-      <rect x="170" y="36" width="20" height="36" fill="#efe3c8"/>
-      <rect x="174" y="22" width="12" height="28" fill="#f7f1e4"/>
-      <rect x="168" y="30" width="24" height="8" fill="#f7f1e4"/>
-      <rect x="86" y="92" width="34" height="26" rx="3" fill="#c4a15a"/>
-      <rect x="92" y="86" width="22" height="8" fill="#b8924a"/>
-      <rect x="138" y="86" width="84" height="28" rx="3" fill="#c9a45a"/>
-      <rect x="148" y="78" width="64" height="12" rx="2" fill="#f6edd8"/>
-      <rect x="248" y="78" width="30" height="38" rx="3" fill="#f8f1e0"/>
-      <rect x="256" y="70" width="14" height="10" fill="#efe3c8"/>
-      <circle cx="263" cy="66" r="5" fill="#b33a3a"/>
-      <rect x="70" y="140" width="220" height="14" rx="4" fill="#d2bc92"/>
-      <rect x="70" y="164" width="220" height="14" rx="4" fill="#d2bc92"/>
-      <rect x="70" y="188" width="220" height="14" rx="4" fill="#d2bc92"/>
-      <rect x="70" y="212" width="220" height="14" rx="4" fill="#d2bc92"/>
-      <ellipse cx="64" cy="214" rx="16" ry="18" fill="#cbb58a"/>
-      <ellipse cx="64" cy="210" rx="10" ry="8" fill="#9eb4c4"/>
+      <rect width="360" height="280" fill="#1a0d24"/>
+      <rect x="28" y="16" width="304" height="248" rx="10" fill="#2a1836"/>
+      <rect x="28" y="16" width="304" height="92" fill="#3a2148"/>
+      <path d="M48 78 V42 a22 22 0 0 1 44 0 v36 Z" fill="#3d6ea8"/>
+      <path d="M52 74 V46 a18 18 0 0 1 36 0 v28 Z" fill="#e4c36a"/>
+      <path d="M268 78 V42 a22 22 0 0 1 44 0 v36 Z" fill="#8a3d62"/>
+      <path d="M272 74 V46 a18 18 0 0 1 36 0 v28 Z" fill="#d9784a"/>
+      <rect x="162" y="28" width="36" height="52" fill="#f3e6c8"/>
+      <rect x="170" y="36" width="20" height="36" fill="#c9a24a"/>
+      <rect x="174" y="22" width="12" height="28" fill="#f7f0e4"/>
+      <rect x="168" y="30" width="24" height="8" fill="#f7f0e4"/>
+      <rect x="86" y="92" width="34" height="26" rx="3" fill="#c9a24a"/>
+      <rect x="92" y="86" width="22" height="8" fill="#e4c36a"/>
+      <rect x="138" y="86" width="84" height="28" rx="3" fill="#c9a24a"/>
+      <rect x="148" y="78" width="64" height="12" rx="2" fill="#f3e6c8"/>
+      <rect x="248" y="78" width="30" height="38" rx="3" fill="#f3e6c8"/>
+      <rect x="256" y="70" width="14" height="10" fill="#e4c36a"/>
+      <circle cx="263" cy="66" r="5" fill="#d24b4b"/>
+      <rect x="70" y="140" width="220" height="14" rx="4" fill="#4a3158"/>
+      <rect x="70" y="164" width="220" height="14" rx="4" fill="#4a3158"/>
+      <rect x="70" y="188" width="220" height="14" rx="4" fill="#4a3158"/>
+      <rect x="70" y="212" width="220" height="14" rx="4" fill="#4a3158"/>
+      <ellipse cx="64" cy="214" rx="16" ry="18" fill="#5a3d68"/>
+      <ellipse cx="64" cy="210" rx="10" ry="8" fill="#7eb0c8"/>
       <rect x="292" y="148" width="28" height="52" rx="3" fill="#8a6240"/>
       <rect x="298" y="156" width="16" height="22" fill="#6f4d32"/>
-      <ellipse cx="136" cy="242" rx="12" ry="10" fill="#cbb58a"/>
-      <ellipse cx="136" cy="240" rx="7" ry="5" fill="#9eb4c4"/>
+      <ellipse cx="136" cy="242" rx="12" ry="10" fill="#5a3d68"/>
+      <ellipse cx="136" cy="240" rx="7" ry="5" fill="#7eb0c8"/>
       <rect x="154" y="236" width="52" height="28" fill="#8a6240"/>
       <rect x="174" y="244" width="12" height="20" fill="#6f4d32"/>
     </svg>
@@ -2697,11 +2700,145 @@ function topbar(title) {
   `;
 }
 
+const HELP_GROUPS = [
+  {
+    id: "mass",
+    title: "Mass and the parish",
+    art: "art/tile-parish.jpg",
+    items: [
+      { go: "first-mass", badge: "Walk Me Through Mass", title: "Prepare for your first Mass", detail: "What to wear, where to sit, and what happens when you arrive.", art: "art/tile-parish.jpg" },
+      { go: "mass", badge: "Follow along", title: "Pray the shape of the Mass", detail: "Stand, sit, kneel as able, and learn the little gestures.", art: "art/tile-mass.jpg" },
+      { go: "pew", badge: "In the pew", title: "Open a Sunday pew card", detail: "Where we are, what to do, and the people's part, in a short list.", art: "art/tile-pew.jpg" },
+      { go: "church", badge: "My Local Parish", title: "Explore a modest church", detail: "Tap holy water, the font, nave, confessional, ambo, altar, and tabernacle.", art: "art/tile-parish.jpg" },
+      { go: "parish-card", badge: "My parish card", title: "Keep parish times and OCIA dates", detail: "A private card for this device: parish, Mass time, sponsor, and the next rite.", art: "art/tile-pew.jpg" },
+    ],
+  },
+  {
+    id: "sacraments",
+    title: "The sacraments",
+    art: "art/tile-baptism.jpg",
+    items: [
+      { go: "confession", badge: "Confession", title: "Walk through Reconciliation", detail: "Prepare gently, know what happens, and receive God's mercy.", art: "art/tile-confession.jpg" },
+      { go: "communion", badge: "Holy Communion", title: "Walk through receiving Communion", detail: "Prepare gently, know what to do, and receive Christ with reverence.", art: "art/tile-mass.jpg" },
+      { go: "baptism", badge: "Baptism", title: "Walk through Baptism", detail: "Prepare gently, come to the font, and begin life as a child of God.", art: "art/tile-baptism.jpg" },
+      { go: "confirmation", badge: "Confirmation", title: "Walk through Confirmation", detail: "Prepare gently, receive the seal of the Spirit, and live as a witness.", art: "art/tile-spirit.jpg" },
+      { go: "vigil", badge: "Easter Vigil", title: "Walk through the holy night", detail: "See the fire, the readings, the font, and the first Easter Communion.", art: "art/tile-vigil.jpg" },
+      { go: "reception", badge: "Full communion", title: "Walk through reception", detail: "For those already baptized, who keep that Baptism and profess the faith.", art: "art/tile-ocia.jpg" },
+      { go: "anointing", badge: "Anointing of the Sick", title: "Walk through the sacrament of healing", detail: "Call a priest, pray with the Church, and receive strength and peace.", art: "art/tile-anointing.jpg" },
+      { go: "marriage", badge: "Marriage", title: "Learn about the sacrament of Marriage", detail: "A covenant, parish preparation, and the lifelong yes.", art: "art/tile-marriage.jpg" },
+    ],
+  },
+  {
+    id: "prayer",
+    title: "Prayer",
+    art: "art/tile-prayer.jpg",
+    items: [
+      { go: "prayers", badge: "Common prayers", title: "Learn the prayers of the Church", detail: "Fundamental prayers, Our Lady, daily prayers, the Divine Mercy Chaplet, and more.", art: "art/tile-prayer.jpg" },
+      { go: "rhythm", badge: "The Rhythm of Faith", title: "Learn a simple daily prayer", detail: "Begin with the Sign of the Cross and a gentle evening examen.", art: "art/tile-rhythm.jpg" },
+      { go: "rosary", badge: "The Rosary", title: "Walk through the Rosary", detail: "Decades, mysteries, and a simple way to pray with Mary.", art: "art/tile-rosary.jpg" },
+      { go: "adoration", badge: "Adoration", title: "Visit the Blessed Sacrament", detail: "A quiet prayer before Christ present in the Eucharist.", art: "art/tile-adoration.jpg" },
+    ],
+  },
+  {
+    id: "lent",
+    title: "Lent and Holy Week",
+    art: "art/tile-cross.jpg",
+    items: [
+      { go: "stations", badge: "Lent", title: "Walk the Stations of the Cross", detail: "Fourteen stations that follow Jesus to the Cross and the tomb.", art: "art/tile-cross.jpg" },
+      { go: "triduum", badge: "Holy Week", title: "Walk through the Triduum", detail: "Holy Thursday, Good Friday, and the way to the Easter Vigil.", art: "art/tile-vigil.jpg" },
+    ],
+  },
+  {
+    id: "learn",
+    title: "Learn and begin",
+    art: "art/tile-catechism.jpg",
+    items: [
+      { go: "begin-ocia", badge: "Beginning OCIA", title: "Learn how to begin with a parish", detail: "Finding a church, the first conversation, and the questions you can bring.", art: "art/tile-ocia.jpg" },
+      { go: "ocia", badge: "OCIA and the Catechism", title: "Line up the CCC with your OCIA period", detail: "Inquiry, catechumenate, Lent, the sacraments, and mystagogy, with the matching Catechism readings.", art: "art/tile-ocia.jpg" },
+      { go: "catechism", badge: "The Catechism", title: "Learn what the Church teaches", detail: "The four pillars, beginner explanations, and the official paragraph numbers.", art: "art/tile-catechism.jpg" },
+      { go: "scripture", badge: "Scripture", title: "Learn a first path through the Bible", detail: "Begin with the Gospel, read slowly, and hear the word at Mass.", art: "art/tile-scripture.jpg" },
+      { go: "language", badge: "The language of the Church", title: "Look up unfamiliar words", detail: "Narthex, ambo, tabernacle, OCIA, and other words you will hear.", art: "art/tile-words.jpg" },
+      { go: "journal", badge: "My Journal", title: "Keep a private note", detail: "Write what struck you. This stays on this device.", art: "art/tile-journal.jpg" },
+    ],
+  },
+];
+
+function helpByGo(goId) {
+  for (const group of HELP_GROUPS) {
+    const item = group.items.find((entry) => entry.go === goId);
+    if (item) return item;
+  }
+  return null;
+}
+
+function swipeCard(item) {
+  return `
+    <button class="swipe-card" data-go="${item.go}">
+      <img src="${item.art}" alt="" />
+      <strong>${item.title}</strong>
+      <span>${item.badge}</span>
+    </button>
+  `;
+}
+
+function tileCard(item) {
+  return `
+    <button class="tile-card" data-go="${item.go}">
+      <img src="${item.art}" alt="" />
+      <strong>${item.title}</strong>
+      <span>${item.detail}</span>
+    </button>
+  `;
+}
+
+function tabIcon(name) {
+  if (name === "home") {
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2 3.5 10.4V21h6.2v-6.1h4.6V21h6.2V10.4L12 3.2z"/></svg>`;
+  }
+  if (name === "explore") {
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>`;
+  }
+  if (name === "prayers") {
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v7h7v2h-7v9h-2v-9H4v-2h7V3z"/></svg>`;
+  }
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12.2a4.1 4.1 0 1 0-4.1-4.1A4.1 4.1 0 0 0 12 12.2zm0 1.8c-3.5 0-7.4 1.8-7.4 4.2V20h14.8v-1.8c0-2.4-3.9-4.2-7.4-4.2z"/></svg>`;
+}
+
+function activeTab() {
+  const screen = state.screen;
+  if (screen === "home" || screen === "path") return "home";
+  if (screen === "prayers" || screen === "prayer" || screen === "practice") return "prayers";
+  if (["me", "settings", "journal", "parish-card"].includes(screen)) return "me";
+  if (screen === "welcome" || screen === "journey") return "";
+  return "explore";
+}
+
+function tabBar() {
+  if (state.screen === "welcome" || state.screen === "journey") return "";
+  const current = activeTab();
+  const tabs = [
+    { id: "home", label: "Home" },
+    { id: "explore", label: "Explore" },
+    { id: "prayers", label: "Prayers" },
+    { id: "me", label: "Me" },
+  ];
+  return `
+    <nav class="tabbar" aria-label="Main areas">
+      ${tabs.map((tab) => `
+        <button class="${current === tab.id ? "active" : ""}" data-tab="${tab.id}" aria-current="${current === tab.id ? "page" : "false"}">
+          ${tabIcon(tab.id)}
+          <span>${tab.label}</span>
+        </button>
+      `).join("")}
+    </nav>
+  `;
+}
+
 function renderWelcome() {
   return `
     <section class="screen welcome">
       <div>
-        ${stainedGlass()}
+        <img class="welcome-art" src="art/welcome-glass.jpg" alt="Stained glass church door with warm gold light on a path" />
         <p class="kicker">A companion for the first steps</p>
         <h1>My Road to Rome</h1>
         <p class="tagline">A Light Unto My Path</p>
@@ -2762,7 +2899,7 @@ function renderPath() {
       </div>
       <div class="actions">
         <button class="primary" data-path-step="0">Start with the first step</button>
-        <button class="secondary" data-go="home">See all the helps</button>
+        <button class="secondary" data-go="explore">See all the helps</button>
         <button class="secondary" data-go="journey">Choose a different place on the journey</button>
       </div>
     </section>
@@ -2774,190 +2911,142 @@ function renderHome() {
   const ociaNote = path
     ? path.note
     : "Start with the need that feels most urgent today. Nothing here has to be finished at once.";
+  const firstMass = helpByGo("first-mass");
+  const prayers = helpByGo("prayers");
+  const pew = helpByGo("pew");
 
   return `
-    <section class="screen">
-      <p class="kicker">My Road to Rome</p>
-      <h2>Come as you are.</h2>
-      <p class="lede">${journeyLabel()}</p>
-      <p class="soft">${ociaNote}</p>
-      ${path ? `
-        <div class="why" style="margin-top:16px">
-          <strong>Your next steps</strong>
-          <p class="soft">${path.welcome}</p>
+    <section class="screen home-screen">
+      <div class="home-hero">
+        <img src="art/hero-home.jpg" alt="Stained glass road leading to a small parish church under a night sky" />
+        <div class="hero-copy">
+          <p class="kicker">My Road to Rome</p>
+          <h1>Come as you are.</h1>
+          <p class="lede">${journeyLabel()}</p>
         </div>
-        <div class="stack" style="margin-top:12px">
-          ${path.steps.slice(0, 3).map((step, index) => `
-            <button class="choice path-step" data-path-step="${index}">
-              <span class="path-num">${index + 1}</span>
-              <strong>${step.title}</strong>
-              <span>${step.body}</span>
+      </div>
+      <div class="home-body">
+        <p class="soft">${ociaNote}</p>
+        <div class="shortcut-row">
+          <button class="shortcut" data-go="first-mass">
+            <img src="${firstMass.art}" alt="" />
+            <span>First Mass</span>
+          </button>
+          <button class="shortcut" data-go="prayers">
+            <img src="${prayers.art}" alt="" />
+            <span>Prayers</span>
+          </button>
+          <button class="shortcut" data-go="pew">
+            <img src="${pew.art}" alt="" />
+            <span>Pew card</span>
+          </button>
+        </div>
+        <div class="verse-card">
+          <p>A Light Unto My Path</p>
+          <span>Psalm 119:105</span>
+        </div>
+        ${path ? `
+          <div class="why" style="margin-top:16px">
+            <strong>Your next steps</strong>
+            <p class="soft">${path.welcome}</p>
+          </div>
+          <div class="stack" style="margin-top:12px">
+            ${path.steps.slice(0, 3).map((step, index) => `
+              <button class="choice path-step" data-path-step="${index}">
+                <span class="path-num">${index + 1}</span>
+                <strong>${step.title}</strong>
+                <span>${step.body}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="actions" style="margin-top:12px">
+            <button class="primary" data-go="path">See my full path</button>
+          </div>
+        ` : `
+          <div class="note">
+            When you are ready, choose where you are on the journey. Each place has a gentle path.
+          </div>
+          <div class="actions" style="margin-top:12px">
+            <button class="primary" data-go="journey">Choose where I am</button>
+          </div>
+        `}
+        ${HELP_GROUPS.map((group) => `
+          <div class="swipe-section">
+            <div class="swipe-head">
+              <h3>${group.title}</h3>
+              <button data-explore-group="${group.id}">See all</button>
+            </div>
+            <div class="swipe-row">
+              ${group.items.map(swipeCard).join("")}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+  `;
+}
+
+function renderExplore() {
+  return `
+    <section class="screen explore-screen">
+      <div class="home-hero">
+        <img src="art/hero-home.jpg" alt="" />
+        <div class="hero-copy">
+          <p class="kicker">Browse the helps</p>
+          <h1>Explore</h1>
+          <p class="lede">Take your time. Open a group, and choose the help that feels right for today.</p>
+        </div>
+      </div>
+      <div class="explore-body">
+        <div class="explore-grid">
+          ${HELP_GROUPS.map((group) => `
+            <button class="group-tile" data-explore-group="${group.id}">
+              <img src="${group.art}" alt="" />
+              <strong>${group.title}</strong>
             </button>
           `).join("")}
         </div>
-        <div class="actions" style="margin-top:12px">
-          <button class="primary" data-go="path">See my full path</button>
-        </div>
-      ` : `
-        <div class="note">
-          When you are ready, choose where you are on the journey. Each place has a gentle path.
-        </div>
-        <div class="actions" style="margin-top:12px">
-          <button class="primary" data-go="journey">Choose where I am</button>
-        </div>
-      `}
-      <div class="home-section">
-        <p class="kicker">Mass and the parish</p>
-        <div class="home-grid">
-          <button class="home-tile" data-go="first-mass">
-            <span class="badge">Walk Me Through Mass</span>
-            <strong>Prepare for your first Mass</strong>
-            <span>What to wear, where to sit, and what happens when you arrive.</span>
-          </button>
-          <button class="home-tile" data-go="mass">
-            <span class="badge">Follow along</span>
-            <strong>Pray the shape of the Mass</strong>
-            <span>Stand, sit, kneel as able, and learn the little gestures.</span>
-          </button>
-          <button class="home-tile" data-go="pew">
-            <span class="badge">In the pew</span>
-            <strong>Open a Sunday pew card</strong>
-            <span>Where we are, what to do, and the people's part, in a short list.</span>
-          </button>
-          <button class="home-tile" data-go="church">
-            <span class="badge">My Local Parish</span>
-            <strong>Explore a modest church</strong>
-            <span>Tap holy water, the font, nave, confessional, ambo, altar, and tabernacle.</span>
-          </button>
-          <button class="home-tile" data-go="parish-card">
-            <span class="badge">My parish card</span>
-            <strong>Keep parish times and OCIA dates</strong>
-            <span>A private card for this device: parish, Mass time, sponsor, and the next rite.</span>
-          </button>
+      </div>
+    </section>
+  `;
+}
+
+function renderExploreGroup() {
+  const group = HELP_GROUPS.find((item) => item.id === state.exploreGroup) || HELP_GROUPS[0];
+  return `
+    <section class="screen">
+      ${topbar("Explore")}
+      <p class="kicker">A group of helps</p>
+      <h2>${group.title}</h2>
+      <p class="lede">Tap a card to open that help. You can come back here whenever you want.</p>
+      <div class="help-grid" style="margin-top:16px">
+        ${group.items.map(tileCard).join("")}
+      </div>
+    </section>
+  `;
+}
+
+function renderMe() {
+  return `
+    <section class="screen me-screen">
+      <div class="home-hero">
+        <img src="art/welcome-glass.jpg" alt="" />
+        <div class="hero-copy">
+          <p class="kicker">This device</p>
+          <h1>Me</h1>
+          <p class="lede">${state.journey ? journeyLabel() : "No journey place is chosen yet."}</p>
         </div>
       </div>
-      <div class="home-section">
-        <p class="kicker">The sacraments</p>
-        <div class="home-grid">
-          <button class="home-tile" data-go="confession">
-            <span class="badge">Confession</span>
-            <strong>Walk through Reconciliation</strong>
-            <span>Prepare gently, know what happens, and receive God's mercy.</span>
-          </button>
-          <button class="home-tile" data-go="communion">
-            <span class="badge">Holy Communion</span>
-            <strong>Walk through receiving Communion</strong>
-            <span>Prepare gently, know what to do, and receive Christ with reverence.</span>
-          </button>
-          <button class="home-tile" data-go="baptism">
-            <span class="badge">Baptism</span>
-            <strong>Walk through Baptism</strong>
-            <span>Prepare gently, come to the font, and begin life as a child of God.</span>
-          </button>
-          <button class="home-tile" data-go="confirmation">
-            <span class="badge">Confirmation</span>
-            <strong>Walk through Confirmation</strong>
-            <span>Prepare gently, receive the seal of the Spirit, and live as a witness.</span>
-          </button>
-          <button class="home-tile" data-go="vigil">
-            <span class="badge">Easter Vigil</span>
-            <strong>Walk through the holy night</strong>
-            <span>See the fire, the readings, the font, and the first Easter Communion.</span>
-          </button>
-          <button class="home-tile" data-go="reception">
-            <span class="badge">Full communion</span>
-            <strong>Walk through reception</strong>
-            <span>For those already baptized, who keep that Baptism and profess the faith.</span>
-          </button>
-          <button class="home-tile" data-go="anointing">
-            <span class="badge">Anointing of the Sick</span>
-            <strong>Walk through the sacrament of healing</strong>
-            <span>Call a priest, pray with the Church, and receive strength and peace.</span>
-          </button>
-          <button class="home-tile" data-go="marriage">
-            <span class="badge">Marriage</span>
-            <strong>Learn about the sacrament of Marriage</strong>
-            <span>A covenant, parish preparation, and the lifelong yes.</span>
-          </button>
+      <div class="me-body">
+        <div class="stack">
+          ${state.journey ? `<button class="choice" data-go="path"><strong>See my path</strong><span>The next steps that fit where you are.</span></button>` : ""}
+          <button class="choice" data-go="journey"><strong>Change where I am on the journey</strong><span>Curiosity, OCIA, returning, or still finding the way.</span></button>
+          <button class="choice" data-go="journal"><strong>Keep a private note</strong><span>Write what struck you. This stays on this device.</span></button>
+          <button class="choice" data-go="parish-card"><strong>Open my parish card</strong><span>Mass times, sponsor, and the next rite, kept on this device.</span></button>
+          <button class="choice" data-go="pew"><strong>Open the Sunday pew card</strong><span>Where we are, what to do, and the people's part.</span></button>
+          <button class="choice" data-go="settings"><strong>Settings</strong><span>Larger type, little teachings, and standing or kneeling as able.</span></button>
         </div>
-      </div>
-      <div class="home-section">
-        <p class="kicker">Prayer</p>
-        <div class="home-grid">
-          <button class="home-tile" data-go="prayers">
-            <span class="badge">Common prayers</span>
-            <strong>Learn the prayers of the Church</strong>
-            <span>Fundamental prayers, Our Lady, daily prayers, the Divine Mercy Chaplet, and more.</span>
-          </button>
-          <button class="home-tile" data-go="rhythm">
-            <span class="badge">The Rhythm of Faith</span>
-            <strong>Learn a simple daily prayer</strong>
-            <span>Begin with the Sign of the Cross and a gentle evening examen.</span>
-          </button>
-          <button class="home-tile" data-go="rosary">
-            <span class="badge">The Rosary</span>
-            <strong>Walk through the Rosary</strong>
-            <span>Decades, mysteries, and a simple way to pray with Mary.</span>
-          </button>
-          <button class="home-tile" data-go="adoration">
-            <span class="badge">Adoration</span>
-            <strong>Visit the Blessed Sacrament</strong>
-            <span>A quiet prayer before Christ present in the Eucharist.</span>
-          </button>
-        </div>
-      </div>
-      <div class="home-section">
-        <p class="kicker">Lent and Holy Week</p>
-        <div class="home-grid">
-          <button class="home-tile" data-go="stations">
-            <span class="badge">Lent</span>
-            <strong>Walk the Stations of the Cross</strong>
-            <span>Fourteen stations that follow Jesus to the Cross and the tomb.</span>
-          </button>
-          <button class="home-tile" data-go="triduum">
-            <span class="badge">Holy Week</span>
-            <strong>Walk through the Triduum</strong>
-            <span>Holy Thursday, Good Friday, and the way to the Easter Vigil.</span>
-          </button>
-        </div>
-      </div>
-      <div class="home-section">
-        <p class="kicker">Learn and begin</p>
-        <div class="home-grid">
-          <button class="home-tile" data-go="begin-ocia">
-            <span class="badge">Beginning OCIA</span>
-            <strong>Learn how to begin with a parish</strong>
-            <span>Finding a church, the first conversation, and the questions you can bring.</span>
-          </button>
-          <button class="home-tile" data-go="ocia">
-            <span class="badge">OCIA and the Catechism</span>
-            <strong>Line up the CCC with your OCIA period</strong>
-            <span>Inquiry, catechumenate, Lent, the sacraments, and mystagogy, with the matching Catechism readings.</span>
-          </button>
-          <button class="home-tile" data-go="catechism">
-            <span class="badge">The Catechism</span>
-            <strong>Learn what the Church teaches</strong>
-            <span>The four pillars, beginner explanations, and the official paragraph numbers.</span>
-          </button>
-          <button class="home-tile" data-go="scripture">
-            <span class="badge">Scripture</span>
-            <strong>Learn a first path through the Bible</strong>
-            <span>Begin with the Gospel, read slowly, and hear the word at Mass.</span>
-          </button>
-          <button class="home-tile" data-go="language">
-            <span class="badge">The language of the Church</span>
-            <strong>Look up unfamiliar words</strong>
-            <span>Narthex, ambo, tabernacle, OCIA, and other words you will hear.</span>
-          </button>
-          <button class="home-tile" data-go="journal">
-            <span class="badge">My Journal</span>
-            <strong>Keep a private note</strong>
-            <span>Write what struck you. This stays on this device.</span>
-          </button>
-        </div>
-      </div>
-      <div class="actions">
-        <button class="secondary" data-go="settings">Settings</button>
+        <p class="footer-note">This first version is a companion for learning. It does not replace your parish, sponsor, or catechist.</p>
       </div>
     </section>
   `;
@@ -4421,6 +4510,9 @@ function render() {
     journey: renderJourney,
     path: renderPath,
     home: renderHome,
+    explore: renderExplore,
+    "explore-group": renderExploreGroup,
+    me: renderMe,
     "first-mass": renderFirstMass,
     mass: renderMass,
     confession: renderConfession,
@@ -4470,9 +4562,18 @@ function render() {
     "parish-card": renderParishCard,
     practice: renderPractice,
   };
-  app.innerHTML = (screens[state.screen] || renderWelcome)();
+  const showTabs = state.screen !== "welcome" && state.screen !== "journey";
+  app.classList.toggle("with-tabs", showTabs);
+  app.innerHTML = (screens[state.screen] || renderWelcome)() + (showTabs ? tabBar() : "");
+  const screen = app.querySelector(".screen");
+  if (screen && (state.screen === "prayer" || state.screen === "practice" || state.screen === "catechism-topic" || state.screen === "father" || state.screen === "pew" || state.screen.endsWith("-walk") || state.screen === "mass")) {
+    screen.classList.add("reading");
+  }
   pinWalkNav();
   applyDisplayPrefs();
+  window.scrollTo(0, 0);
+  const scroller = app.querySelector(".screen");
+  if (scroller) scroller.scrollTop = 0;
 }
 
 document.getElementById("app").addEventListener("click", (event) => {
@@ -4481,6 +4582,16 @@ document.getElementById("app").addEventListener("click", (event) => {
 
   if (target.dataset.action === "begin") return go("journey");
   if (target.dataset.action === "back") return back();
+  if (target.dataset.tab) {
+    state.history = [];
+    state.screen = target.dataset.tab;
+    saveState();
+    return render();
+  }
+  if (target.dataset.exploreGroup) {
+    state.exploreGroup = target.dataset.exploreGroup;
+    return go("explore-group");
+  }
   if (target.dataset.action === "skip-journey") {
     state.skippedJourney = true;
     state.journey = null;
@@ -5098,7 +5209,14 @@ document.getElementById("app").addEventListener("change", (event) => {
 });
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((registration) => {
+    registration.update().catch(() => {});
+  }).catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) return;
+    window.location.reload();
+  });
 }
 
 render();
