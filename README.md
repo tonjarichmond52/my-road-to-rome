@@ -2,6 +2,8 @@
 
 A focused, clickable first version of a companion for people exploring the Catholic faith, including those in OCIA.
 
+The phone screens use a deep plum night background, original stained-glass artwork, a Home hero, swipeable help cards, an Explore grid, and a simple bottom bar for Home, Explore, Prayers, and Me.
+
 *A Light Unto My Path* — Psalm 119:105
 
 ## Open it
