@@ -1,0 +1,10 @@
+{
+  "name": "My Road to Rome",
+  "short_name": "Road to Rome",
+  "description": "A gentle companion for the first steps toward the Catholic Church.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f0e4",
+  "theme_color": "#3b2148",
+  "lang": "en"
+}

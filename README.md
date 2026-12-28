@@ -26,13 +26,19 @@ Open `index.html` in a browser.
 14. Walk the Stations of the Cross
 15. Learn about the sacrament of Marriage
 16. Learn a first path for reading Scripture
-17. Explore a modest local parish
-18. Learn the common prayers and Church words
-19. Open the Catechism companion and search a topic
-20. Line up the Catechism with your OCIA period, and read a first path through the early Church Fathers
-21. Save a private journal note on this device
+17. Explore a modest local parish, including holy water and the confessional
+18. Learn the common prayers and Church words, and search the glossary
+19. Practice a prayer quietly, with no score
+20. Open a Sunday pew card
+21. Keep a private parish card for Mass times and OCIA dates
+22. Open the Catechism companion and search a topic
+23. Line up the Catechism with your OCIA period, and read a first path through the early Church Fathers
+24. Save a private journal note on this device
+25. Use larger type in Settings if that helps
 
 After you choose where you are on the journey, a short path offers next steps that fit that person: curiosity, considering the faith, OCIA, the sacraments, returning, deepening, or still finding the way. Home keeps those next steps nearby, and all the other helps stay available.
+
+The Sunday pew card lists the moments of Mass, what to do, and the people's part. The parish card stays on this device. Confession examination taps stay on that screen and are not saved. Walkthrough Next and Previous sit after the step, so the notes remain readable on a phone.
 
 The Catechism pages use plain-language explanations and official paragraph numbers. The full Catechism text is linked from the Holy See.
 

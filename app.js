@@ -187,6 +187,17 @@ const MASS_STEPS = [
     parish: "Some Masses use a shorter penitential form. Watch the priest and the people.",
   },
   {
+    part: "Introductory Rites",
+    posture: "Stand as able",
+    title: "The Gloria",
+    body: "On many Sundays the Church sings or says the Gloria, a hymn of praise to God. In Advent and Lent it is usually omitted.",
+    you: "Glory to God in the highest.",
+    why: "The Gloria gives glory to the Father, the Son, and the Holy Spirit before the Church listens to the readings.",
+    little: "If the Gloria is sung, you may join as you are able, or listen. Listening is still prayer.",
+    parish: "Some parishes sing the Gloria. Others speak it. Follow the people around you.",
+    ccc: "liturgy",
+  },
+  {
     part: "Liturgy of the Word",
     posture: "Sit",
     title: "The readings",
@@ -240,13 +251,35 @@ const MASS_STEPS = [
   },
   {
     part: "Liturgy of the Eucharist",
+    posture: "Stand as able",
+    title: "The Holy, holy",
+    body: "The people join the angels in praising God. Then the assembly kneels as able for the Eucharistic Prayer.",
+    you: "Holy, holy, holy.",
+    why: "This acclamation joins heaven and earth as the Church prepares for the consecration.",
+    little: "Stand for the Holy, holy, then kneel as able when the Eucharistic Prayer begins.",
+    parish: "Some parishes sing the Holy, holy. Others speak it. Follow the music or the people near you.",
+    ccc: "eucharist",
+  },
+  {
+    part: "Liturgy of the Eucharist",
     posture: "Kneel as able",
     title: "The Eucharistic Prayer",
-    body: "After the Holy, holy, the assembly kneels as able. This is the heart of the Mass: the Church offers herself with Christ to the Father.",
+    body: "The assembly kneels as able. This is the heart of the Mass: the Church offers herself with Christ to the Father.",
     you: "Pray in silence and attention.",
     why: "Catholics believe the bread and wine become the Body and Blood of Christ. This is called the Eucharist.",
     little: "If kneeling is painful, sit or stand reverently. God sees the offering of the heart.",
     parish: "Some churches have kneelers, others do not. Do what you can without embarrassment.",
+    ccc: "eucharist",
+  },
+  {
+    part: "Liturgy of the Eucharist",
+    posture: "Stand as able",
+    title: "The mystery of faith",
+    body: "After the consecration, the priest invites the people to proclaim the mystery of faith. The assembly answers, then the Eucharistic Prayer continues.",
+    you: "Join the people's acclamation, or listen with reverence.",
+    why: "The Church remembers Christ's death and resurrection and looks for his coming in glory.",
+    little: "If you do not know the words yet, listen. The missalette or the people nearby can help.",
+    parish: "The wording of this acclamation can vary. Follow the parish text.",
     ccc: "eucharist",
   },
   {
@@ -260,6 +293,17 @@ const MASS_STEPS = [
     parish: "The way peace is exchanged can be more reserved or more warm, depending on the parish.",
     ccc: "our-father",
     prayer: "our-father",
+  },
+  {
+    part: "Communion Rite",
+    posture: "Kneel as able",
+    title: "The Lamb of God",
+    body: "The Church asks the Lamb of God for mercy and peace. Then the priest shows the Host and invites the people to Communion.",
+    you: "Lamb of God, have mercy on us.",
+    why: "Jesus is the Lamb of God who takes away the sins of the world. The Church asks for mercy before receiving him.",
+    little: "Many people kneel as able for this prayer. If kneeling is hard, sit or stand reverently.",
+    parish: "Some parishes sing the Lamb of God for a longer time while the Host is broken.",
+    ccc: "eucharist",
   },
   {
     part: "Communion Rite",
@@ -1951,6 +1995,16 @@ const TERMS = [
   { id: "adoration", word: "Adoration", say: "ad-uh-RAY-shun", meaning: "Prayer before Jesus Christ present in the Blessed Sacrament, in the tabernacle or exposed in a monstrance.", where: "You may make a visit in church or in an adoration chapel.", ccc: "eucharist" },
   { id: "stations", word: "Stations of the Cross", say: "STAY-shuns", meaning: "A devotion that follows Jesus from his condemnation to his burial, usually in fourteen stations.", where: "Many parishes pray the Stations on Fridays in Lent.", ccc: "jesus" },
   { id: "matrimony", word: "Matrimony", say: "MAT-ruh-moh-nee", meaning: "The sacrament of marriage, a lifelong covenant between a man and a woman. The spouses themselves are the ministers of the sacrament.", where: "Catholics are encouraged to celebrate marriage in the parish church.", ccc: "marriage" },
+  { id: "genuflect", word: "Genuflect", say: "JEN-yuh-flekt", meaning: "To bend the right knee toward the tabernacle as a sign of reverence for Christ present in the Blessed Sacrament.", where: "Many people genuflect when they enter or leave the pew.", ccc: "eucharist" },
+  { id: "missalette", word: "Missalette", say: "MIZ-uh-let", meaning: "A small booklet with the Mass prayers and the readings for a season or a period of weeks.", where: "You may find one in the pew, or a parish may use a screen instead." },
+  { id: "lector", word: "Lector", say: "LEK-ter", meaning: "A reader who proclaims the Scripture readings at Mass, other than the Gospel.", where: "The lector usually reads from the ambo." },
+  { id: "gloria", word: "Gloria", say: "GLOR-ee-uh", meaning: "A hymn of praise to God, often sung or said on Sundays outside Advent and Lent.", where: "It comes near the beginning of Mass, after the penitential act.", ccc: "liturgy" },
+  { id: "sacristy", word: "Sacristy", say: "SAK-rih-stee", meaning: "The room where vestments and sacred vessels are kept and where the priest prepares for Mass.", where: "You may see a door near the sanctuary leading to it." },
+  { id: "kneeler", word: "Kneeler", say: "NEE-ler", meaning: "A padded step attached to a pew, used for kneeling.", where: "Not every church has kneelers. You may kneel, sit, or stand as you are able." },
+  { id: "holy-water", word: "Holy water", say: "HOH-lee WAH-ter", meaning: "Water blessed by the Church. Many people use it to make the Sign of the Cross when they enter.", where: "Look for a small font or basin near the entrance.", ccc: "sacramentals" },
+  { id: "sanctuary-lamp", word: "Sanctuary lamp", say: "SANK-choo-air-ee lamp", meaning: "The red lamp that burns near the tabernacle as a sign that the Blessed Sacrament is reserved.", where: "If you cannot see the tabernacle at first, look for the red lamp.", ccc: "eucharist" },
+  { id: "confessional", word: "Confessional", say: "kun-FESH-uh-nul", meaning: "The place where Confession is celebrated. It may be a small room, a screen, or a reconciliation room.", where: "Many parishes hear Confessions before Mass or at a set time during the week.", ccc: "penance" },
+  { id: "lamb-of-god", word: "Lamb of God", say: "LAM of GOD", meaning: "A title for Jesus, and the prayer the Church prays before Holy Communion.", where: "You will hear it after the Sign of Peace, as the Host is broken.", ccc: "eucharist" },
 ];
 
 const OCIA_PERIODS = [
@@ -2293,11 +2347,13 @@ const FATHERS = [
 ];
 
 const CHURCH_SPOTS = [
-  { id: "font", label: "1", top: "78%", left: "18%", title: "Baptismal font", body: "Here the Church baptizes. Even a visitor can pause and remember that Christian life begins in water and the Spirit.", ccc: "baptism" },
-  { id: "nave", label: "2", top: "62%", left: "48%", title: "The nave", body: "This is the people's place. Sit, listen, and pray. You do not have to know every gesture yet.", ccc: "church" },
-  { id: "ambo", label: "3", top: "40%", left: "28%", title: "The ambo", body: "The Scriptures are read from here. When the Gospel is proclaimed, the people stand.", ccc: "scripture" },
-  { id: "altar", label: "4", top: "34%", left: "50%", title: "The altar", body: "The altar is the table of the Eucharistic sacrifice. It is treated with great reverence.", ccc: "eucharist" },
-  { id: "tabernacle", label: "5", top: "36%", left: "74%", title: "The tabernacle", body: "The Blessed Sacrament is reserved here. The red lamp nearby is a quiet sign of Christ's presence. At your parish it may be in another place; follow the lamp.", ccc: "eucharist" },
+  { id: "holy-water", label: "1", top: "86%", left: "38%", title: "Holy water", body: "Near the door, many people touch holy water and make the Sign of the Cross. If you are unsure, you may simply enter quietly.", ccc: "sacramentals" },
+  { id: "font", label: "2", top: "78%", left: "16%", title: "Baptismal font", body: "Here the Church baptizes. Even a visitor can pause and remember that Christian life begins in water and the Spirit.", ccc: "baptism" },
+  { id: "nave", label: "3", top: "62%", left: "48%", title: "The nave", body: "This is the people's place. Sit, listen, and pray. You do not have to know every gesture yet.", ccc: "church" },
+  { id: "confessional", label: "4", top: "58%", left: "86%", title: "The confessional", body: "This is where baptized Catholics meet Christ's mercy in Confession. A visitor may look, and later ask the parish when Confessions are heard.", ccc: "penance" },
+  { id: "ambo", label: "5", top: "40%", left: "28%", title: "The ambo", body: "The Scriptures are read from here. When the Gospel is proclaimed, the people stand.", ccc: "scripture" },
+  { id: "altar", label: "6", top: "34%", left: "50%", title: "The altar", body: "The altar is the table of the Eucharistic sacrifice. It is treated with great reverence.", ccc: "eucharist" },
+  { id: "tabernacle", label: "7", top: "36%", left: "74%", title: "The tabernacle", body: "The Blessed Sacrament is reserved here. The red lamp nearby is a quiet sign of Christ's presence. At your parish it may be in another place; follow the lamp.", ccc: "eucharist" },
 ];
 
 const defaultState = () => ({
@@ -2309,7 +2365,7 @@ const defaultState = () => ({
   confessionStep: 0,
   confessionWhy: false,
   confessionQuestion: 0,
-  confessionExam: 0,
+  confessionExam: null,
   communionStep: 0,
   communionWhy: false,
   communionQuestion: 0,
@@ -2355,6 +2411,22 @@ const defaultState = () => ({
   scriptureQuestion: 0,
   teachLittle: true,
   mobilityAsAble: true,
+  largeType: false,
+  termQuery: "",
+  practiceStep: 0,
+  practiceRevealed: {},
+  parishSaved: false,
+  parishCard: {
+    name: "",
+    massTime: "",
+    confessionTime: "",
+    communionCustom: "unsure",
+    baptized: "",
+    sponsor: "",
+    nextRite: "",
+    nextDate: "",
+    notes: "",
+  },
   rhythmOpen: null,
   rhythmDone: {},
   prayerGroup: "fundamental",
@@ -2389,6 +2461,12 @@ function loadState() {
     if (!PRAYER_GROUPS.some((group) => group.id === merged.prayerGroup)) {
       merged.prayerGroup = "fundamental";
     }
+    merged.confessionExam = null;
+    merged.practiceStep = 0;
+    merged.practiceRevealed = {};
+    merged.parishSaved = false;
+    merged.parishCard = { ...defaultState().parishCard, ...(saved.parishCard || {}) };
+    if (merged.massStep >= MASS_STEPS.length) merged.massStep = 0;
     return merged;
   } catch {
     return defaultState();
@@ -2396,11 +2474,72 @@ function loadState() {
 }
 
 function saveState() {
-  const { history, ...rest } = state;
+  const { history, confessionExam, practiceStep, practiceRevealed, parishSaved, ...rest } = state;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(rest));
 }
 
+function escapeHtml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function applyDisplayPrefs() {
+  document.documentElement.classList.toggle("large-type", Boolean(state.largeType));
+}
+
+function clearParishSaved() {
+  state.parishSaved = false;
+  const note = [...document.querySelectorAll(".note")].find((item) => item.textContent.trim() === "Saved on this device.");
+  if (note) note.remove();
+}
+
+function pinWalkNav() {
+  const app = document.getElementById("app");
+  const screen = app.querySelector(".screen");
+  if (!screen || !screen.querySelector(".progress")) return;
+  const actions = [...screen.querySelectorAll(".actions")].pop();
+  if (!actions) return;
+  const buttons = [...actions.querySelectorAll("button")];
+  const next = buttons.find((button) => /^(Next|Finish this walkthrough)$/.test(button.textContent.trim()));
+  const prev = buttons.find((button) => button.textContent.trim() === "Previous");
+  if (!next || !prev) return;
+  const nav = document.createElement("div");
+  nav.className = "walk-nav";
+  actions.after(nav);
+  nav.append(next, prev);
+  if (![...actions.children].length) actions.remove();
+}
+
+function prayerWords(text) {
+  return String(text || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+}
+
+function practiceMarkup(prayer) {
+  const words = prayerWords(prayer.text);
+  if (state.practiceStep <= 0) {
+    return `<div class="prayer-text">${escapeHtml(prayer.text)}</div>`;
+  }
+  if (state.practiceStep === 1) {
+    return `<div class="prayer-text">${words.map((word, index) => {
+      const hide = word.replace(/[^A-Za-z]/g, "").length > 3 && index % 3 === 1;
+      if (!hide || state.practiceRevealed[index]) return `${escapeHtml(word)} `;
+      return `<button class="practice-blank" data-practice-reveal="${index}" aria-label="Show the missing word">_____</button> `;
+    }).join("")}</div>`;
+  }
+  if (state.practiceStep === 2) {
+    return `<div class="prayer-text">${words.map((word) => {
+      const letters = word.replace(/[^A-Za-z]/g, "");
+      return letters ? `${escapeHtml(letters[0])} ` : "";
+    }).join("")}</div>`;
+  }
+  return `<div class="note">Put the phone down if you can. Pray the prayer as you are able. Beginning again is enough. No one is scoring this.</div>`;
+}
+
 function go(screen) {
+  if (state.screen === "confession-walk" && screen !== "confession-walk") state.confessionExam = null;
   state.history.push(state.screen);
   state.screen = screen;
   saveState();
@@ -2408,6 +2547,7 @@ function go(screen) {
 }
 
 function back() {
+  if (state.screen === "confession-walk") state.confessionExam = null;
   state.screen = state.history.pop() || "home";
   saveState();
   render();
@@ -2493,6 +2633,10 @@ function churchArt() {
       <rect x="70" y="212" width="220" height="14" rx="4" fill="#d2bc92"/>
       <ellipse cx="64" cy="214" rx="16" ry="18" fill="#cbb58a"/>
       <ellipse cx="64" cy="210" rx="10" ry="8" fill="#9eb4c4"/>
+      <rect x="292" y="148" width="28" height="52" rx="3" fill="#8a6240"/>
+      <rect x="298" y="156" width="16" height="22" fill="#6f4d32"/>
+      <ellipse cx="136" cy="242" rx="12" ry="10" fill="#cbb58a"/>
+      <ellipse cx="136" cy="240" rx="7" ry="5" fill="#9eb4c4"/>
       <rect x="154" y="236" width="52" height="28" fill="#8a6240"/>
       <rect x="174" y="244" width="12" height="20" fill="#6f4d32"/>
     </svg>
@@ -2675,10 +2819,20 @@ function renderHome() {
             <strong>Pray the shape of the Mass</strong>
             <span>Stand, sit, kneel as able, and learn the little gestures.</span>
           </button>
+          <button class="home-tile" data-go="pew">
+            <span class="badge">In the pew</span>
+            <strong>Open a Sunday pew card</strong>
+            <span>Where we are, what to do, and the people's part, in a short list.</span>
+          </button>
           <button class="home-tile" data-go="church">
             <span class="badge">My Local Parish</span>
             <strong>Explore a modest church</strong>
-            <span>Tap the font, nave, ambo, altar, and tabernacle before you visit.</span>
+            <span>Tap holy water, the font, nave, confessional, ambo, altar, and tabernacle.</span>
+          </button>
+          <button class="home-tile" data-go="parish-card">
+            <span class="badge">My parish card</span>
+            <strong>Keep parish times and OCIA dates</strong>
+            <span>A private card for this device: parish, Mass time, sponsor, and the next rite.</span>
           </button>
         </div>
       </div>
@@ -2819,6 +2973,9 @@ function renderFirstMass() {
       <div class="lead-action">
         <button class="primary" data-go="mass">Practice following Mass</button>
       </div>
+      <div class="actions" style="margin-top:10px">
+        <button class="secondary" data-go="pew">Open the Sunday pew card</button>
+      </div>
       <div class="stack" style="margin-top:16px">
         ${FIRST_MASS.map((entry, index) => `
           <button class="choice ${state.firstMassOpen === index ? "selected" : ""}" data-first="${index}">
@@ -2836,6 +2993,7 @@ function renderFirstMass() {
 }
 
 function renderMass() {
+  if (state.massStep >= MASS_STEPS.length) state.massStep = 0;
   const step = MASS_STEPS[state.massStep];
   const posture = state.mobilityAsAble ? step.posture : step.posture.replace(" as able", "");
   return `
@@ -2862,6 +3020,7 @@ function renderMass() {
         ${step.title === "The readings" ? `<button class="secondary" data-go="scripture">Learn a first path through Scripture</button>` : ""}
         ${step.title === "Holy water and the Sign of the Cross" ? `<button class="secondary" data-go="baptism">Walk through Baptism</button>` : ""}
         ${step.title === "Holy Communion" ? `<button class="secondary" data-go="communion">Walk through Holy Communion</button>` : ""}
+        <button class="secondary" data-go="pew">Open the Sunday pew card</button>
         <button class="primary" data-action="mass-next">${state.massStep === MASS_STEPS.length - 1 ? "Finish this walkthrough" : "Next"}</button>
         <button class="secondary" data-action="mass-prev" ${state.massStep === 0 ? "disabled" : ""}>Previous</button>
       </div>
@@ -2914,6 +3073,7 @@ function renderConfessionWalk() {
       </div>
       ${step.exam ? `
         <p class="kicker" style="margin-top:18px">A gentle examination</p>
+        <p class="soft">These reflections stay on this screen. They are not saved.</p>
         <div class="stack">
           ${CONFESSION_EXAM.map((entry, index) => `
             <button class="choice ${state.confessionExam === index ? "selected" : ""}" data-confession-exam="${index}">
@@ -3278,6 +3438,7 @@ function renderBeginOcia() {
       <div class="actions">
         ${catechismLink("initiation-journey", "Open the Catechism on initiation")}
         <button class="secondary" data-go="ocia">See the OCIA periods</button>
+        <button class="secondary" data-go="parish-card">Keep a private parish card</button>
         <a class="secondary link-button" href="https://www.usccb.org/mass-times" target="_blank" rel="noreferrer">Find a parish and Mass times</a>
         <a class="secondary link-button" href="https://www.usccb.org/committees/evangelization-catechesis/ocia" target="_blank" rel="noreferrer">Read the USCCB guide to OCIA</a>
         <a class="secondary link-button" href="https://www.usccb.org/find-a-bishop-and-diocese" target="_blank" rel="noreferrer">Find your diocese</a>
@@ -3779,7 +3940,7 @@ function renderPrayers() {
       ${topbar("Common prayers")}
       <p class="kicker">Learn them slowly</p>
       <h2>The common prayers of the Church.</h2>
-      <p class="lede">You do not have to memorize everything at once. Open one prayer, read it, and pray it when you are ready.</p>
+      <p class="lede">You do not have to memorize everything at once. Open one prayer, read it, practice it quietly, and pray it when you are ready.</p>
       <div class="chip-row">
         ${PRAYER_GROUPS.map((item) => `
           <button class="chip ${group.id === item.id ? "active" : ""}" data-prayer-group="${item.id}">${item.title}</button>
@@ -3813,10 +3974,13 @@ function renderPrayer() {
       <h2>${prayer.title}</h2>
       <p class="cite">${prayer.when}</p>
       <p class="lede">${prayer.why}</p>
-      <div class="prayer-text">${prayer.text}</div>
+      <div class="prayer-text">${escapeHtml(prayer.text)}</div>
       <div class="why">
         <strong>How to pray it</strong>
         <p class="soft">${prayer.how}</p>
+      </div>
+      <div class="lead-action">
+        <button class="primary" data-action="start-practice">Practice this prayer quietly</button>
       </div>
       ${prayer.parish ? `<div class="parish"><strong>At Your Parish…</strong><br>${prayer.parish}</div>` : ""}
       <div class="actions">
@@ -4040,20 +4204,27 @@ function renderFather() {
 }
 
 function renderLanguage() {
-  const open = TERMS.find((item) => item.id === state.termOpen);
+  const query = (state.termQuery || "").trim().toLowerCase();
+  const terms = TERMS.filter((item) => {
+    if (!query) return true;
+    return [item.word, item.say, item.meaning, item.where].join(" ").toLowerCase().includes(query);
+  });
+  const open = terms.find((item) => item.id === state.termOpen) || TERMS.find((item) => item.id === state.termOpen);
   return `
     <section class="screen">
       ${topbar("Language of the Church")}
       <p class="kicker">Never assume the vocabulary</p>
       <h2>Words you will hear.</h2>
       <p class="lede">Tap a word for a plain-English meaning and where you will meet it.</p>
+      <label class="search-label" for="term-search">Search these words</label>
+      <input id="term-search" class="search" data-term-search type="search" value="${escapeHtml(state.termQuery)}" placeholder="Try genuflect, Gloria, or lector" />
       <div class="term-list" style="margin-top:16px">
-        ${TERMS.map((item) => `
+        ${terms.map((item) => `
           <button class="term" data-term="${item.id}">
             <strong>${item.word}</strong>
             <span>${item.say}</span>
           </button>
-        `).join("")}
+        `).join("") || `<p class="soft">No word matches that search yet. Try a shorter word.</p>`}
       </div>
       ${open ? `
         <article class="note">
@@ -4090,6 +4261,8 @@ function renderChurch() {
         ${spot.id === "font" ? `<button class="secondary" data-go="baptism">Walk through Baptism</button>` : ""}
         ${spot.id === "font" ? `<button class="secondary" data-go="vigil">Walk through the Easter Vigil</button>` : ""}
         ${spot.id === "tabernacle" ? `<button class="secondary" data-go="adoration">Walk through Adoration</button>` : ""}
+        ${spot.id === "confessional" ? `<button class="secondary" data-go="confession">Walk through Confession</button>` : ""}
+        ${spot.id === "holy-water" ? `<button class="secondary" data-go="mass">Follow along at Mass</button>` : ""}
         <button class="primary" data-go="first-mass">Prepare for Mass</button>
       </div>
     </section>
@@ -4132,10 +4305,111 @@ function renderSettings() {
         <span>Remind me to stand or kneel as able</span>
         <input type="checkbox" data-setting="mobilityAsAble" ${state.mobilityAsAble ? "checked" : ""} />
       </label>
+      <label class="toggle">
+        <span>Use larger type</span>
+        <input type="checkbox" data-setting="largeType" ${state.largeType ? "checked" : ""} />
+      </label>
+      <div class="actions">
+        <button class="secondary" data-go="parish-card">Open my parish card</button>
+        <button class="secondary" data-go="pew">Open the Sunday pew card</button>
+      </div>
       <div class="actions">
         <button class="secondary" data-action="reset">Start this prototype over</button>
       </div>
       <p class="footer-note">This first version is a companion for learning. It does not replace your parish, sponsor, or catechist.</p>
+    </section>
+  `;
+}
+
+function renderPew() {
+  return `
+    <section class="screen">
+      ${topbar("Sunday pew card")}
+      <p class="kicker">For the parking lot and the pew</p>
+      <h2>Where we are, and what I do.</h2>
+      <p class="lede">This is a short card for Sunday. Tap a moment to open the fuller walkthrough. If you miss a response, stay peaceful. Listening is also a way of taking part.</p>
+      <div class="pew-list">
+        ${MASS_STEPS.map((step, index) => {
+          const posture = state.mobilityAsAble ? step.posture : step.posture.replace(" as able", "");
+          return `
+            <button class="pew-step" data-pew-step="${index}">
+              <strong>${index + 1}. ${escapeHtml(step.title)}</strong>
+              <span>${escapeHtml(posture)} · ${escapeHtml(step.you)}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+      <div class="note">
+        Your parish missalette or screen remains the guide for the exact wording of the day. This card is a gentle companion, not a replacement for the parish book.
+      </div>
+      <div class="actions">
+        <button class="primary" data-go="mass">Practice the fuller walkthrough</button>
+        <button class="secondary" data-go="first-mass">Prepare for a first Mass</button>
+        <a class="secondary link-button" href="https://bible.usccb.org/daily-bible-reading" target="_blank" rel="noreferrer">Read today's readings on the USCCB site</a>
+      </div>
+    </section>
+  `;
+}
+
+function renderParishCard() {
+  const card = state.parishCard || defaultState().parishCard;
+  return `
+    <section class="screen">
+      ${topbar("My parish card")}
+      <p class="kicker">Private to this device</p>
+      <h2>Keep what the parish may ask.</h2>
+      <p class="lede">Write only what helps you. This card stays in your browser. It is not sent to the parish.</p>
+      <label class="field-label" for="parish-name">Parish name</label>
+      <input id="parish-name" class="field" data-parish="name" value="${escapeHtml(card.name)}" placeholder="St. Mary" />
+      <label class="field-label" for="parish-mass">Sunday Mass time</label>
+      <input id="parish-mass" class="field" data-parish="massTime" value="${escapeHtml(card.massTime)}" placeholder="9:00 a.m." />
+      <label class="field-label" for="parish-confession">Confession time, if you know it</label>
+      <input id="parish-confession" class="field" data-parish="confessionTime" value="${escapeHtml(card.confessionTime)}" placeholder="Saturday, 3:30 p.m." />
+      <label class="field-label" for="parish-communion">If I am not receiving Communion</label>
+      <select id="parish-communion" class="field" data-parish="communionCustom">
+        <option value="unsure" ${card.communionCustom === "unsure" ? "selected" : ""}>I am not sure yet</option>
+        <option value="pew" ${card.communionCustom === "pew" ? "selected" : ""}>I will remain in the pew and pray</option>
+        <option value="blessing" ${card.communionCustom === "blessing" ? "selected" : ""}>I may go forward for a blessing, if that is the custom</option>
+      </select>
+      <label class="field-label" for="parish-baptized">Have I been baptized?</label>
+      <select id="parish-baptized" class="field" data-parish="baptized">
+        <option value="" ${!card.baptized ? "selected" : ""}>I am still sorting this out</option>
+        <option value="yes" ${card.baptized === "yes" ? "selected" : ""}>Yes, I have been baptized</option>
+        <option value="no" ${card.baptized === "no" ? "selected" : ""}>No, I have not been baptized</option>
+      </select>
+      <label class="field-label" for="parish-sponsor">Sponsor, if I have one</label>
+      <input id="parish-sponsor" class="field" data-parish="sponsor" value="${escapeHtml(card.sponsor)}" placeholder="A name, or leave this blank" />
+      <label class="field-label" for="parish-rite">Next rite or conversation</label>
+      <input id="parish-rite" class="field" data-parish="nextRite" value="${escapeHtml(card.nextRite)}" placeholder="OCIA gathering, Rite of Acceptance..." />
+      <label class="field-label" for="parish-date">Date of that next step</label>
+      <input id="parish-date" class="field" data-parish="nextDate" value="${escapeHtml(card.nextDate)}" placeholder="A date, or leave this blank" />
+      <label class="field-label" for="parish-notes">A private note</label>
+      <textarea id="parish-notes" class="journal" data-parish="notes" placeholder="A question for the priest, or a detail I do not want to forget.">${escapeHtml(card.notes)}</textarea>
+      ${state.parishSaved ? `<div class="note">Saved on this device.</div>` : ""}
+      <div class="actions">
+        <button class="primary" data-action="save-parish-card">Save this card</button>
+        <a class="secondary link-button" href="https://www.usccb.org/mass-times" target="_blank" rel="noreferrer">Find a parish and Mass times</a>
+        <button class="secondary" data-go="begin-ocia">Learn how to begin OCIA</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderPractice() {
+  const prayer = PRAYERS.find((item) => item.id === state.prayerOpen) || PRAYERS[0];
+  const labels = ["Read it slowly", "Fill the missing words", "Use the first letters", "Pray it without the phone"];
+  return `
+    <section class="screen">
+      ${topbar("Practice a prayer")}
+      <p class="kicker">Quiet practice, no score</p>
+      <h2>${escapeHtml(prayer.title)}</h2>
+      <p class="lede">${labels[state.practiceStep] || labels[0]}. Nobody hears you get it wrong.</p>
+      ${practiceMarkup(prayer)}
+      <div class="actions">
+        ${state.practiceStep < 3 ? `<button class="primary" data-action="practice-next">Continue</button>` : `<button class="primary" data-action="practice-done">I prayed it as I could</button>`}
+        ${state.practiceStep > 0 ? `<button class="secondary" data-action="practice-prev">Go back a step</button>` : ""}
+        <button class="secondary" data-go="prayer">Return to the prayer</button>
+      </div>
     </section>
   `;
 }
@@ -4192,8 +4466,13 @@ function render() {
     church: renderChurch,
     journal: renderJournal,
     settings: renderSettings,
+    pew: renderPew,
+    "parish-card": renderParishCard,
+    practice: renderPractice,
   };
   app.innerHTML = (screens[state.screen] || renderWelcome)();
+  pinWalkNav();
+  applyDisplayPrefs();
 }
 
 document.getElementById("app").addEventListener("click", (event) => {
@@ -4273,7 +4552,6 @@ document.getElementById("app").addEventListener("click", (event) => {
   }
   if (target.dataset.confessionExam) {
     state.confessionExam = Number(target.dataset.confessionExam);
-    saveState();
     return render();
   }
   if (target.dataset.communionQuestion) {
@@ -4379,6 +4657,7 @@ document.getElementById("app").addEventListener("click", (event) => {
     return render();
   }
   if (target.dataset.action === "confession-next") {
+    state.confessionExam = null;
     if (state.confessionStep >= CONFESSION_STEPS.length - 1) {
       state.confessionStep = 0;
       state.confessionWhy = false;
@@ -4390,6 +4669,7 @@ document.getElementById("app").addEventListener("click", (event) => {
     return render();
   }
   if (target.dataset.action === "confession-prev") {
+    state.confessionExam = null;
     state.confessionStep = Math.max(0, state.confessionStep - 1);
     state.confessionWhy = false;
     saveState();
@@ -4718,6 +4998,45 @@ document.getElementById("app").addEventListener("click", (event) => {
     saveState();
     return render();
   }
+  if (target.dataset.pewStep != null) {
+    state.massStep = Number(target.dataset.pewStep);
+    state.massWhy = false;
+    return go("mass");
+  }
+  if (target.dataset.action === "start-practice") {
+    state.practiceStep = 0;
+    state.practiceRevealed = {};
+    return go("practice");
+  }
+  if (target.dataset.action === "practice-next") {
+    state.practiceStep = Math.min(3, state.practiceStep + 1);
+    state.practiceRevealed = {};
+    return render();
+  }
+  if (target.dataset.action === "practice-prev") {
+    state.practiceStep = Math.max(0, state.practiceStep - 1);
+    state.practiceRevealed = {};
+    return render();
+  }
+  if (target.dataset.action === "practice-done") {
+    state.practiceStep = 0;
+    state.practiceRevealed = {};
+    return go("prayer");
+  }
+  if (target.dataset.practiceReveal != null) {
+    state.practiceRevealed[target.dataset.practiceReveal] = true;
+    return render();
+  }
+  if (target.dataset.action === "save-parish-card") {
+    const card = { ...defaultState().parishCard, ...(state.parishCard || {}) };
+    document.querySelectorAll("[data-parish]").forEach((field) => {
+      card[field.dataset.parish] = field.value;
+    });
+    state.parishCard = card;
+    state.parishSaved = true;
+    saveState();
+    return render();
+  }
   if (target.dataset.spot) {
     state.churchSpot = target.dataset.spot;
     saveState();
@@ -4738,6 +5057,21 @@ document.getElementById("app").addEventListener("click", (event) => {
 
 document.getElementById("app").addEventListener("input", (event) => {
   const field = event.target;
+  if (field.matches("[data-parish]")) {
+    clearParishSaved();
+    return;
+  }
+  if (field.matches("[data-term-search]")) {
+    state.termQuery = field.value;
+    const start = field.selectionStart;
+    render();
+    const next = document.querySelector("[data-term-search]");
+    if (next) {
+      next.focus();
+      next.setSelectionRange(start, start);
+    }
+    return;
+  }
   if (!field.matches("[data-catechism-search]")) return;
   state.catechismQuery = field.value;
   saveState();
@@ -4752,10 +5086,19 @@ document.getElementById("app").addEventListener("input", (event) => {
 
 document.getElementById("app").addEventListener("change", (event) => {
   const input = event.target;
+  if (input.matches("[data-parish]")) {
+    clearParishSaved();
+    return;
+  }
   if (input.dataset.setting) {
     state[input.dataset.setting] = input.checked;
     saveState();
+    applyDisplayPrefs();
   }
 });
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
 
 render();
