@@ -6,7 +6,7 @@ A focused, clickable first version of a companion for people exploring the Catho
 
 ## Open it
 
-Open `index.html` in a browser, or use the hosted page when it is published.
+Open `index.html` in a browser, or visit [the hosted page](https://tonjarichmond52.github.io/my-road-to-rome/).
 
 ## Add it to a phone
 
