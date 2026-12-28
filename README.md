@@ -6,7 +6,15 @@ A focused, clickable first version of a companion for people exploring the Catho
 
 ## Open it
 
-Open `index.html` in a browser.
+Open `index.html` in a browser, or use the hosted page when it is published.
+
+## Add it to a phone
+
+1. Open the hosted HTTPS page in the phone browser.
+2. On iPhone, use Share, then Add to Home Screen, and keep Open as Web App on.
+3. On Android, use the browser menu and choose Install app or Add to Home screen.
+
+The home-screen app uses the church-and-path icon. Journey notes, the journal, and the parish card stay on that device.
 
 ## What you can try
 
