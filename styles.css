@@ -5,7 +5,7 @@
   --plum: #3b2148;
   --plum-deep: #261530;
   --amethyst: #6a3f78;
-  --gold: #b8924a;
+  --gold: #7a5c22;
   --gold-soft: #d8be86;
   --rose: #b97d82;
   --olive: #646b58;
@@ -259,13 +259,35 @@ h2 {
   padding-top: 14px;
 }
 
+.screen:has(.progress) .actions:last-child {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 16px;
+  padding: 14px 0 8px;
+  background: linear-gradient(180deg, rgba(246, 240, 228, 0), var(--ivory) 28%);
+}
+
 .home-grid {
   display: grid;
   gap: 10px;
 }
 
+.home-section {
+  margin-top: 18px;
+}
+
+.home-section .kicker {
+  margin-bottom: 8px;
+}
+
 .home-tile {
-  min-height: 92px;
+  min-height: 0;
+  padding: 12px 14px;
+}
+
+.lead-action {
+  margin-top: 16px;
 }
 
 .badge {

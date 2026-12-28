@@ -1317,21 +1317,21 @@ const ADORATION_STEPS = [
   },
 ];
 
-const STATION_NAMES = [
-  "Jesus is condemned to death",
-  "Jesus takes up his Cross",
-  "Jesus falls the first time",
-  "Jesus meets his Mother",
-  "Simon of Cyrene helps carry the Cross",
-  "Veronica wipes the face of Jesus",
-  "Jesus falls the second time",
-  "Jesus meets the women of Jerusalem",
-  "Jesus falls the third time",
-  "Jesus is stripped of his garments",
-  "Jesus is nailed to the Cross",
-  "Jesus dies on the Cross",
-  "Jesus is taken down from the Cross",
-  "Jesus is laid in the tomb",
+const STATION_SCENES = [
+  { title: "Jesus is condemned to death", body: "Jesus stands before Pilate and is condemned. He remains faithful even when the crowd turns against him.", little: "Ask for courage to love the truth, even when it is costly." },
+  { title: "Jesus takes up his Cross", body: "Jesus accepts the Cross. Love does not turn aside from the weight the Father has given him.", little: "Name one duty you can carry today with patience." },
+  { title: "Jesus falls the first time", body: "Jesus falls under the Cross, then rises to continue. Weakness does not end the journey.", little: "If you have stumbled, you can begin again." },
+  { title: "Jesus meets his Mother", body: "Mary meets her Son on the way. She stays near him in his suffering.", little: "Ask Mary to teach you a faithful heart that does not flee from sorrow." },
+  { title: "Simon of Cyrene helps carry the Cross", body: "Simon is pressed into service and helps Jesus carry the Cross. Love often arrives as a shared burden.", little: "Think of one person whose load you could lighten." },
+  { title: "Veronica wipes the face of Jesus", body: "Veronica offers a cloth to the suffering face of Jesus. A small mercy is still a real gift.", little: "A kind word or a quiet visit can be enough today." },
+  { title: "Jesus falls the second time", body: "The weight of the Cross brings Jesus down again. He continues for love of us.", little: "Perseverance is often quiet. Keep walking." },
+  { title: "Jesus meets the women of Jerusalem", body: "Jesus turns to the women who mourn him and calls them to conversion of heart.", little: "Ask what in your own life needs to turn back to God." },
+  { title: "Jesus falls the third time", body: "Jesus falls a third time, spent and still loving. He does not abandon the way.", little: "When you feel you cannot go on, ask him to carry you." },
+  { title: "Jesus is stripped of his garments", body: "Jesus is stripped of his garments. He gives even his dignity for our salvation.", little: "Ask for freedom from pride, and for reverence toward others." },
+  { title: "Jesus is nailed to the Cross", body: "Jesus is nailed to the Cross. His arms are opened for the world.", little: "Stay a moment with this love that does not run away." },
+  { title: "Jesus dies on the Cross", body: "Jesus gives his life on the Cross. The Church keeps silence before this gift.", little: "A short silence is a true prayer here." },
+  { title: "Jesus is taken down from the Cross", body: "The body of Jesus is taken down and given into the arms of his Mother.", little: "Ask for a tender heart toward those who suffer." },
+  { title: "Jesus is laid in the tomb", body: "Jesus is laid in the tomb. The waiting is real, and Easter is already drawing near.", little: "Keep hope. The tomb is not the end of the story." },
 ];
 
 const STATIONS_QUESTIONS = [
@@ -1354,13 +1354,13 @@ const STATIONS_STEPS = [
     prayer: "sign",
     ccc: "jesus",
   },
-  ...STATION_NAMES.map((title, index) => ({
+  ...STATION_SCENES.map((scene, index) => ({
     part: `Station ${index + 1}`,
-    title,
-    body: `Pause at this station. Look at the scene, or picture it quietly. Stay with Jesus in this moment of the Passion, and ask for the grace to follow him.`,
+    title: scene.title,
+    body: scene.body,
     you: "We adore you, O Christ, and we bless you, because by your holy Cross you have redeemed the world.",
     why: "Each station is a meeting with Christ, who loved us to the end.",
-    little: "A short silence after the acclamation is enough. You do not need a long reflection.",
+    little: scene.little,
     parish: "Some parishes use the traditional stations. Others use a scriptural form. Follow the leader.",
     ccc: "jesus",
   })),
@@ -2472,22 +2472,29 @@ function churchArt() {
   return `
     <svg viewBox="0 0 360 280" aria-hidden="true">
       <rect width="360" height="280" fill="#d7c29a"/>
-      <rect x="24" y="18" width="312" height="244" rx="8" fill="#efe3c8"/>
-      <rect x="24" y="18" width="312" height="78" fill="#c9ae7d"/>
-      <rect x="48" y="34" width="42" height="46" rx="20" fill="#6d4d82"/>
-      <rect x="270" y="34" width="42" height="46" rx="20" fill="#6d4d82"/>
-      <rect x="148" y="48" width="64" height="16" fill="#f4e6c4"/>
-      <rect x="168" y="32" width="24" height="48" fill="#f7f0e0"/>
-      <rect x="108" y="78" width="36" height="28" fill="#b8924a"/>
-      <rect x="132" y="108" width="96" height="18" fill="#c4a15a"/>
-      <rect x="168" y="96" width="24" height="30" fill="#8a6240"/>
-      <rect x="248" y="96" width="28" height="36" fill="#f6edd8"/>
-      <circle cx="262" cy="88" r="6" fill="#b33a3a"/>
-      <rect x="78" y="148" width="204" height="12" rx="3" fill="#cbb58a"/>
-      <rect x="78" y="172" width="204" height="12" rx="3" fill="#cbb58a"/>
-      <rect x="78" y="196" width="204" height="12" rx="3" fill="#cbb58a"/>
-      <rect x="52" y="214" width="28" height="34" rx="4" fill="#d8c39a"/>
-      <rect x="156" y="232" width="48" height="30" fill="#8a6240"/>
+      <rect x="28" y="16" width="304" height="248" rx="10" fill="#f3e8d2"/>
+      <rect x="28" y="16" width="304" height="92" fill="#d4b888"/>
+      <path d="M48 78 V42 a22 22 0 0 1 44 0 v36 Z" fill="#6a3f78"/>
+      <path d="M268 78 V42 a22 22 0 0 1 44 0 v36 Z" fill="#6a3f78"/>
+      <rect x="162" y="28" width="36" height="52" fill="#f7f1e4"/>
+      <rect x="170" y="36" width="20" height="36" fill="#efe3c8"/>
+      <rect x="174" y="22" width="12" height="28" fill="#f7f1e4"/>
+      <rect x="168" y="30" width="24" height="8" fill="#f7f1e4"/>
+      <rect x="86" y="92" width="34" height="26" rx="3" fill="#c4a15a"/>
+      <rect x="92" y="86" width="22" height="8" fill="#b8924a"/>
+      <rect x="138" y="86" width="84" height="28" rx="3" fill="#c9a45a"/>
+      <rect x="148" y="78" width="64" height="12" rx="2" fill="#f6edd8"/>
+      <rect x="248" y="78" width="30" height="38" rx="3" fill="#f8f1e0"/>
+      <rect x="256" y="70" width="14" height="10" fill="#efe3c8"/>
+      <circle cx="263" cy="66" r="5" fill="#b33a3a"/>
+      <rect x="70" y="140" width="220" height="14" rx="4" fill="#d2bc92"/>
+      <rect x="70" y="164" width="220" height="14" rx="4" fill="#d2bc92"/>
+      <rect x="70" y="188" width="220" height="14" rx="4" fill="#d2bc92"/>
+      <rect x="70" y="212" width="220" height="14" rx="4" fill="#d2bc92"/>
+      <ellipse cx="64" cy="214" rx="16" ry="18" fill="#cbb58a"/>
+      <ellipse cx="64" cy="210" rx="10" ry="8" fill="#9eb4c4"/>
+      <rect x="154" y="236" width="52" height="28" fill="#8a6240"/>
+      <rect x="174" y="244" width="12" height="20" fill="#6f4d32"/>
     </svg>
   `;
 }
@@ -2655,123 +2662,145 @@ function renderHome() {
           <button class="primary" data-go="journey">Choose where I am</button>
         </div>
       `}
-      <p class="kicker" style="margin-top:22px">All the helps</p>
-      <div class="home-grid" style="margin-top:10px">
-        <button class="home-tile" data-go="first-mass">
-          <span class="badge">Walk Me Through Mass</span>
-          <strong>Prepare for your first Mass</strong>
-          <span>What to wear, where to sit, and what happens when you arrive.</span>
-        </button>
-        <button class="home-tile" data-go="mass">
-          <span class="badge">Follow along</span>
-          <strong>Pray the shape of the Mass</strong>
-          <span>Stand, sit, kneel as able, and learn the little gestures.</span>
-        </button>
-        <button class="home-tile" data-go="prayers">
-          <span class="badge">Common prayers</span>
-          <strong>Learn the prayers of the Church</strong>
-          <span>Fundamental prayers, Our Lady, daily prayers, the Divine Mercy Chaplet, and more.</span>
-        </button>
-        <button class="home-tile" data-go="rhythm">
-          <span class="badge">The Rhythm of Faith</span>
-          <strong>Learn a simple daily prayer</strong>
-          <span>Begin with the Sign of the Cross and a gentle evening examen.</span>
-        </button>
-        <button class="home-tile" data-go="confession">
-          <span class="badge">Confession</span>
-          <strong>Walk through Reconciliation</strong>
-          <span>Prepare gently, know what happens, and receive God's mercy.</span>
-        </button>
-        <button class="home-tile" data-go="communion">
-          <span class="badge">Holy Communion</span>
-          <strong>Walk through receiving Communion</strong>
-          <span>Prepare gently, know what to do, and receive Christ with reverence.</span>
-        </button>
-        <button class="home-tile" data-go="baptism">
-          <span class="badge">Baptism</span>
-          <strong>Walk through Baptism</strong>
-          <span>Prepare gently, come to the font, and begin life as a child of God.</span>
-        </button>
-        <button class="home-tile" data-go="confirmation">
-          <span class="badge">Confirmation</span>
-          <strong>Walk through Confirmation</strong>
-          <span>Prepare gently, receive the seal of the Spirit, and live as a witness.</span>
-        </button>
-        <button class="home-tile" data-go="vigil">
-          <span class="badge">Easter Vigil</span>
-          <strong>Walk through the holy night</strong>
-          <span>See the fire, the readings, the font, and the first Easter Communion.</span>
-        </button>
-        <button class="home-tile" data-go="reception">
-          <span class="badge">Full communion</span>
-          <strong>Walk through reception</strong>
-          <span>For those already baptized, who keep that Baptism and profess the faith.</span>
-        </button>
-        <button class="home-tile" data-go="begin-ocia">
-          <span class="badge">Beginning OCIA</span>
-          <strong>Learn how to begin with a parish</strong>
-          <span>Finding a church, the first conversation, and the questions you can bring.</span>
-        </button>
-        <button class="home-tile" data-go="anointing">
-          <span class="badge">Anointing of the Sick</span>
-          <strong>Walk through the sacrament of healing</strong>
-          <span>Call a priest, pray with the Church, and receive strength and peace.</span>
-        </button>
-        <button class="home-tile" data-go="rosary">
-          <span class="badge">The Rosary</span>
-          <strong>Walk through the Rosary</strong>
-          <span>Decades, mysteries, and a simple way to pray with Mary.</span>
-        </button>
-        <button class="home-tile" data-go="triduum">
-          <span class="badge">Holy Week</span>
-          <strong>Walk through the Triduum</strong>
-          <span>Holy Thursday, Good Friday, and the way to the Easter Vigil.</span>
-        </button>
-        <button class="home-tile" data-go="adoration">
-          <span class="badge">Adoration</span>
-          <strong>Visit the Blessed Sacrament</strong>
-          <span>A quiet prayer before Christ present in the Eucharist.</span>
-        </button>
-        <button class="home-tile" data-go="stations">
-          <span class="badge">Lent</span>
-          <strong>Walk the Stations of the Cross</strong>
-          <span>Fourteen stations that follow Jesus to the Cross and the tomb.</span>
-        </button>
-        <button class="home-tile" data-go="marriage">
-          <span class="badge">Marriage</span>
-          <strong>Learn about the sacrament of Marriage</strong>
-          <span>A covenant, parish preparation, and the lifelong yes.</span>
-        </button>
-        <button class="home-tile" data-go="scripture">
-          <span class="badge">Scripture</span>
-          <strong>Learn a first path through the Bible</strong>
-          <span>Begin with the Gospel, read slowly, and hear the word at Mass.</span>
-        </button>
-        <button class="home-tile" data-go="ocia">
-          <span class="badge">OCIA and the Catechism</span>
-          <strong>Line up the CCC with your OCIA period</strong>
-          <span>Inquiry, catechumenate, Lent, the sacraments, and mystagogy, with the matching Catechism readings.</span>
-        </button>
-        <button class="home-tile" data-go="catechism">
-          <span class="badge">The Catechism</span>
-          <strong>Learn what the Church teaches</strong>
-          <span>The four pillars, beginner explanations, and the official paragraph numbers.</span>
-        </button>
-        <button class="home-tile" data-go="language">
-          <span class="badge">The language of the Church</span>
-          <strong>Look up unfamiliar words</strong>
-          <span>Narthex, ambo, tabernacle, OCIA, and other words you will hear.</span>
-        </button>
-        <button class="home-tile" data-go="church">
-          <span class="badge">My Local Parish</span>
-          <strong>Explore a modest church</strong>
-          <span>Tap the font, nave, ambo, altar, and tabernacle before you visit.</span>
-        </button>
-        <button class="home-tile" data-go="journal">
-          <span class="badge">My Journal</span>
-          <strong>Keep a private note</strong>
-          <span>Write what struck you. This stays on this device.</span>
-        </button>
+      <div class="home-section">
+        <p class="kicker">Mass and the parish</p>
+        <div class="home-grid">
+          <button class="home-tile" data-go="first-mass">
+            <span class="badge">Walk Me Through Mass</span>
+            <strong>Prepare for your first Mass</strong>
+            <span>What to wear, where to sit, and what happens when you arrive.</span>
+          </button>
+          <button class="home-tile" data-go="mass">
+            <span class="badge">Follow along</span>
+            <strong>Pray the shape of the Mass</strong>
+            <span>Stand, sit, kneel as able, and learn the little gestures.</span>
+          </button>
+          <button class="home-tile" data-go="church">
+            <span class="badge">My Local Parish</span>
+            <strong>Explore a modest church</strong>
+            <span>Tap the font, nave, ambo, altar, and tabernacle before you visit.</span>
+          </button>
+        </div>
+      </div>
+      <div class="home-section">
+        <p class="kicker">The sacraments</p>
+        <div class="home-grid">
+          <button class="home-tile" data-go="confession">
+            <span class="badge">Confession</span>
+            <strong>Walk through Reconciliation</strong>
+            <span>Prepare gently, know what happens, and receive God's mercy.</span>
+          </button>
+          <button class="home-tile" data-go="communion">
+            <span class="badge">Holy Communion</span>
+            <strong>Walk through receiving Communion</strong>
+            <span>Prepare gently, know what to do, and receive Christ with reverence.</span>
+          </button>
+          <button class="home-tile" data-go="baptism">
+            <span class="badge">Baptism</span>
+            <strong>Walk through Baptism</strong>
+            <span>Prepare gently, come to the font, and begin life as a child of God.</span>
+          </button>
+          <button class="home-tile" data-go="confirmation">
+            <span class="badge">Confirmation</span>
+            <strong>Walk through Confirmation</strong>
+            <span>Prepare gently, receive the seal of the Spirit, and live as a witness.</span>
+          </button>
+          <button class="home-tile" data-go="vigil">
+            <span class="badge">Easter Vigil</span>
+            <strong>Walk through the holy night</strong>
+            <span>See the fire, the readings, the font, and the first Easter Communion.</span>
+          </button>
+          <button class="home-tile" data-go="reception">
+            <span class="badge">Full communion</span>
+            <strong>Walk through reception</strong>
+            <span>For those already baptized, who keep that Baptism and profess the faith.</span>
+          </button>
+          <button class="home-tile" data-go="anointing">
+            <span class="badge">Anointing of the Sick</span>
+            <strong>Walk through the sacrament of healing</strong>
+            <span>Call a priest, pray with the Church, and receive strength and peace.</span>
+          </button>
+          <button class="home-tile" data-go="marriage">
+            <span class="badge">Marriage</span>
+            <strong>Learn about the sacrament of Marriage</strong>
+            <span>A covenant, parish preparation, and the lifelong yes.</span>
+          </button>
+        </div>
+      </div>
+      <div class="home-section">
+        <p class="kicker">Prayer</p>
+        <div class="home-grid">
+          <button class="home-tile" data-go="prayers">
+            <span class="badge">Common prayers</span>
+            <strong>Learn the prayers of the Church</strong>
+            <span>Fundamental prayers, Our Lady, daily prayers, the Divine Mercy Chaplet, and more.</span>
+          </button>
+          <button class="home-tile" data-go="rhythm">
+            <span class="badge">The Rhythm of Faith</span>
+            <strong>Learn a simple daily prayer</strong>
+            <span>Begin with the Sign of the Cross and a gentle evening examen.</span>
+          </button>
+          <button class="home-tile" data-go="rosary">
+            <span class="badge">The Rosary</span>
+            <strong>Walk through the Rosary</strong>
+            <span>Decades, mysteries, and a simple way to pray with Mary.</span>
+          </button>
+          <button class="home-tile" data-go="adoration">
+            <span class="badge">Adoration</span>
+            <strong>Visit the Blessed Sacrament</strong>
+            <span>A quiet prayer before Christ present in the Eucharist.</span>
+          </button>
+        </div>
+      </div>
+      <div class="home-section">
+        <p class="kicker">Lent and Holy Week</p>
+        <div class="home-grid">
+          <button class="home-tile" data-go="stations">
+            <span class="badge">Lent</span>
+            <strong>Walk the Stations of the Cross</strong>
+            <span>Fourteen stations that follow Jesus to the Cross and the tomb.</span>
+          </button>
+          <button class="home-tile" data-go="triduum">
+            <span class="badge">Holy Week</span>
+            <strong>Walk through the Triduum</strong>
+            <span>Holy Thursday, Good Friday, and the way to the Easter Vigil.</span>
+          </button>
+        </div>
+      </div>
+      <div class="home-section">
+        <p class="kicker">Learn and begin</p>
+        <div class="home-grid">
+          <button class="home-tile" data-go="begin-ocia">
+            <span class="badge">Beginning OCIA</span>
+            <strong>Learn how to begin with a parish</strong>
+            <span>Finding a church, the first conversation, and the questions you can bring.</span>
+          </button>
+          <button class="home-tile" data-go="ocia">
+            <span class="badge">OCIA and the Catechism</span>
+            <strong>Line up the CCC with your OCIA period</strong>
+            <span>Inquiry, catechumenate, Lent, the sacraments, and mystagogy, with the matching Catechism readings.</span>
+          </button>
+          <button class="home-tile" data-go="catechism">
+            <span class="badge">The Catechism</span>
+            <strong>Learn what the Church teaches</strong>
+            <span>The four pillars, beginner explanations, and the official paragraph numbers.</span>
+          </button>
+          <button class="home-tile" data-go="scripture">
+            <span class="badge">Scripture</span>
+            <strong>Learn a first path through the Bible</strong>
+            <span>Begin with the Gospel, read slowly, and hear the word at Mass.</span>
+          </button>
+          <button class="home-tile" data-go="language">
+            <span class="badge">The language of the Church</span>
+            <strong>Look up unfamiliar words</strong>
+            <span>Narthex, ambo, tabernacle, OCIA, and other words you will hear.</span>
+          </button>
+          <button class="home-tile" data-go="journal">
+            <span class="badge">My Journal</span>
+            <strong>Keep a private note</strong>
+            <span>Write what struck you. This stays on this device.</span>
+          </button>
+        </div>
       </div>
       <div class="actions">
         <button class="secondary" data-go="settings">Settings</button>
@@ -2787,6 +2816,9 @@ function renderFirstMass() {
       <p class="kicker">Walk Me Through Mass</p>
       <h2>You are welcome at Mass.</h2>
       <p class="lede">These are the questions people often carry in the parking lot. Tap one, then practice the Mass when you are ready.</p>
+      <div class="lead-action">
+        <button class="primary" data-go="mass">Practice following Mass</button>
+      </div>
       <div class="stack" style="margin-top:16px">
         ${FIRST_MASS.map((entry, index) => `
           <button class="choice ${state.firstMassOpen === index ? "selected" : ""}" data-first="${index}">
@@ -2796,7 +2828,6 @@ function renderFirstMass() {
         `).join("")}
       </div>
       <div class="actions">
-        <button class="primary" data-go="mass">Practice following Mass</button>
         <button class="secondary" data-go="communion">Walk through Holy Communion</button>
         <button class="secondary" data-go="church">Look around a parish first</button>
       </div>
@@ -2845,6 +2876,9 @@ function renderConfession() {
       <p class="kicker">Mercy, not a performance</p>
       <h2>You can come home.</h2>
       <p class="lede">Confession is the sacrament of God's mercy for baptized Catholics. These pages are a gentle guide. A priest can walk with you through anything that still feels unclear.</p>
+      <div class="lead-action">
+        <button class="primary" data-go="confession-walk">Walk through Confession</button>
+      </div>
       <div class="stack" style="margin-top:16px">
         ${CONFESSION_QUESTIONS.map((entry, index) => `
           <button class="choice ${state.confessionQuestion === index ? "selected" : ""}" data-confession-question="${index}">
@@ -2857,7 +2891,6 @@ function renderConfession() {
         If you are preparing for Baptism, wait for that sacrament. Baptism forgives sins. Confession is for sins after Baptism.
       </div>
       <div class="actions">
-        <button class="primary" data-go="confession-walk">Walk through Confession</button>
         ${catechismLink("penance", "Open the Catechism on Penance")}
         ${prayerLink("contrition", "Learn the Act of Contrition")}
         <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/penance" target="_blank" rel="noreferrer">Read the USCCB guide to Penance</a>
@@ -2914,6 +2947,9 @@ function renderCommunion() {
       <p class="kicker">Christ gives himself as food</p>
       <h2>You can come to the altar with reverence.</h2>
       <p class="lede">Holy Communion is the moment at Mass when Catholics receive the Body and Blood of Christ. These pages show the little steps. If you are not yet able to receive, you are still welcome at Mass, and your prayer is a real gift.</p>
+      <div class="lead-action">
+        <button class="primary" data-go="communion-walk">Walk through Holy Communion</button>
+      </div>
       <div class="stack" style="margin-top:16px">
         ${COMMUNION_QUESTIONS.map((entry, index) => `
           <button class="choice ${state.communionQuestion === index ? "selected" : ""}" data-communion-question="${index}">
@@ -2926,7 +2962,6 @@ function renderCommunion() {
         If you are conscious of grave sin, the Church asks you to go to Confession before receiving Holy Communion.
       </div>
       <div class="actions">
-        <button class="primary" data-go="communion-walk">Walk through Holy Communion</button>
         ${catechismLink("eucharist", "Open the Catechism on the Eucharist")}
         ${prayerLink("anima-christi", "Learn the Anima Christi")}
         <button class="secondary" data-go="confession">Walk through Confession</button>
@@ -2972,6 +3007,9 @@ function renderBaptism() {
       <p class="kicker">The gateway to Christian life</p>
       <h2>You can come to the font with trust.</h2>
       <p class="lede">Baptism is the first sacrament. Through water and the word, a person is freed from sin, reborn as a child of God, and joined to the Church. These pages are a gentle guide. If you were already baptized, you keep that Baptism.</p>
+      <div class="lead-action">
+        <button class="primary" data-go="baptism-walk">Walk through Baptism</button>
+      </div>
       <div class="stack" style="margin-top:16px">
         ${BAPTISM_QUESTIONS.map((entry, index) => `
           <button class="choice ${state.baptismQuestion === index ? "selected" : ""}" data-baptism-question="${index}">
@@ -2984,7 +3022,6 @@ function renderBaptism() {
         Baptism is given only once. A true Baptism with water in the name of the Trinity is not repeated.
       </div>
       <div class="actions">
-        <button class="primary" data-go="baptism-walk">Walk through Baptism</button>
         ${catechismLink("baptism", "Open the Catechism on Baptism")}
         <button class="secondary" data-go="confirmation">Walk through Confirmation</button>
         <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/baptism" target="_blank" rel="noreferrer">Read the USCCB guide to Baptism</a>
@@ -3031,6 +3068,9 @@ function renderConfirmation() {
       <p class="kicker">Sealed with the gift of the Spirit</p>
       <h2>You can receive this strengthening with trust.</h2>
       <p class="lede">Confirmation completes baptismal grace. The baptized person is sealed with the Holy Spirit and strengthened to live as a witness of Christ. These pages are a gentle guide. A priest or catechist can walk with you through anything that still feels unclear.</p>
+      <div class="lead-action">
+        <button class="primary" data-go="confirmation-walk">Walk through Confirmation</button>
+      </div>
       <div class="stack" style="margin-top:16px">
         ${CONFIRMATION_QUESTIONS.map((entry, index) => `
           <button class="choice ${state.confirmationQuestion === index ? "selected" : ""}" data-confirmation-question="${index}">
@@ -3043,7 +3083,6 @@ function renderConfirmation() {
         Confirmation is for the baptized. If you are conscious of grave sin, the Church asks you to go to Confession first.
       </div>
       <div class="actions">
-        <button class="primary" data-go="confirmation-walk">Walk through Confirmation</button>
         ${catechismLink("confirmation", "Open the Catechism on Confirmation")}
         ${prayerLink("come-holy-spirit", "Learn Come, Holy Spirit")}
         <button class="secondary" data-go="confession">Walk through Confession</button>
@@ -3091,6 +3130,9 @@ function renderVigil() {
       <p class="kicker">The mother of all vigils</p>
       <h2>You can keep watch with the Church.</h2>
       <p class="lede">The Easter Vigil is the night liturgy of Holy Saturday. The Church blesses a new fire, hears the story of salvation, and celebrates the Resurrection. For many adults in OCIA, this is also the night of Baptism, Confirmation, and first Holy Communion. These pages are a gentle guide. Your parish remains the living path.</p>
+      <div class="lead-action">
+        <button class="primary" data-go="vigil-walk">Walk through the Easter Vigil</button>
+      </div>
       <div class="stack" style="margin-top:16px">
         ${VIGIL_QUESTIONS.map((entry, index) => `
           <button class="choice ${state.vigilQuestion === index ? "selected" : ""}" data-vigil-question="${index}">
@@ -3103,7 +3145,6 @@ function renderVigil() {
         If you were already baptized, you keep that Baptism. Candidates profess the Catholic faith and usually receive Confirmation and the Eucharist.
       </div>
       <div class="actions">
-        <button class="primary" data-go="vigil-walk">Walk through the Easter Vigil</button>
         ${catechismLink("initiation-journey", "Open the Catechism on initiation")}
         <button class="secondary" data-go="triduum">Walk through the Triduum</button>
         <button class="secondary" data-go="baptism">Walk through Baptism</button>
@@ -3156,6 +3197,9 @@ function renderReception() {
       <p class="kicker">For those already baptized</p>
       <h2>You can keep the Baptism you received.</h2>
       <p class="lede">Reception into full communion is the way a baptized Christian comes fully into the Catholic Church. These pages are a gentle guide. Your parish, sponsor, and priest remain the living path.</p>
+      <div class="lead-action">
+        <button class="primary" data-go="reception-walk">Walk through reception</button>
+      </div>
       <div class="stack" style="margin-top:16px">
         ${RECEPTION_QUESTIONS.map((entry, index) => `
           <button class="choice ${state.receptionQuestion === index ? "selected" : ""}" data-reception-question="${index}">
@@ -3168,7 +3212,6 @@ function renderReception() {
         A true Baptism is given only once. Candidates profess the Catholic faith and usually receive Confirmation and the Eucharist.
       </div>
       <div class="actions">
-        <button class="primary" data-go="reception-walk">Walk through reception</button>
         ${catechismLink("initiation-journey", "Open the Catechism on initiation")}
         <button class="secondary" data-go="confession">Walk through Confession</button>
         <button class="secondary" data-go="confirmation">Walk through Confirmation</button>
@@ -3218,6 +3261,9 @@ function renderBeginOcia() {
       <p class="kicker">A first conversation is enough</p>
       <h2>You can begin with a parish.</h2>
       <p class="lede">If you are exploring the Catholic faith, the ordinary door is a local parish. These pages show how to find a church, ask for a conversation, and bring your questions. No one should rush your conscience.</p>
+      <div class="lead-action">
+        <button class="primary" data-go="begin-ocia-walk">Walk through the first steps</button>
+      </div>
       <div class="stack" style="margin-top:16px">
         ${BEGIN_QUESTIONS.map((entry, index) => `
           <button class="choice ${state.beginQuestion === index ? "selected" : ""}" data-begin-question="${index}">
@@ -3230,7 +3276,6 @@ function renderBeginOcia() {
         This companion can help you prepare for the conversation. The priest, catechist, and parish remain the path.
       </div>
       <div class="actions">
-        <button class="primary" data-go="begin-ocia-walk">Walk through the first steps</button>
         ${catechismLink("initiation-journey", "Open the Catechism on initiation")}
         <button class="secondary" data-go="ocia">See the OCIA periods</button>
         <a class="secondary link-button" href="https://www.usccb.org/mass-times" target="_blank" rel="noreferrer">Find a parish and Mass times</a>
@@ -3280,6 +3325,9 @@ function renderAnointing() {
       <p class="kicker">Christ comes to heal and strengthen</p>
       <h2>You can call for the priest in good time.</h2>
       <p class="lede">Anointing of the Sick is the sacrament of healing for those who are seriously ill, facing a serious operation, or growing frail with age. These pages are a gentle guide. The parish can help you call a priest when you are ready.</p>
+      <div class="lead-action">
+        <button class="primary" data-go="anointing-walk">Walk through Anointing of the Sick</button>
+      </div>
       <div class="stack" style="margin-top:16px">
         ${ANOINTING_QUESTIONS.map((entry, index) => `
           <button class="choice ${state.anointingQuestion === index ? "selected" : ""}" data-anointing-question="${index}">
@@ -3292,7 +3340,6 @@ function renderAnointing() {
         There is no need to wait until a person is at the point of death. A careful judgment about serious illness is enough.
       </div>
       <div class="actions">
-        <button class="primary" data-go="anointing-walk">Walk through Anointing of the Sick</button>
         ${catechismLink("anointing", "Open the Catechism on Anointing")}
         <button class="secondary" data-go="confession">Walk through Confession</button>
         <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/anointing-of-the-sick" target="_blank" rel="noreferrer">Read the USCCB guide to Anointing of the Sick</a>
@@ -3340,6 +3387,9 @@ function renderRosary() {
       <p class="kicker">A prayer that meditates on Christ</p>
       <h2>You can learn the Rosary slowly.</h2>
       <p class="lede">The Rosary uses simple repeated prayers while the heart dwells on mysteries in the life of Jesus and Mary. One decade is enough to begin. These pages show the beads, the prayers, and the mysteries.</p>
+      <div class="lead-action">
+        <button class="primary" data-go="rosary-walk">Walk through the Rosary</button>
+      </div>
       <div class="stack" style="margin-top:16px">
         ${ROSARY_QUESTIONS.map((entry, index) => `
           <button class="choice ${state.rosaryQuestion === index ? "selected" : ""}" data-rosary-question="${index}">
@@ -3360,7 +3410,6 @@ function renderRosary() {
         <p class="soft">${set.mysteries.map((mystery, index) => `${index + 1}. ${mystery}`).join("<br>")}</p>
       </article>
       <div class="actions">
-        <button class="primary" data-go="rosary-walk">Walk through the Rosary</button>
         ${prayerLink("rosary", "Open the Rosary prayer page")}
         ${catechismLink("mary", "Open the Catechism on Mary")}
         <a class="secondary link-button" href="https://www.usccb.org/how-to-pray-the-rosary" target="_blank" rel="noreferrer">Read the USCCB guide to the Rosary</a>
@@ -3412,13 +3461,14 @@ function renderRosaryWalk() {
   `;
 }
 
-function renderCompanionIntro({ title, kicker, heading, lede, questions, questionKey, dataKey, note, actions }) {
+function renderCompanionIntro({ title, kicker, heading, lede, questions, questionKey, dataKey, note, primary, actions }) {
   return `
     <section class="screen">
       ${topbar(title)}
       <p class="kicker">${kicker}</p>
       <h2>${heading}</h2>
       <p class="lede">${lede}</p>
+      ${primary ? `<div class="lead-action">${primary}</div>` : ""}
       <div class="stack" style="margin-top:16px">
         ${questions.map((entry, index) => `
           <button class="choice ${state[questionKey] === index ? "selected" : ""}" data-${dataKey}="${index}">
@@ -3502,8 +3552,8 @@ function renderThursday() {
     questionKey: "thursdayQuestion",
     dataKey: "thursday-question",
     note: "After Mass, the faithful are invited to spend time in adoration before the Blessed Sacrament.",
+    primary: `<button class="primary" data-go="thursday-walk">Walk through Holy Thursday</button>`,
     actions: `
-      <button class="primary" data-go="thursday-walk">Walk through Holy Thursday</button>
       <button class="secondary" data-go="adoration">Walk through Adoration</button>
       <button class="secondary" data-go="friday">Walk through Good Friday</button>
       <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/triduum/roman-missal-and-the-evening-mass-of-the-lords-supper" target="_blank" rel="noreferrer">Read the USCCB guide to Holy Thursday</a>
@@ -3534,8 +3584,8 @@ function renderFriday() {
     questionKey: "fridayQuestion",
     dataKey: "friday-question",
     note: "Good Friday is a day of fasting and abstinence for Catholics. Your parish can explain the practical details.",
+    primary: `<button class="primary" data-go="friday-walk">Walk through Good Friday</button>`,
     actions: `
-      <button class="primary" data-go="friday-walk">Walk through Good Friday</button>
       <button class="secondary" data-go="stations">Walk the Stations of the Cross</button>
       <button class="secondary" data-go="vigil">Walk through the Easter Vigil</button>
       <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/triduum/roman-missal-and-the-good-friday-liturgy" target="_blank" rel="noreferrer">Read the USCCB guide to Good Friday</a>
@@ -3570,8 +3620,8 @@ function renderAdoration() {
     questionKey: "adorationQuestion",
     dataKey: "adoration-question",
     note: "Sunday Mass remains the source. Adoration continues the worship of the Eucharist outside Mass.",
+    primary: `<button class="primary" data-go="adoration-walk">Walk through Adoration</button>`,
     actions: `
-      <button class="primary" data-go="adoration-walk">Walk through Adoration</button>
       ${prayerLink("anima-christi", "Learn the Anima Christi")}
       ${catechismLink("eucharist", "Open the Catechism on the Eucharist")}
       <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/prayers-and-devotions/eucharistic-devotion" target="_blank" rel="noreferrer">Read the USCCB guide to Eucharistic devotion</a>
@@ -3602,8 +3652,8 @@ function renderStations() {
     questionKey: "stationsQuestion",
     dataKey: "stations-question",
     note: "Many parishes pray the Stations on Fridays in Lent, and on Good Friday.",
+    primary: `<button class="primary" data-go="stations-walk">Walk through the Stations</button>`,
     actions: `
-      <button class="primary" data-go="stations-walk">Walk through the Stations</button>
       <button class="secondary" data-go="friday">Walk through Good Friday</button>
       <a class="secondary link-button" href="https://www.usccb.org/prayer-worship/prayers-devotions/stations" target="_blank" rel="noreferrer">Read the USCCB guide to the Stations</a>
       <a class="secondary link-button" href="https://www.usccb.org/prayers/scriptural-stations-cross" target="_blank" rel="noreferrer">See the USCCB scriptural Stations</a>
@@ -3633,8 +3683,8 @@ function renderMarriage() {
     questionKey: "marriageQuestion",
     dataKey: "marriage-question",
     note: "Speak with the parish early. Preparation takes time, and hard questions belong with a priest or deacon.",
+    primary: `<button class="primary" data-go="marriage-walk">Walk through Marriage</button>`,
     actions: `
-      <button class="primary" data-go="marriage-walk">Walk through Marriage</button>
       ${catechismLink("marriage", "Open the Catechism on Marriage")}
       <a class="secondary link-button" href="https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/matrimony" target="_blank" rel="noreferrer">Read the USCCB guide to Matrimony</a>
     `,
@@ -3663,8 +3713,8 @@ function renderScripture() {
     questionKey: "scriptureQuestion",
     dataKey: "scripture-question",
     note: "If a passage is hard, keep the question and bring it to a catechist or priest.",
+    primary: `<button class="primary" data-go="scripture-walk">Walk through a first reading</button>`,
     actions: `
-      <button class="primary" data-go="scripture-walk">Walk through a first reading</button>
       ${catechismLink("scripture", "Open the Catechism on Scripture")}
       <button class="secondary" data-go="mass">Follow the readings at Mass</button>
       <a class="secondary link-button" href="https://bible.usccb.org/daily-bible-reading" target="_blank" rel="noreferrer">Read today's readings on the USCCB site</a>
